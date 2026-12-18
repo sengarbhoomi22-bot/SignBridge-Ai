@@ -1,0 +1,561 @@
+{
+  "summary": {
+    "total_usable_samples": {
+      "train": 298,
+      "validation": 61,
+      "test": 65,
+      "total": 424
+    },
+    "class_counts_by_partition": {
+      "train": 71,
+      "validation": 61,
+      "test": 65,
+      "union_all": 71,
+      "intersection_all": 59
+    },
+    "signer_distribution": {
+      "train": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "validation": [
+        "6"
+      ],
+      "test": [
+        "7"
+      ]
+    }
+  },
+  "overlaps_and_absences": {
+    "classes_in_all_three_partitions": [
+      "He is going into the room",
+      "This place is beautiful",
+      "are you free today",
+      "can i help you",
+      "comb your hair",
+      "congratulations",
+      "do me a favour",
+      "do not abuse him",
+      "do not hurt me",
+      "do not make me angry",
+      "do not take it to the heart",
+      "do not worry",
+      "do you need something",
+      "go and sleep",
+      "had your food",
+      "he came by train",
+      "he is on the way",
+      "he she is my friend",
+      "how can i trust you",
+      "how dare you",
+      "i am afraid of that",
+      "i am crying",
+      "i am feeling bored",
+      "i am feeling cold",
+      "i am fine. thank you sir",
+      "i am so sorry to hear that",
+      "i am suffering from fever",
+      "i am tired",
+      "i am very happy",
+      "i do not agree",
+      "i do not like it",
+      "i enjoyed a lot",
+      "i got hurt",
+      "i promise",
+      "i somehow got to know about it",
+      "it does not make any difference to me",
+      "let him take time",
+      "pour some more water into the glass",
+      "prepare the bed",
+      "serve the food",
+      "shall we go outside",
+      "speak softly",
+      "take care of yourself",
+      "tell me truth",
+      "try to understand",
+      "turn on light turn off light",
+      "wear the shirt",
+      "what did you tell him",
+      "what do you want to become",
+      "what happened",
+      "when will the train leave",
+      "why are you angry",
+      "why are you crying",
+      "why are you disappointed",
+      "you are bad",
+      "you are good",
+      "you are welcome",
+      "you can do it",
+      "you need a medicine, take this one"
+    ],
+    "validation_classes_absent_from_train": [],
+    "test_classes_absent_from_train": [],
+    "train_classes_absent_from_validation": [
+      "are you hiding something",
+      "how are things",
+      "i am in dilemma what to do",
+      "i am sitting in the class",
+      "i like you i love you",
+      "i was stopped by some one",
+      "we are all with you",
+      "what have you planned for your career",
+      "which collegeschool are you from",
+      "you do anything, i do not care"
+    ],
+    "train_classes_absent_from_test": [
+      "do not be stubborn",
+      "how are things",
+      "i am sitting in the class",
+      "i do not mean it",
+      "i like you i love you",
+      "what have you planned for your career"
+    ],
+    "train_val_overlap_count": 61,
+    "train_test_overlap_count": 65,
+    "val_test_overlap_count": 59
+  },
+  "train_class_distribution": {
+    "min": 1,
+    "max": 5,
+    "mean": 4.197,
+    "median": 5,
+    "histogram": {
+      "1": 2,
+      "2": 6,
+      "3": 9,
+      "4": 13,
+      "5": 41
+    }
+  },
+  "per_class_sample_counts": {
+    "He is going into the room": {
+      "train": 2,
+      "validation": 1,
+      "test": 1,
+      "total": 4
+    },
+    "This place is beautiful": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "are you free today": {
+      "train": 4,
+      "validation": 1,
+      "test": 1,
+      "total": 6
+    },
+    "are you hiding something": {
+      "train": 1,
+      "validation": 0,
+      "test": 1,
+      "total": 2
+    },
+    "can i help you": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "comb your hair": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "congratulations": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "do me a favour": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "do not abuse him": {
+      "train": 3,
+      "validation": 1,
+      "test": 1,
+      "total": 5
+    },
+    "do not be stubborn": {
+      "train": 5,
+      "validation": 1,
+      "test": 0,
+      "total": 6
+    },
+    "do not hurt me": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "do not make me angry": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "do not take it to the heart": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "do not worry": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "do you need something": {
+      "train": 4,
+      "validation": 1,
+      "test": 1,
+      "total": 6
+    },
+    "go and sleep": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "had your food": {
+      "train": 2,
+      "validation": 1,
+      "test": 1,
+      "total": 4
+    },
+    "he came by train": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "he is on the way": {
+      "train": 2,
+      "validation": 1,
+      "test": 1,
+      "total": 4
+    },
+    "he she is my friend": {
+      "train": 3,
+      "validation": 1,
+      "test": 1,
+      "total": 5
+    },
+    "how are things": {
+      "train": 2,
+      "validation": 0,
+      "test": 0,
+      "total": 2
+    },
+    "how can i trust you": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "how dare you": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "i am afraid of that": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "i am crying": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "i am feeling bored": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "i am feeling cold": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "i am fine. thank you sir": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "i am in dilemma what to do": {
+      "train": 3,
+      "validation": 0,
+      "test": 1,
+      "total": 4
+    },
+    "i am sitting in the class": {
+      "train": 4,
+      "validation": 0,
+      "test": 0,
+      "total": 4
+    },
+    "i am so sorry to hear that": {
+      "train": 2,
+      "validation": 1,
+      "test": 1,
+      "total": 4
+    },
+    "i am suffering from fever": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "i am tired": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "i am very happy": {
+      "train": 4,
+      "validation": 1,
+      "test": 1,
+      "total": 6
+    },
+    "i do not agree": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "i do not like it": {
+      "train": 4,
+      "validation": 1,
+      "test": 1,
+      "total": 6
+    },
+    "i do not mean it": {
+      "train": 5,
+      "validation": 1,
+      "test": 0,
+      "total": 6
+    },
+    "i enjoyed a lot": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "i got hurt": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "i like you i love you": {
+      "train": 2,
+      "validation": 0,
+      "test": 0,
+      "total": 2
+    },
+    "i promise": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "i somehow got to know about it": {
+      "train": 4,
+      "validation": 1,
+      "test": 1,
+      "total": 6
+    },
+    "i was stopped by some one": {
+      "train": 3,
+      "validation": 0,
+      "test": 1,
+      "total": 4
+    },
+    "it does not make any difference to me": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "let him take time": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "pour some more water into the glass": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "prepare the bed": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "serve the food": {
+      "train": 4,
+      "validation": 1,
+      "test": 1,
+      "total": 6
+    },
+    "shall we go outside": {
+      "train": 3,
+      "validation": 1,
+      "test": 1,
+      "total": 5
+    },
+    "speak softly": {
+      "train": 4,
+      "validation": 1,
+      "test": 1,
+      "total": 6
+    },
+    "take care of yourself": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "tell me truth": {
+      "train": 4,
+      "validation": 1,
+      "test": 1,
+      "total": 6
+    },
+    "try to understand": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "turn on light turn off light": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "we are all with you": {
+      "train": 5,
+      "validation": 0,
+      "test": 1,
+      "total": 6
+    },
+    "wear the shirt": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "what did you tell him": {
+      "train": 3,
+      "validation": 1,
+      "test": 1,
+      "total": 5
+    },
+    "what do you want to become": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "what happened": {
+      "train": 3,
+      "validation": 1,
+      "test": 1,
+      "total": 5
+    },
+    "what have you planned for your career": {
+      "train": 1,
+      "validation": 0,
+      "test": 0,
+      "total": 1
+    },
+    "when will the train leave": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "which collegeschool are you from": {
+      "train": 4,
+      "validation": 0,
+      "test": 1,
+      "total": 5
+    },
+    "why are you angry": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "why are you crying": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "why are you disappointed": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "you are bad": {
+      "train": 3,
+      "validation": 1,
+      "test": 1,
+      "total": 5
+    },
+    "you are good": {
+      "train": 4,
+      "validation": 1,
+      "test": 1,
+      "total": 6
+    },
+    "you are welcome": {
+      "train": 4,
+      "validation": 1,
+      "test": 1,
+      "total": 6
+    },
+    "you can do it": {
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "total": 7
+    },
+    "you do anything, i do not care": {
+      "train": 3,
+      "validation": 0,
+      "test": 1,
+      "total": 4
+    },
+    "you need a medicine, take this one": {
+      "train": 4,
+      "validation": 1,
+      "test": 1,
+      "total": 6
+    }
+  }
+}

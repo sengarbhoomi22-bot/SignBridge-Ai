@@ -1,0 +1,5707 @@
+{
+  "experiment": "Experiment 5C — Matched Multi-Seed Baseline Evaluation",
+  "comparison": "Matched Experiment 3A baseline (temporal disabled) vs Experiment 4B temporal speed scaling (enabled, [0.90, 1.10]) across seeds 42, 7, 21, 123, 2026.",
+  "data_isolation": {
+    "training": "Signers 1-5 (existing processed tensors; 298 usable samples)",
+    "validation": "Signer 6 (61 usable samples, 61 active classes)",
+    "test": "Signer 7 — not accessed, not loaded, not evaluated",
+    "signer_7_accessed": false,
+    "evaluated_split": "data\\processed\\isl_csltr_tensors_v2\\validation",
+    "validation_signer_ids": [
+      "6"
+    ],
+    "original_tensors_modified": false,
+    "existing_checkpoints_modified": false,
+    "exp5b_artifacts_modified": false
+  },
+  "baseline_configuration": {
+    "authoritative_reference": "models\\checkpoints\\exp3_dropout_04\\training_config.json",
+    "saved_3a_config": {
+      "seed": 42,
+      "input_dim": 229,
+      "hidden_dim": 128,
+      "num_layers": 1,
+      "bidirectional": true,
+      "dropout": 0.4,
+      "num_classes": 71,
+      "pooling_strategy": "mean",
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "epochs": 100,
+      "early_stopping_patience": 10,
+      "grad_clip_norm": 1.0,
+      "data_dir": "data/processed/isl_csltr_tensors_v2",
+      "min_frames": 10,
+      "label_key": "sentence_text",
+      "filter_suitability": true,
+      "checkpoint_dir": "models/checkpoints/exp3_dropout_04",
+      "model_name": "best_gru_model.pt",
+      "device": "cpu"
+    },
+    "verified_settings": {
+      "model": "1-layer bidirectional GRU, hidden 128, mean pooling, dropout 0.4",
+      "optimizer": "AdamW, lr=0.001, weight_decay=0.0001",
+      "batch_size": 16,
+      "max_epochs": 100,
+      "early_stopping_patience": 10,
+      "grad_clip_norm": 1.0,
+      "min_frames": 10,
+      "loss": "unweighted CrossEntropyLoss",
+      "checkpoint_selection": "validation global 71-class macro-F1 (first strict improvement)",
+      "spatial_augmentation_enabled": false,
+      "temporal_augmentation_enabled": false
+    },
+    "discrepancy_note": "The saved Experiment 3A training_config.json predates the augmentation fields and omits them. All fields present in the saved 3A config match the new runs. New runs record the default augmentation fields, with augmentation_enabled=false and temporal_augmentation_enabled=false.",
+    "config_matches_5b_except_temporal_switch_and_checkpoint_dir": true,
+    "config_matches_saved_3a_fields": true
+  },
+  "randomness_control": {
+    "python_random": "random.seed(seed) in set_seed",
+    "numpy_random": "np.random.seed(seed) in set_seed",
+    "pytorch_cpu": "torch.manual_seed(seed) in set_seed",
+    "pytorch_cuda": "torch.cuda.manual_seed_all + cudnn deterministic flags when CUDA is available (not used; device=cpu)",
+    "dataloader_shuffling": "train DataLoader shuffle=True uses global torch RNG seeded by torch.manual_seed(seed); validation shuffle=False",
+    "augmentation_sampling": "augmentation disabled for 5C; no augmentation sampling occurs",
+    "model_initialization": "model is constructed after set_seed(seed); initializer draws use the seeded global torch RNG",
+    "limitation": "PYTHONHASHSEED is assigned inside the running process after interpreter start; torch.use_deterministic_algorithms is not enabled; device is CPU with num_workers=0."
+  },
+  "new_runs": [
+    {
+      "seed": 42,
+      "checkpoint_dir": "models/checkpoints/exp5c_seed42"
+    },
+    {
+      "seed": 7,
+      "checkpoint_dir": "models/checkpoints/exp5c_seed7"
+    },
+    {
+      "seed": 21,
+      "checkpoint_dir": "models/checkpoints/exp5c_seed21"
+    },
+    {
+      "seed": 123,
+      "checkpoint_dir": "models/checkpoints/exp5c_seed123"
+    },
+    {
+      "seed": 2026,
+      "checkpoint_dir": "models/checkpoints/exp5c_seed2026"
+    }
+  ],
+  "training_command_template": "backend/.venv/Scripts/python.exe scripts/train_gru.py --epochs 100 --batch-size 16 --lr 0.001 --weight-decay 0.0001 --hidden-dim 128 --num-layers 1 --dropout 0.4 --pooling-strategy mean --patience 10 --seed <SEED> --device cpu --data-dir data/processed/isl_csltr_tensors_v2 --checkpoint-dir models/checkpoints/exp5c_seed<SEED> --model-name best_gru_model.pt",
+  "per_seed_baseline_metrics": {
+    "42": {
+      "seed": 42,
+      "checkpoint_dir": "models/checkpoints/exp5c_seed42",
+      "best_epoch": 39,
+      "stopping_epoch": 49,
+      "training_duration_sec": 217.72,
+      "training_duration_source": "C:\\Users\\BHOOMI~1\\AppData\\Local\\Temp\\signbridge_exp5c_logs\\seed42.log",
+      "val_loss": 2.2791,
+      "accuracy": 0.5246,
+      "accuracy_pct": 52.46,
+      "correct_samples": 32,
+      "total_samples": 61,
+      "macro_f1_71class": 0.3826,
+      "active_class_macro_f1": 0.4454,
+      "macro_precision": 0.3549,
+      "macro_recall": 0.4507,
+      "unique_predicted_classes": 41
+    },
+    "7": {
+      "seed": 7,
+      "checkpoint_dir": "models/checkpoints/exp5c_seed7",
+      "best_epoch": 58,
+      "stopping_epoch": 68,
+      "training_duration_sec": 299.75,
+      "training_duration_source": "C:\\Users\\BHOOMI~1\\AppData\\Local\\Temp\\signbridge_exp5c_logs\\seed7.log",
+      "val_loss": 1.9584,
+      "accuracy": 0.5574,
+      "accuracy_pct": 55.74,
+      "correct_samples": 34,
+      "total_samples": 61,
+      "macro_f1_71class": 0.4249,
+      "active_class_macro_f1": 0.4945,
+      "macro_precision": 0.4042,
+      "macro_recall": 0.4789,
+      "unique_predicted_classes": 42
+    },
+    "21": {
+      "seed": 21,
+      "checkpoint_dir": "models/checkpoints/exp5c_seed21",
+      "best_epoch": 70,
+      "stopping_epoch": 80,
+      "training_duration_sec": 276.26,
+      "training_duration_source": "C:\\Users\\BHOOMI~1\\AppData\\Local\\Temp\\signbridge_exp5c_logs\\seed21.log",
+      "val_loss": 2.1656,
+      "accuracy": 0.5738,
+      "accuracy_pct": 57.38,
+      "correct_samples": 35,
+      "total_samples": 61,
+      "macro_f1_71class": 0.4308,
+      "active_class_macro_f1": 0.5014,
+      "macro_precision": 0.4086,
+      "macro_recall": 0.493,
+      "unique_predicted_classes": 41
+    },
+    "123": {
+      "seed": 123,
+      "checkpoint_dir": "models/checkpoints/exp5c_seed123",
+      "best_epoch": 57,
+      "stopping_epoch": 67,
+      "training_duration_sec": 227.45,
+      "training_duration_source": "C:\\Users\\BHOOMI~1\\AppData\\Local\\Temp\\signbridge_exp5c_logs\\seed123.log",
+      "val_loss": 2.0611,
+      "accuracy": 0.5574,
+      "accuracy_pct": 55.74,
+      "correct_samples": 34,
+      "total_samples": 61,
+      "macro_f1_71class": 0.4272,
+      "active_class_macro_f1": 0.4973,
+      "macro_precision": 0.4066,
+      "macro_recall": 0.4789,
+      "unique_predicted_classes": 45
+    },
+    "2026": {
+      "seed": 2026,
+      "checkpoint_dir": "models/checkpoints/exp5c_seed2026",
+      "best_epoch": 57,
+      "stopping_epoch": 67,
+      "training_duration_sec": 235.82,
+      "training_duration_source": "C:\\Users\\BHOOMI~1\\AppData\\Local\\Temp\\signbridge_exp5c_logs\\seed2026.log",
+      "val_loss": 2.3952,
+      "accuracy": 0.5246,
+      "accuracy_pct": 52.46,
+      "correct_samples": 32,
+      "total_samples": 61,
+      "macro_f1_71class": 0.3967,
+      "active_class_macro_f1": 0.4618,
+      "macro_precision": 0.3761,
+      "macro_recall": 0.4507,
+      "unique_predicted_classes": 39
+    }
+  },
+  "per_seed_baseline_predictions": {
+    "42": {
+      "abuse_3": {
+        "true_class": "do not abuse him",
+        "predicted_class": "why are you crying",
+        "correct": false,
+        "confidence": 0.1601
+      },
+      "afraid_4": {
+        "true_class": "i am afraid of that",
+        "predicted_class": "i am afraid of that",
+        "correct": true,
+        "confidence": 0.5228
+      },
+      "agree_4": {
+        "true_class": "i do not agree",
+        "predicted_class": "i am tired",
+        "correct": false,
+        "confidence": 0.2177
+      },
+      "angry_4": {
+        "true_class": "why are you angry",
+        "predicted_class": "do not make me angry",
+        "correct": false,
+        "confidence": 0.2453
+      },
+      "bad_4": {
+        "true_class": "you are bad",
+        "predicted_class": "you can do it",
+        "correct": false,
+        "confidence": 0.18
+      },
+      "beautiful_3": {
+        "true_class": "This place is beautiful",
+        "predicted_class": "i do not mean it",
+        "correct": false,
+        "confidence": 0.2549
+      },
+      "become_4": {
+        "true_class": "what do you want to become",
+        "predicted_class": "i somehow got to know about it",
+        "correct": false,
+        "confidence": 0.3596
+      },
+      "bed_4": {
+        "true_class": "prepare the bed",
+        "predicted_class": "prepare the bed",
+        "correct": true,
+        "confidence": 0.9513
+      },
+      "bored_4": {
+        "true_class": "i am feeling bored",
+        "predicted_class": "i am feeling bored",
+        "correct": true,
+        "confidence": 0.5053
+      },
+      "can_do_4": {
+        "true_class": "you can do it",
+        "predicted_class": "you can do it",
+        "correct": true,
+        "confidence": 0.2265
+      },
+      "cold_4": {
+        "true_class": "i am feeling cold",
+        "predicted_class": "i got hurt",
+        "correct": false,
+        "confidence": 0.2238
+      },
+      "comb_4": {
+        "true_class": "comb your hair",
+        "predicted_class": "comb your hair",
+        "correct": true,
+        "confidence": 0.7459
+      },
+      "congratulations_4": {
+        "true_class": "congratulations",
+        "predicted_class": "congratulations",
+        "correct": true,
+        "confidence": 0.1577
+      },
+      "crying_4": {
+        "true_class": "why are you crying",
+        "predicted_class": "do you need something",
+        "correct": false,
+        "confidence": 0.18
+      },
+      "dare_4": {
+        "true_class": "how dare you",
+        "predicted_class": "This place is beautiful",
+        "correct": false,
+        "confidence": 0.2118
+      },
+      "difference_4": {
+        "true_class": "it does not make any difference to me",
+        "predicted_class": "it does not make any difference to me",
+        "correct": true,
+        "confidence": 0.1991
+      },
+      "disappointed_4": {
+        "true_class": "why are you disappointed",
+        "predicted_class": "i somehow got to know about it",
+        "correct": false,
+        "confidence": 0.2415
+      },
+      "enjoy_2": {
+        "true_class": "i enjoyed a lot",
+        "predicted_class": "He is going into the room",
+        "correct": false,
+        "confidence": 0.1328
+      },
+      "favour_4": {
+        "true_class": "do me a favour",
+        "predicted_class": "can i help you",
+        "correct": false,
+        "confidence": 0.3656
+      },
+      "fever_4": {
+        "true_class": "i am suffering from fever",
+        "predicted_class": "i am suffering from fever",
+        "correct": true,
+        "confidence": 0.5759
+      },
+      "fine_thank_4": {
+        "true_class": "i am fine. thank you sir",
+        "predicted_class": "This place is beautiful",
+        "correct": false,
+        "confidence": 0.2749
+      },
+      "food_3": {
+        "true_class": "had your food",
+        "predicted_class": "how can i trust you",
+        "correct": false,
+        "confidence": 0.1337
+      },
+      "free_4": {
+        "true_class": "are you free today",
+        "predicted_class": "are you free today",
+        "correct": true,
+        "confidence": 0.2564
+      },
+      "friend_3": {
+        "true_class": "he she is my friend",
+        "predicted_class": "we are all with you",
+        "correct": false,
+        "confidence": 0.1802
+      },
+      "good_4": {
+        "true_class": "you are good",
+        "predicted_class": "you are good",
+        "correct": true,
+        "confidence": 0.1475
+      },
+      "got_hurt_4": {
+        "true_class": "i got hurt",
+        "predicted_class": "i got hurt",
+        "correct": true,
+        "confidence": 0.3202
+      },
+      "happen": {
+        "true_class": "what happened",
+        "predicted_class": "i am feeling cold",
+        "correct": false,
+        "confidence": 0.1929
+      },
+      "hate_it": {
+        "true_class": "i do not like it",
+        "predicted_class": "try to understand",
+        "correct": false,
+        "confidence": 0.2898
+      },
+      "heart_4": {
+        "true_class": "do not take it to the heart",
+        "predicted_class": "do not take it to the heart",
+        "correct": true,
+        "confidence": 0.2181
+      },
+      "help_4": {
+        "true_class": "can i help you",
+        "predicted_class": "i promise",
+        "correct": false,
+        "confidence": 0.339
+      },
+      "hurt_me_3": {
+        "true_class": "do not hurt me",
+        "predicted_class": "do not hurt me",
+        "correct": true,
+        "confidence": 0.1916
+      },
+      "i_am_crying_4": {
+        "true_class": "i am crying",
+        "predicted_class": "i am crying",
+        "correct": true,
+        "confidence": 0.3118
+      },
+      "leave_4": {
+        "true_class": "when will the train leave",
+        "predicted_class": "i am very happy",
+        "correct": false,
+        "confidence": 0.347
+      },
+      "me_angry_4": {
+        "true_class": "do not make me angry",
+        "predicted_class": "do not make me angry",
+        "correct": true,
+        "confidence": 0.6042
+      },
+      "mean_4": {
+        "true_class": "i do not mean it",
+        "predicted_class": "i do not mean it",
+        "correct": true,
+        "confidence": 0.2129
+      },
+      "medicine_4": {
+        "true_class": "you need a medicine, take this one",
+        "predicted_class": "you need a medicine, take this one",
+        "correct": true,
+        "confidence": 0.3798
+      },
+      "need_something_2": {
+        "true_class": "do you need something",
+        "predicted_class": "do you need something",
+        "correct": true,
+        "confidence": 0.3642
+      },
+      "outside_3": {
+        "true_class": "shall we go outside",
+        "predicted_class": "i am fine. thank you sir",
+        "correct": false,
+        "confidence": 0.1625
+      },
+      "pour_4": {
+        "true_class": "pour some more water into the glass",
+        "predicted_class": "i am fine. thank you sir",
+        "correct": false,
+        "confidence": 0.3389
+      },
+      "promise_4": {
+        "true_class": "i promise",
+        "predicted_class": "i promise",
+        "correct": true,
+        "confidence": 0.556
+      },
+      "room_3": {
+        "true_class": "He is going into the room",
+        "predicted_class": "do you need something",
+        "correct": false,
+        "confidence": 0.1886
+      },
+      "serve_4": {
+        "true_class": "serve the food",
+        "predicted_class": "i promise",
+        "correct": false,
+        "confidence": 0.3571
+      },
+      "shirt_4": {
+        "true_class": "wear the shirt",
+        "predicted_class": "wear the shirt",
+        "correct": true,
+        "confidence": 0.3302
+      },
+      "sleep_5": {
+        "true_class": "go and sleep",
+        "predicted_class": "go and sleep",
+        "correct": true,
+        "confidence": 0.7095
+      },
+      "softly_4": {
+        "true_class": "speak softly",
+        "predicted_class": "you can do it",
+        "correct": false,
+        "confidence": 0.1504
+      },
+      "somehow_4": {
+        "true_class": "i somehow got to know about it",
+        "predicted_class": "i somehow got to know about it",
+        "correct": true,
+        "confidence": 0.5078
+      },
+      "sorry_hear_4": {
+        "true_class": "i am so sorry to hear that",
+        "predicted_class": "i am so sorry to hear that",
+        "correct": true,
+        "confidence": 0.1351
+      },
+      "stubborn_4": {
+        "true_class": "do not be stubborn",
+        "predicted_class": "do not be stubborn",
+        "correct": true,
+        "confidence": 0.4384
+      },
+      "take_care_4": {
+        "true_class": "take care of yourself",
+        "predicted_class": "take care of yourself",
+        "correct": true,
+        "confidence": 0.1709
+      },
+      "tell_him_3": {
+        "true_class": "what did you tell him",
+        "predicted_class": "you can do it",
+        "correct": false,
+        "confidence": 0.1493
+      },
+      "time_4": {
+        "true_class": "let him take time",
+        "predicted_class": "let him take time",
+        "correct": true,
+        "confidence": 0.5192
+      },
+      "tired_4": {
+        "true_class": "i am tired",
+        "predicted_class": "i am feeling bored",
+        "correct": false,
+        "confidence": 0.2975
+      },
+      "train_4": {
+        "true_class": "he came by train",
+        "predicted_class": "why are you angry",
+        "correct": false,
+        "confidence": 0.2753
+      },
+      "trust_4": {
+        "true_class": "how can i trust you",
+        "predicted_class": "how can i trust you",
+        "correct": true,
+        "confidence": 0.0965
+      },
+      "truth_3": {
+        "true_class": "tell me truth",
+        "predicted_class": "i am suffering from fever",
+        "correct": false,
+        "confidence": 0.2539
+      },
+      "turn_on_4": {
+        "true_class": "turn on light turn off light",
+        "predicted_class": "turn on light turn off light",
+        "correct": true,
+        "confidence": 0.4667
+      },
+      "understand_4": {
+        "true_class": "try to understand",
+        "predicted_class": "try to understand",
+        "correct": true,
+        "confidence": 0.3262
+      },
+      "very_happy_3": {
+        "true_class": "i am very happy",
+        "predicted_class": "i am very happy",
+        "correct": true,
+        "confidence": 0.341
+      },
+      "way_3": {
+        "true_class": "he is on the way",
+        "predicted_class": "you can do it",
+        "correct": false,
+        "confidence": 0.2553
+      },
+      "welcome_4": {
+        "true_class": "you are welcome",
+        "predicted_class": "you are welcome",
+        "correct": true,
+        "confidence": 0.3582
+      },
+      "worry_3": {
+        "true_class": "do not worry",
+        "predicted_class": "do not worry",
+        "correct": true,
+        "confidence": 0.3276
+      }
+    },
+    "7": {
+      "abuse_3": {
+        "true_class": "do not abuse him",
+        "predicted_class": "speak softly",
+        "correct": false,
+        "confidence": 0.302
+      },
+      "afraid_4": {
+        "true_class": "i am afraid of that",
+        "predicted_class": "i am afraid of that",
+        "correct": true,
+        "confidence": 0.9757
+      },
+      "agree_4": {
+        "true_class": "i do not agree",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.805
+      },
+      "angry_4": {
+        "true_class": "why are you angry",
+        "predicted_class": "which collegeschool are you from",
+        "correct": false,
+        "confidence": 0.3785
+      },
+      "bad_4": {
+        "true_class": "you are bad",
+        "predicted_class": "you are bad",
+        "correct": true,
+        "confidence": 0.541
+      },
+      "beautiful_3": {
+        "true_class": "This place is beautiful",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.2298
+      },
+      "become_4": {
+        "true_class": "what do you want to become",
+        "predicted_class": "i somehow got to know about it",
+        "correct": false,
+        "confidence": 0.4173
+      },
+      "bed_4": {
+        "true_class": "prepare the bed",
+        "predicted_class": "prepare the bed",
+        "correct": true,
+        "confidence": 0.9878
+      },
+      "bored_4": {
+        "true_class": "i am feeling bored",
+        "predicted_class": "i am feeling bored",
+        "correct": true,
+        "confidence": 0.402
+      },
+      "can_do_4": {
+        "true_class": "you can do it",
+        "predicted_class": "you can do it",
+        "correct": true,
+        "confidence": 0.5427
+      },
+      "cold_4": {
+        "true_class": "i am feeling cold",
+        "predicted_class": "i am feeling cold",
+        "correct": true,
+        "confidence": 0.5204
+      },
+      "comb_4": {
+        "true_class": "comb your hair",
+        "predicted_class": "comb your hair",
+        "correct": true,
+        "confidence": 0.956
+      },
+      "congratulations_4": {
+        "true_class": "congratulations",
+        "predicted_class": "congratulations",
+        "correct": true,
+        "confidence": 0.2311
+      },
+      "crying_4": {
+        "true_class": "why are you crying",
+        "predicted_class": "tell me truth",
+        "correct": false,
+        "confidence": 0.2015
+      },
+      "dare_4": {
+        "true_class": "how dare you",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.3483
+      },
+      "difference_4": {
+        "true_class": "it does not make any difference to me",
+        "predicted_class": "it does not make any difference to me",
+        "correct": true,
+        "confidence": 0.6911
+      },
+      "disappointed_4": {
+        "true_class": "why are you disappointed",
+        "predicted_class": "i somehow got to know about it",
+        "correct": false,
+        "confidence": 0.5612
+      },
+      "enjoy_2": {
+        "true_class": "i enjoyed a lot",
+        "predicted_class": "This place is beautiful",
+        "correct": false,
+        "confidence": 0.6434
+      },
+      "favour_4": {
+        "true_class": "do me a favour",
+        "predicted_class": "can i help you",
+        "correct": false,
+        "confidence": 0.5232
+      },
+      "fever_4": {
+        "true_class": "i am suffering from fever",
+        "predicted_class": "i am suffering from fever",
+        "correct": true,
+        "confidence": 0.5766
+      },
+      "fine_thank_4": {
+        "true_class": "i am fine. thank you sir",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.503
+      },
+      "food_3": {
+        "true_class": "had your food",
+        "predicted_class": "how can i trust you",
+        "correct": false,
+        "confidence": 0.4417
+      },
+      "free_4": {
+        "true_class": "are you free today",
+        "predicted_class": "are you free today",
+        "correct": true,
+        "confidence": 0.9374
+      },
+      "friend_3": {
+        "true_class": "he she is my friend",
+        "predicted_class": "do me a favour",
+        "correct": false,
+        "confidence": 0.2974
+      },
+      "good_4": {
+        "true_class": "you are good",
+        "predicted_class": "you are good",
+        "correct": true,
+        "confidence": 0.7644
+      },
+      "got_hurt_4": {
+        "true_class": "i got hurt",
+        "predicted_class": "i got hurt",
+        "correct": true,
+        "confidence": 0.4294
+      },
+      "happen": {
+        "true_class": "what happened",
+        "predicted_class": "try to understand",
+        "correct": false,
+        "confidence": 0.6283
+      },
+      "hate_it": {
+        "true_class": "i do not like it",
+        "predicted_class": "i do not like it",
+        "correct": true,
+        "confidence": 0.3341
+      },
+      "heart_4": {
+        "true_class": "do not take it to the heart",
+        "predicted_class": "do not take it to the heart",
+        "correct": true,
+        "confidence": 0.3623
+      },
+      "help_4": {
+        "true_class": "can i help you",
+        "predicted_class": "i do not mean it",
+        "correct": false,
+        "confidence": 0.5864
+      },
+      "hurt_me_3": {
+        "true_class": "do not hurt me",
+        "predicted_class": "do not hurt me",
+        "correct": true,
+        "confidence": 0.8066
+      },
+      "i_am_crying_4": {
+        "true_class": "i am crying",
+        "predicted_class": "i am crying",
+        "correct": true,
+        "confidence": 0.5723
+      },
+      "leave_4": {
+        "true_class": "when will the train leave",
+        "predicted_class": "i am fine. thank you sir",
+        "correct": false,
+        "confidence": 0.3395
+      },
+      "me_angry_4": {
+        "true_class": "do not make me angry",
+        "predicted_class": "do not make me angry",
+        "correct": true,
+        "confidence": 0.6973
+      },
+      "mean_4": {
+        "true_class": "i do not mean it",
+        "predicted_class": "i do not mean it",
+        "correct": true,
+        "confidence": 0.3366
+      },
+      "medicine_4": {
+        "true_class": "you need a medicine, take this one",
+        "predicted_class": "you need a medicine, take this one",
+        "correct": true,
+        "confidence": 0.7755
+      },
+      "need_something_2": {
+        "true_class": "do you need something",
+        "predicted_class": "do you need something",
+        "correct": true,
+        "confidence": 0.4505
+      },
+      "outside_3": {
+        "true_class": "shall we go outside",
+        "predicted_class": "which collegeschool are you from",
+        "correct": false,
+        "confidence": 0.3415
+      },
+      "pour_4": {
+        "true_class": "pour some more water into the glass",
+        "predicted_class": "i am fine. thank you sir",
+        "correct": false,
+        "confidence": 0.1597
+      },
+      "promise_4": {
+        "true_class": "i promise",
+        "predicted_class": "i promise",
+        "correct": true,
+        "confidence": 0.5144
+      },
+      "room_3": {
+        "true_class": "He is going into the room",
+        "predicted_class": "which collegeschool are you from",
+        "correct": false,
+        "confidence": 0.4671
+      },
+      "serve_4": {
+        "true_class": "serve the food",
+        "predicted_class": "you are welcome",
+        "correct": false,
+        "confidence": 0.4452
+      },
+      "shirt_4": {
+        "true_class": "wear the shirt",
+        "predicted_class": "wear the shirt",
+        "correct": true,
+        "confidence": 0.7905
+      },
+      "sleep_5": {
+        "true_class": "go and sleep",
+        "predicted_class": "go and sleep",
+        "correct": true,
+        "confidence": 0.9433
+      },
+      "softly_4": {
+        "true_class": "speak softly",
+        "predicted_class": "he is on the way",
+        "correct": false,
+        "confidence": 0.2644
+      },
+      "somehow_4": {
+        "true_class": "i somehow got to know about it",
+        "predicted_class": "i somehow got to know about it",
+        "correct": true,
+        "confidence": 0.8719
+      },
+      "sorry_hear_4": {
+        "true_class": "i am so sorry to hear that",
+        "predicted_class": "i am so sorry to hear that",
+        "correct": true,
+        "confidence": 0.7666
+      },
+      "stubborn_4": {
+        "true_class": "do not be stubborn",
+        "predicted_class": "do not be stubborn",
+        "correct": true,
+        "confidence": 0.9276
+      },
+      "take_care_4": {
+        "true_class": "take care of yourself",
+        "predicted_class": "take care of yourself",
+        "correct": true,
+        "confidence": 0.2952
+      },
+      "tell_him_3": {
+        "true_class": "what did you tell him",
+        "predicted_class": "you can do it",
+        "correct": false,
+        "confidence": 0.3167
+      },
+      "time_4": {
+        "true_class": "let him take time",
+        "predicted_class": "let him take time",
+        "correct": true,
+        "confidence": 0.3152
+      },
+      "tired_4": {
+        "true_class": "i am tired",
+        "predicted_class": "i am feeling bored",
+        "correct": false,
+        "confidence": 0.2252
+      },
+      "train_4": {
+        "true_class": "he came by train",
+        "predicted_class": "which collegeschool are you from",
+        "correct": false,
+        "confidence": 0.5429
+      },
+      "trust_4": {
+        "true_class": "how can i trust you",
+        "predicted_class": "try to understand",
+        "correct": false,
+        "confidence": 0.4268
+      },
+      "truth_3": {
+        "true_class": "tell me truth",
+        "predicted_class": "tell me truth",
+        "correct": true,
+        "confidence": 0.807
+      },
+      "turn_on_4": {
+        "true_class": "turn on light turn off light",
+        "predicted_class": "turn on light turn off light",
+        "correct": true,
+        "confidence": 0.613
+      },
+      "understand_4": {
+        "true_class": "try to understand",
+        "predicted_class": "try to understand",
+        "correct": true,
+        "confidence": 0.5627
+      },
+      "very_happy_3": {
+        "true_class": "i am very happy",
+        "predicted_class": "i am very happy",
+        "correct": true,
+        "confidence": 0.2933
+      },
+      "way_3": {
+        "true_class": "he is on the way",
+        "predicted_class": "you can do it",
+        "correct": false,
+        "confidence": 0.6433
+      },
+      "welcome_4": {
+        "true_class": "you are welcome",
+        "predicted_class": "you are welcome",
+        "correct": true,
+        "confidence": 0.3621
+      },
+      "worry_3": {
+        "true_class": "do not worry",
+        "predicted_class": "do not hurt me",
+        "correct": false,
+        "confidence": 0.2566
+      }
+    },
+    "21": {
+      "abuse_3": {
+        "true_class": "do not abuse him",
+        "predicted_class": "do not abuse him",
+        "correct": true,
+        "confidence": 0.243
+      },
+      "afraid_4": {
+        "true_class": "i am afraid of that",
+        "predicted_class": "i am afraid of that",
+        "correct": true,
+        "confidence": 0.9596
+      },
+      "agree_4": {
+        "true_class": "i do not agree",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.7778
+      },
+      "angry_4": {
+        "true_class": "why are you angry",
+        "predicted_class": "try to understand",
+        "correct": false,
+        "confidence": 0.5632
+      },
+      "bad_4": {
+        "true_class": "you are bad",
+        "predicted_class": "you are bad",
+        "correct": true,
+        "confidence": 0.5794
+      },
+      "beautiful_3": {
+        "true_class": "This place is beautiful",
+        "predicted_class": "i do not mean it",
+        "correct": false,
+        "confidence": 0.8246
+      },
+      "become_4": {
+        "true_class": "what do you want to become",
+        "predicted_class": "he is on the way",
+        "correct": false,
+        "confidence": 0.4704
+      },
+      "bed_4": {
+        "true_class": "prepare the bed",
+        "predicted_class": "prepare the bed",
+        "correct": true,
+        "confidence": 0.9979
+      },
+      "bored_4": {
+        "true_class": "i am feeling bored",
+        "predicted_class": "i am feeling bored",
+        "correct": true,
+        "confidence": 0.4835
+      },
+      "can_do_4": {
+        "true_class": "you can do it",
+        "predicted_class": "you can do it",
+        "correct": true,
+        "confidence": 0.4842
+      },
+      "cold_4": {
+        "true_class": "i am feeling cold",
+        "predicted_class": "i am feeling cold",
+        "correct": true,
+        "confidence": 0.8427
+      },
+      "comb_4": {
+        "true_class": "comb your hair",
+        "predicted_class": "comb your hair",
+        "correct": true,
+        "confidence": 0.9934
+      },
+      "congratulations_4": {
+        "true_class": "congratulations",
+        "predicted_class": "you are good",
+        "correct": false,
+        "confidence": 0.4457
+      },
+      "crying_4": {
+        "true_class": "why are you crying",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.6368
+      },
+      "dare_4": {
+        "true_class": "how dare you",
+        "predicted_class": "i do not mean it",
+        "correct": false,
+        "confidence": 0.8436
+      },
+      "difference_4": {
+        "true_class": "it does not make any difference to me",
+        "predicted_class": "it does not make any difference to me",
+        "correct": true,
+        "confidence": 0.6898
+      },
+      "disappointed_4": {
+        "true_class": "why are you disappointed",
+        "predicted_class": "i somehow got to know about it",
+        "correct": false,
+        "confidence": 0.7243
+      },
+      "enjoy_2": {
+        "true_class": "i enjoyed a lot",
+        "predicted_class": "This place is beautiful",
+        "correct": false,
+        "confidence": 0.3579
+      },
+      "favour_4": {
+        "true_class": "do me a favour",
+        "predicted_class": "i promise",
+        "correct": false,
+        "confidence": 0.7609
+      },
+      "fever_4": {
+        "true_class": "i am suffering from fever",
+        "predicted_class": "i am suffering from fever",
+        "correct": true,
+        "confidence": 0.7164
+      },
+      "fine_thank_4": {
+        "true_class": "i am fine. thank you sir",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.3875
+      },
+      "food_3": {
+        "true_class": "had your food",
+        "predicted_class": "had your food",
+        "correct": true,
+        "confidence": 0.4298
+      },
+      "free_4": {
+        "true_class": "are you free today",
+        "predicted_class": "are you free today",
+        "correct": true,
+        "confidence": 0.9859
+      },
+      "friend_3": {
+        "true_class": "he she is my friend",
+        "predicted_class": "do me a favour",
+        "correct": false,
+        "confidence": 0.4775
+      },
+      "good_4": {
+        "true_class": "you are good",
+        "predicted_class": "you are good",
+        "correct": true,
+        "confidence": 0.9143
+      },
+      "got_hurt_4": {
+        "true_class": "i got hurt",
+        "predicted_class": "i got hurt",
+        "correct": true,
+        "confidence": 0.9192
+      },
+      "happen": {
+        "true_class": "what happened",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.3609
+      },
+      "hate_it": {
+        "true_class": "i do not like it",
+        "predicted_class": "try to understand",
+        "correct": false,
+        "confidence": 0.904
+      },
+      "heart_4": {
+        "true_class": "do not take it to the heart",
+        "predicted_class": "do not take it to the heart",
+        "correct": true,
+        "confidence": 0.5094
+      },
+      "help_4": {
+        "true_class": "can i help you",
+        "predicted_class": "i do not mean it",
+        "correct": false,
+        "confidence": 0.465
+      },
+      "hurt_me_3": {
+        "true_class": "do not hurt me",
+        "predicted_class": "do not hurt me",
+        "correct": true,
+        "confidence": 0.8854
+      },
+      "i_am_crying_4": {
+        "true_class": "i am crying",
+        "predicted_class": "i am feeling cold",
+        "correct": false,
+        "confidence": 0.5019
+      },
+      "leave_4": {
+        "true_class": "when will the train leave",
+        "predicted_class": "congratulations",
+        "correct": false,
+        "confidence": 0.4075
+      },
+      "me_angry_4": {
+        "true_class": "do not make me angry",
+        "predicted_class": "do not make me angry",
+        "correct": true,
+        "confidence": 0.9467
+      },
+      "mean_4": {
+        "true_class": "i do not mean it",
+        "predicted_class": "i do not mean it",
+        "correct": true,
+        "confidence": 0.8006
+      },
+      "medicine_4": {
+        "true_class": "you need a medicine, take this one",
+        "predicted_class": "you need a medicine, take this one",
+        "correct": true,
+        "confidence": 0.9307
+      },
+      "need_something_2": {
+        "true_class": "do you need something",
+        "predicted_class": "do you need something",
+        "correct": true,
+        "confidence": 0.4397
+      },
+      "outside_3": {
+        "true_class": "shall we go outside",
+        "predicted_class": "shall we go outside",
+        "correct": true,
+        "confidence": 0.5676
+      },
+      "pour_4": {
+        "true_class": "pour some more water into the glass",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.3249
+      },
+      "promise_4": {
+        "true_class": "i promise",
+        "predicted_class": "i do not mean it",
+        "correct": false,
+        "confidence": 0.8058
+      },
+      "room_3": {
+        "true_class": "He is going into the room",
+        "predicted_class": "He is going into the room",
+        "correct": true,
+        "confidence": 0.5659
+      },
+      "serve_4": {
+        "true_class": "serve the food",
+        "predicted_class": "let him take time",
+        "correct": false,
+        "confidence": 0.2377
+      },
+      "shirt_4": {
+        "true_class": "wear the shirt",
+        "predicted_class": "wear the shirt",
+        "correct": true,
+        "confidence": 0.3166
+      },
+      "sleep_5": {
+        "true_class": "go and sleep",
+        "predicted_class": "go and sleep",
+        "correct": true,
+        "confidence": 0.708
+      },
+      "softly_4": {
+        "true_class": "speak softly",
+        "predicted_class": "you are good",
+        "correct": false,
+        "confidence": 0.3483
+      },
+      "somehow_4": {
+        "true_class": "i somehow got to know about it",
+        "predicted_class": "i somehow got to know about it",
+        "correct": true,
+        "confidence": 0.9814
+      },
+      "sorry_hear_4": {
+        "true_class": "i am so sorry to hear that",
+        "predicted_class": "i am so sorry to hear that",
+        "correct": true,
+        "confidence": 0.9034
+      },
+      "stubborn_4": {
+        "true_class": "do not be stubborn",
+        "predicted_class": "are you free today",
+        "correct": false,
+        "confidence": 0.6999
+      },
+      "take_care_4": {
+        "true_class": "take care of yourself",
+        "predicted_class": "take care of yourself",
+        "correct": true,
+        "confidence": 0.658
+      },
+      "tell_him_3": {
+        "true_class": "what did you tell him",
+        "predicted_class": "you can do it",
+        "correct": false,
+        "confidence": 0.7465
+      },
+      "time_4": {
+        "true_class": "let him take time",
+        "predicted_class": "let him take time",
+        "correct": true,
+        "confidence": 0.7626
+      },
+      "tired_4": {
+        "true_class": "i am tired",
+        "predicted_class": "i am sitting in the class",
+        "correct": false,
+        "confidence": 0.3478
+      },
+      "train_4": {
+        "true_class": "he came by train",
+        "predicted_class": "which collegeschool are you from",
+        "correct": false,
+        "confidence": 0.5867
+      },
+      "trust_4": {
+        "true_class": "how can i trust you",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.485
+      },
+      "truth_3": {
+        "true_class": "tell me truth",
+        "predicted_class": "tell me truth",
+        "correct": true,
+        "confidence": 0.6133
+      },
+      "turn_on_4": {
+        "true_class": "turn on light turn off light",
+        "predicted_class": "turn on light turn off light",
+        "correct": true,
+        "confidence": 0.9347
+      },
+      "understand_4": {
+        "true_class": "try to understand",
+        "predicted_class": "try to understand",
+        "correct": true,
+        "confidence": 0.5368
+      },
+      "very_happy_3": {
+        "true_class": "i am very happy",
+        "predicted_class": "i am very happy",
+        "correct": true,
+        "confidence": 0.8928
+      },
+      "way_3": {
+        "true_class": "he is on the way",
+        "predicted_class": "he is on the way",
+        "correct": true,
+        "confidence": 0.5878
+      },
+      "welcome_4": {
+        "true_class": "you are welcome",
+        "predicted_class": "you are welcome",
+        "correct": true,
+        "confidence": 0.6323
+      },
+      "worry_3": {
+        "true_class": "do not worry",
+        "predicted_class": "do not worry",
+        "correct": true,
+        "confidence": 0.6204
+      }
+    },
+    "123": {
+      "abuse_3": {
+        "true_class": "do not abuse him",
+        "predicted_class": "i am suffering from fever",
+        "correct": false,
+        "confidence": 0.169
+      },
+      "afraid_4": {
+        "true_class": "i am afraid of that",
+        "predicted_class": "i am afraid of that",
+        "correct": true,
+        "confidence": 0.7343
+      },
+      "agree_4": {
+        "true_class": "i do not agree",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.7815
+      },
+      "angry_4": {
+        "true_class": "why are you angry",
+        "predicted_class": "do not make me angry",
+        "correct": false,
+        "confidence": 0.5248
+      },
+      "bad_4": {
+        "true_class": "you are bad",
+        "predicted_class": "you are bad",
+        "correct": true,
+        "confidence": 0.2163
+      },
+      "beautiful_3": {
+        "true_class": "This place is beautiful",
+        "predicted_class": "i do not mean it",
+        "correct": false,
+        "confidence": 0.4319
+      },
+      "become_4": {
+        "true_class": "what do you want to become",
+        "predicted_class": "i somehow got to know about it",
+        "correct": false,
+        "confidence": 0.6648
+      },
+      "bed_4": {
+        "true_class": "prepare the bed",
+        "predicted_class": "prepare the bed",
+        "correct": true,
+        "confidence": 0.9731
+      },
+      "bored_4": {
+        "true_class": "i am feeling bored",
+        "predicted_class": "i am feeling bored",
+        "correct": true,
+        "confidence": 0.8107
+      },
+      "can_do_4": {
+        "true_class": "you can do it",
+        "predicted_class": "you can do it",
+        "correct": true,
+        "confidence": 0.649
+      },
+      "cold_4": {
+        "true_class": "i am feeling cold",
+        "predicted_class": "congratulations",
+        "correct": false,
+        "confidence": 0.504
+      },
+      "comb_4": {
+        "true_class": "comb your hair",
+        "predicted_class": "comb your hair",
+        "correct": true,
+        "confidence": 0.9649
+      },
+      "congratulations_4": {
+        "true_class": "congratulations",
+        "predicted_class": "congratulations",
+        "correct": true,
+        "confidence": 0.21
+      },
+      "crying_4": {
+        "true_class": "why are you crying",
+        "predicted_class": "how dare you",
+        "correct": false,
+        "confidence": 0.208
+      },
+      "dare_4": {
+        "true_class": "how dare you",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.7206
+      },
+      "difference_4": {
+        "true_class": "it does not make any difference to me",
+        "predicted_class": "it does not make any difference to me",
+        "correct": true,
+        "confidence": 0.8172
+      },
+      "disappointed_4": {
+        "true_class": "why are you disappointed",
+        "predicted_class": "i somehow got to know about it",
+        "correct": false,
+        "confidence": 0.2883
+      },
+      "enjoy_2": {
+        "true_class": "i enjoyed a lot",
+        "predicted_class": "This place is beautiful",
+        "correct": false,
+        "confidence": 0.5657
+      },
+      "favour_4": {
+        "true_class": "do me a favour",
+        "predicted_class": "can i help you",
+        "correct": false,
+        "confidence": 0.6125
+      },
+      "fever_4": {
+        "true_class": "i am suffering from fever",
+        "predicted_class": "i am suffering from fever",
+        "correct": true,
+        "confidence": 0.8815
+      },
+      "fine_thank_4": {
+        "true_class": "i am fine. thank you sir",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.6734
+      },
+      "food_3": {
+        "true_class": "had your food",
+        "predicted_class": "had your food",
+        "correct": true,
+        "confidence": 0.2842
+      },
+      "free_4": {
+        "true_class": "are you free today",
+        "predicted_class": "are you free today",
+        "correct": true,
+        "confidence": 0.887
+      },
+      "friend_3": {
+        "true_class": "he she is my friend",
+        "predicted_class": "do me a favour",
+        "correct": false,
+        "confidence": 0.5282
+      },
+      "good_4": {
+        "true_class": "you are good",
+        "predicted_class": "you are good",
+        "correct": true,
+        "confidence": 0.5008
+      },
+      "got_hurt_4": {
+        "true_class": "i got hurt",
+        "predicted_class": "i got hurt",
+        "correct": true,
+        "confidence": 0.7612
+      },
+      "happen": {
+        "true_class": "what happened",
+        "predicted_class": "i am fine. thank you sir",
+        "correct": false,
+        "confidence": 0.1479
+      },
+      "hate_it": {
+        "true_class": "i do not like it",
+        "predicted_class": "i do not like it",
+        "correct": true,
+        "confidence": 0.4038
+      },
+      "heart_4": {
+        "true_class": "do not take it to the heart",
+        "predicted_class": "do not take it to the heart",
+        "correct": true,
+        "confidence": 0.3716
+      },
+      "help_4": {
+        "true_class": "can i help you",
+        "predicted_class": "i do not mean it",
+        "correct": false,
+        "confidence": 0.5112
+      },
+      "hurt_me_3": {
+        "true_class": "do not hurt me",
+        "predicted_class": "do not hurt me",
+        "correct": true,
+        "confidence": 0.7429
+      },
+      "i_am_crying_4": {
+        "true_class": "i am crying",
+        "predicted_class": "i am crying",
+        "correct": true,
+        "confidence": 0.5362
+      },
+      "leave_4": {
+        "true_class": "when will the train leave",
+        "predicted_class": "i am very happy",
+        "correct": false,
+        "confidence": 0.4327
+      },
+      "me_angry_4": {
+        "true_class": "do not make me angry",
+        "predicted_class": "do not make me angry",
+        "correct": true,
+        "confidence": 0.8784
+      },
+      "mean_4": {
+        "true_class": "i do not mean it",
+        "predicted_class": "He is going into the room",
+        "correct": false,
+        "confidence": 0.2582
+      },
+      "medicine_4": {
+        "true_class": "you need a medicine, take this one",
+        "predicted_class": "you need a medicine, take this one",
+        "correct": true,
+        "confidence": 0.8773
+      },
+      "need_something_2": {
+        "true_class": "do you need something",
+        "predicted_class": "do you need something",
+        "correct": true,
+        "confidence": 0.3128
+      },
+      "outside_3": {
+        "true_class": "shall we go outside",
+        "predicted_class": "i am sitting in the class",
+        "correct": false,
+        "confidence": 0.2154
+      },
+      "pour_4": {
+        "true_class": "pour some more water into the glass",
+        "predicted_class": "i am fine. thank you sir",
+        "correct": false,
+        "confidence": 0.1675
+      },
+      "promise_4": {
+        "true_class": "i promise",
+        "predicted_class": "i promise",
+        "correct": true,
+        "confidence": 0.6944
+      },
+      "room_3": {
+        "true_class": "He is going into the room",
+        "predicted_class": "He is going into the room",
+        "correct": true,
+        "confidence": 0.3684
+      },
+      "serve_4": {
+        "true_class": "serve the food",
+        "predicted_class": "let him take time",
+        "correct": false,
+        "confidence": 0.3109
+      },
+      "shirt_4": {
+        "true_class": "wear the shirt",
+        "predicted_class": "wear the shirt",
+        "correct": true,
+        "confidence": 0.7754
+      },
+      "sleep_5": {
+        "true_class": "go and sleep",
+        "predicted_class": "go and sleep",
+        "correct": true,
+        "confidence": 0.7495
+      },
+      "softly_4": {
+        "true_class": "speak softly",
+        "predicted_class": "he is on the way",
+        "correct": false,
+        "confidence": 0.4299
+      },
+      "somehow_4": {
+        "true_class": "i somehow got to know about it",
+        "predicted_class": "i somehow got to know about it",
+        "correct": true,
+        "confidence": 0.8285
+      },
+      "sorry_hear_4": {
+        "true_class": "i am so sorry to hear that",
+        "predicted_class": "i am so sorry to hear that",
+        "correct": true,
+        "confidence": 0.6517
+      },
+      "stubborn_4": {
+        "true_class": "do not be stubborn",
+        "predicted_class": "do not be stubborn",
+        "correct": true,
+        "confidence": 0.6198
+      },
+      "take_care_4": {
+        "true_class": "take care of yourself",
+        "predicted_class": "take care of yourself",
+        "correct": true,
+        "confidence": 0.6695
+      },
+      "tell_him_3": {
+        "true_class": "what did you tell him",
+        "predicted_class": "you can do it",
+        "correct": false,
+        "confidence": 0.2634
+      },
+      "time_4": {
+        "true_class": "let him take time",
+        "predicted_class": "i do not agree",
+        "correct": false,
+        "confidence": 0.4429
+      },
+      "tired_4": {
+        "true_class": "i am tired",
+        "predicted_class": "i am feeling bored",
+        "correct": false,
+        "confidence": 0.2659
+      },
+      "train_4": {
+        "true_class": "he came by train",
+        "predicted_class": "why are you angry",
+        "correct": false,
+        "confidence": 0.4804
+      },
+      "trust_4": {
+        "true_class": "how can i trust you",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.2067
+      },
+      "truth_3": {
+        "true_class": "tell me truth",
+        "predicted_class": "tell me truth",
+        "correct": true,
+        "confidence": 0.7535
+      },
+      "turn_on_4": {
+        "true_class": "turn on light turn off light",
+        "predicted_class": "turn on light turn off light",
+        "correct": true,
+        "confidence": 0.8318
+      },
+      "understand_4": {
+        "true_class": "try to understand",
+        "predicted_class": "try to understand",
+        "correct": true,
+        "confidence": 0.5722
+      },
+      "very_happy_3": {
+        "true_class": "i am very happy",
+        "predicted_class": "i am very happy",
+        "correct": true,
+        "confidence": 0.6046
+      },
+      "way_3": {
+        "true_class": "he is on the way",
+        "predicted_class": "you can do it",
+        "correct": false,
+        "confidence": 0.5221
+      },
+      "welcome_4": {
+        "true_class": "you are welcome",
+        "predicted_class": "you are welcome",
+        "correct": true,
+        "confidence": 0.6845
+      },
+      "worry_3": {
+        "true_class": "do not worry",
+        "predicted_class": "do not worry",
+        "correct": true,
+        "confidence": 0.2177
+      }
+    },
+    "2026": {
+      "abuse_3": {
+        "true_class": "do not abuse him",
+        "predicted_class": "which collegeschool are you from",
+        "correct": false,
+        "confidence": 0.2421
+      },
+      "afraid_4": {
+        "true_class": "i am afraid of that",
+        "predicted_class": "i am afraid of that",
+        "correct": true,
+        "confidence": 0.9426
+      },
+      "agree_4": {
+        "true_class": "i do not agree",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.1909
+      },
+      "angry_4": {
+        "true_class": "why are you angry",
+        "predicted_class": "try to understand",
+        "correct": false,
+        "confidence": 0.3099
+      },
+      "bad_4": {
+        "true_class": "you are bad",
+        "predicted_class": "you can do it",
+        "correct": false,
+        "confidence": 0.5042
+      },
+      "beautiful_3": {
+        "true_class": "This place is beautiful",
+        "predicted_class": "i do not mean it",
+        "correct": false,
+        "confidence": 0.4647
+      },
+      "become_4": {
+        "true_class": "what do you want to become",
+        "predicted_class": "i somehow got to know about it",
+        "correct": false,
+        "confidence": 0.4809
+      },
+      "bed_4": {
+        "true_class": "prepare the bed",
+        "predicted_class": "prepare the bed",
+        "correct": true,
+        "confidence": 0.9936
+      },
+      "bored_4": {
+        "true_class": "i am feeling bored",
+        "predicted_class": "i am feeling bored",
+        "correct": true,
+        "confidence": 0.5852
+      },
+      "can_do_4": {
+        "true_class": "you can do it",
+        "predicted_class": "you can do it",
+        "correct": true,
+        "confidence": 0.6793
+      },
+      "cold_4": {
+        "true_class": "i am feeling cold",
+        "predicted_class": "i am feeling cold",
+        "correct": true,
+        "confidence": 0.445
+      },
+      "comb_4": {
+        "true_class": "comb your hair",
+        "predicted_class": "comb your hair",
+        "correct": true,
+        "confidence": 0.9431
+      },
+      "congratulations_4": {
+        "true_class": "congratulations",
+        "predicted_class": "congratulations",
+        "correct": true,
+        "confidence": 0.3457
+      },
+      "crying_4": {
+        "true_class": "why are you crying",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.3754
+      },
+      "dare_4": {
+        "true_class": "how dare you",
+        "predicted_class": "i am sitting in the class",
+        "correct": false,
+        "confidence": 0.1908
+      },
+      "difference_4": {
+        "true_class": "it does not make any difference to me",
+        "predicted_class": "i do not agree",
+        "correct": false,
+        "confidence": 0.5764
+      },
+      "disappointed_4": {
+        "true_class": "why are you disappointed",
+        "predicted_class": "i somehow got to know about it",
+        "correct": false,
+        "confidence": 0.4006
+      },
+      "enjoy_2": {
+        "true_class": "i enjoyed a lot",
+        "predicted_class": "He is going into the room",
+        "correct": false,
+        "confidence": 0.2649
+      },
+      "favour_4": {
+        "true_class": "do me a favour",
+        "predicted_class": "i promise",
+        "correct": false,
+        "confidence": 0.4432
+      },
+      "fever_4": {
+        "true_class": "i am suffering from fever",
+        "predicted_class": "i am suffering from fever",
+        "correct": true,
+        "confidence": 0.9459
+      },
+      "fine_thank_4": {
+        "true_class": "i am fine. thank you sir",
+        "predicted_class": "i am sitting in the class",
+        "correct": false,
+        "confidence": 0.2685
+      },
+      "food_3": {
+        "true_class": "had your food",
+        "predicted_class": "had your food",
+        "correct": true,
+        "confidence": 0.2758
+      },
+      "free_4": {
+        "true_class": "are you free today",
+        "predicted_class": "are you free today",
+        "correct": true,
+        "confidence": 0.7365
+      },
+      "friend_3": {
+        "true_class": "he she is my friend",
+        "predicted_class": "do me a favour",
+        "correct": false,
+        "confidence": 0.6798
+      },
+      "good_4": {
+        "true_class": "you are good",
+        "predicted_class": "you are good",
+        "correct": true,
+        "confidence": 0.4627
+      },
+      "got_hurt_4": {
+        "true_class": "i got hurt",
+        "predicted_class": "i got hurt",
+        "correct": true,
+        "confidence": 0.6147
+      },
+      "happen": {
+        "true_class": "what happened",
+        "predicted_class": "i am fine. thank you sir",
+        "correct": false,
+        "confidence": 0.5305
+      },
+      "hate_it": {
+        "true_class": "i do not like it",
+        "predicted_class": "i do not like it",
+        "correct": true,
+        "confidence": 0.6273
+      },
+      "heart_4": {
+        "true_class": "do not take it to the heart",
+        "predicted_class": "do not take it to the heart",
+        "correct": true,
+        "confidence": 0.6056
+      },
+      "help_4": {
+        "true_class": "can i help you",
+        "predicted_class": "i do not mean it",
+        "correct": false,
+        "confidence": 0.4742
+      },
+      "hurt_me_3": {
+        "true_class": "do not hurt me",
+        "predicted_class": "do not hurt me",
+        "correct": true,
+        "confidence": 0.6758
+      },
+      "i_am_crying_4": {
+        "true_class": "i am crying",
+        "predicted_class": "i am crying",
+        "correct": true,
+        "confidence": 0.7148
+      },
+      "leave_4": {
+        "true_class": "when will the train leave",
+        "predicted_class": "when will the train leave",
+        "correct": true,
+        "confidence": 0.2378
+      },
+      "me_angry_4": {
+        "true_class": "do not make me angry",
+        "predicted_class": "do not make me angry",
+        "correct": true,
+        "confidence": 0.8606
+      },
+      "mean_4": {
+        "true_class": "i do not mean it",
+        "predicted_class": "i do not mean it",
+        "correct": true,
+        "confidence": 0.6341
+      },
+      "medicine_4": {
+        "true_class": "you need a medicine, take this one",
+        "predicted_class": "you need a medicine, take this one",
+        "correct": true,
+        "confidence": 0.8576
+      },
+      "need_something_2": {
+        "true_class": "do you need something",
+        "predicted_class": "it does not make any difference to me",
+        "correct": false,
+        "confidence": 0.5302
+      },
+      "outside_3": {
+        "true_class": "shall we go outside",
+        "predicted_class": "you are welcome",
+        "correct": false,
+        "confidence": 0.2451
+      },
+      "pour_4": {
+        "true_class": "pour some more water into the glass",
+        "predicted_class": "i am fine. thank you sir",
+        "correct": false,
+        "confidence": 0.3606
+      },
+      "promise_4": {
+        "true_class": "i promise",
+        "predicted_class": "i promise",
+        "correct": true,
+        "confidence": 0.6424
+      },
+      "room_3": {
+        "true_class": "He is going into the room",
+        "predicted_class": "i am sitting in the class",
+        "correct": false,
+        "confidence": 0.2593
+      },
+      "serve_4": {
+        "true_class": "serve the food",
+        "predicted_class": "you are welcome",
+        "correct": false,
+        "confidence": 0.4642
+      },
+      "shirt_4": {
+        "true_class": "wear the shirt",
+        "predicted_class": "go and sleep",
+        "correct": false,
+        "confidence": 0.5706
+      },
+      "sleep_5": {
+        "true_class": "go and sleep",
+        "predicted_class": "go and sleep",
+        "correct": true,
+        "confidence": 0.9191
+      },
+      "softly_4": {
+        "true_class": "speak softly",
+        "predicted_class": "you can do it",
+        "correct": false,
+        "confidence": 0.6813
+      },
+      "somehow_4": {
+        "true_class": "i somehow got to know about it",
+        "predicted_class": "i somehow got to know about it",
+        "correct": true,
+        "confidence": 0.9095
+      },
+      "sorry_hear_4": {
+        "true_class": "i am so sorry to hear that",
+        "predicted_class": "i am so sorry to hear that",
+        "correct": true,
+        "confidence": 0.4836
+      },
+      "stubborn_4": {
+        "true_class": "do not be stubborn",
+        "predicted_class": "do not be stubborn",
+        "correct": true,
+        "confidence": 0.8989
+      },
+      "take_care_4": {
+        "true_class": "take care of yourself",
+        "predicted_class": "take care of yourself",
+        "correct": true,
+        "confidence": 0.738
+      },
+      "tell_him_3": {
+        "true_class": "what did you tell him",
+        "predicted_class": "you can do it",
+        "correct": false,
+        "confidence": 0.7936
+      },
+      "time_4": {
+        "true_class": "let him take time",
+        "predicted_class": "let him take time",
+        "correct": true,
+        "confidence": 0.2535
+      },
+      "tired_4": {
+        "true_class": "i am tired",
+        "predicted_class": "i am feeling bored",
+        "correct": false,
+        "confidence": 0.4485
+      },
+      "train_4": {
+        "true_class": "he came by train",
+        "predicted_class": "which collegeschool are you from",
+        "correct": false,
+        "confidence": 0.397
+      },
+      "trust_4": {
+        "true_class": "how can i trust you",
+        "predicted_class": "i do not agree",
+        "correct": false,
+        "confidence": 0.1908
+      },
+      "truth_3": {
+        "true_class": "tell me truth",
+        "predicted_class": "i am suffering from fever",
+        "correct": false,
+        "confidence": 0.7788
+      },
+      "turn_on_4": {
+        "true_class": "turn on light turn off light",
+        "predicted_class": "turn on light turn off light",
+        "correct": true,
+        "confidence": 0.5034
+      },
+      "understand_4": {
+        "true_class": "try to understand",
+        "predicted_class": "try to understand",
+        "correct": true,
+        "confidence": 0.7682
+      },
+      "very_happy_3": {
+        "true_class": "i am very happy",
+        "predicted_class": "i am very happy",
+        "correct": true,
+        "confidence": 0.3885
+      },
+      "way_3": {
+        "true_class": "he is on the way",
+        "predicted_class": "you can do it",
+        "correct": false,
+        "confidence": 0.6767
+      },
+      "welcome_4": {
+        "true_class": "you are welcome",
+        "predicted_class": "you are welcome",
+        "correct": true,
+        "confidence": 0.7143
+      },
+      "worry_3": {
+        "true_class": "do not worry",
+        "predicted_class": "do not worry",
+        "correct": true,
+        "confidence": 0.3657
+      }
+    }
+  },
+  "original_exp3a_reference_check": {
+    "fresh_seed42_matches_saved_original_3a_metrics": true,
+    "saved_original_3a_metrics": {
+      "accuracy": 0.5246,
+      "accuracy_pct": 52.46,
+      "correct_samples": 32,
+      "macro_f1_71class": 0.3826,
+      "active_class_macro_f1": 0.4454,
+      "val_loss": 2.2791
+    },
+    "fresh_5c_seed42_metrics": {
+      "accuracy": 0.5246,
+      "accuracy_pct": 52.46,
+      "correct_samples": 32,
+      "macro_f1_71class": 0.3826,
+      "active_class_macro_f1": 0.4454,
+      "val_loss": 2.2791
+    },
+    "fresh_seed42_minus_saved_original": {
+      "accuracy_pp": 0.0,
+      "macro_f1_71class": 0.0,
+      "val_loss": 0.0
+    }
+  },
+  "per_seed_paired_comparison": [
+    {
+      "seed": 42,
+      "baseline_3a": {
+        "accuracy": 0.5246,
+        "accuracy_pct": 52.46,
+        "correct_samples": 32,
+        "macro_f1_71class": 0.3826,
+        "active_class_macro_f1": 0.4454,
+        "macro_precision": 0.3549,
+        "macro_recall": 0.4507,
+        "val_loss": 2.2791
+      },
+      "temporal_4b": {
+        "accuracy": 0.541,
+        "accuracy_pct": 54.1,
+        "correct_samples": 33,
+        "macro_f1_71class": 0.392,
+        "active_class_macro_f1": 0.4563,
+        "macro_precision": 0.362,
+        "macro_recall": 0.4648,
+        "val_loss": 2.1377
+      },
+      "paired_difference_4b_minus_3a": {
+        "accuracy_pp": 1.64,
+        "correct_samples": 1,
+        "macro_f1_71class": 0.0094,
+        "active_class_macro_f1": 0.0109,
+        "macro_precision": 0.0071,
+        "macro_recall": 0.0141,
+        "val_loss": -0.1414
+      }
+    },
+    {
+      "seed": 7,
+      "baseline_3a": {
+        "accuracy": 0.5574,
+        "accuracy_pct": 55.74,
+        "correct_samples": 34,
+        "macro_f1_71class": 0.4249,
+        "active_class_macro_f1": 0.4945,
+        "macro_precision": 0.4042,
+        "macro_recall": 0.4789,
+        "val_loss": 1.9584
+      },
+      "temporal_4b": {
+        "accuracy": 0.3934,
+        "accuracy_pct": 39.34,
+        "correct_samples": 24,
+        "macro_f1_71class": 0.27,
+        "active_class_macro_f1": 0.3142,
+        "macro_precision": 0.2457,
+        "macro_recall": 0.338,
+        "val_loss": 2.8759
+      },
+      "paired_difference_4b_minus_3a": {
+        "accuracy_pp": -16.4,
+        "correct_samples": -10,
+        "macro_f1_71class": -0.1549,
+        "active_class_macro_f1": -0.1803,
+        "macro_precision": -0.1585,
+        "macro_recall": -0.1409,
+        "val_loss": 0.9175
+      }
+    },
+    {
+      "seed": 21,
+      "baseline_3a": {
+        "accuracy": 0.5738,
+        "accuracy_pct": 57.38,
+        "correct_samples": 35,
+        "macro_f1_71class": 0.4308,
+        "active_class_macro_f1": 0.5014,
+        "macro_precision": 0.4086,
+        "macro_recall": 0.493,
+        "val_loss": 2.1656
+      },
+      "temporal_4b": {
+        "accuracy": 0.5574,
+        "accuracy_pct": 55.74,
+        "correct_samples": 34,
+        "macro_f1_71class": 0.4049,
+        "active_class_macro_f1": 0.4713,
+        "macro_precision": 0.3781,
+        "macro_recall": 0.4789,
+        "val_loss": 2.2108
+      },
+      "paired_difference_4b_minus_3a": {
+        "accuracy_pp": -1.64,
+        "correct_samples": -1,
+        "macro_f1_71class": -0.0259,
+        "active_class_macro_f1": -0.0301,
+        "macro_precision": -0.0305,
+        "macro_recall": -0.0141,
+        "val_loss": 0.0452
+      }
+    },
+    {
+      "seed": 123,
+      "baseline_3a": {
+        "accuracy": 0.5574,
+        "accuracy_pct": 55.74,
+        "correct_samples": 34,
+        "macro_f1_71class": 0.4272,
+        "active_class_macro_f1": 0.4973,
+        "macro_precision": 0.4066,
+        "macro_recall": 0.4789,
+        "val_loss": 2.0611
+      },
+      "temporal_4b": {
+        "accuracy": 0.5574,
+        "accuracy_pct": 55.74,
+        "correct_samples": 34,
+        "macro_f1_71class": 0.4272,
+        "active_class_macro_f1": 0.4973,
+        "macro_precision": 0.4089,
+        "macro_recall": 0.4789,
+        "val_loss": 2.1724
+      },
+      "paired_difference_4b_minus_3a": {
+        "accuracy_pp": 0.0,
+        "correct_samples": 0,
+        "macro_f1_71class": 0.0,
+        "active_class_macro_f1": 0.0,
+        "macro_precision": 0.0023,
+        "macro_recall": 0.0,
+        "val_loss": 0.1113
+      }
+    },
+    {
+      "seed": 2026,
+      "baseline_3a": {
+        "accuracy": 0.5246,
+        "accuracy_pct": 52.46,
+        "correct_samples": 32,
+        "macro_f1_71class": 0.3967,
+        "active_class_macro_f1": 0.4618,
+        "macro_precision": 0.3761,
+        "macro_recall": 0.4507,
+        "val_loss": 2.3952
+      },
+      "temporal_4b": {
+        "accuracy": 0.5246,
+        "accuracy_pct": 52.46,
+        "correct_samples": 32,
+        "macro_f1_71class": 0.3836,
+        "active_class_macro_f1": 0.4465,
+        "macro_precision": 0.3585,
+        "macro_recall": 0.4507,
+        "val_loss": 2.1319
+      },
+      "paired_difference_4b_minus_3a": {
+        "accuracy_pp": 0.0,
+        "correct_samples": 0,
+        "macro_f1_71class": -0.0131,
+        "active_class_macro_f1": -0.0153,
+        "macro_precision": -0.0176,
+        "macro_recall": 0.0,
+        "val_loss": -0.2633
+      }
+    }
+  ],
+  "aggregate_baseline_3a": {
+    "accuracy": {
+      "mean": 0.5476,
+      "std_sample": 0.022,
+      "min": 0.5246,
+      "max": 0.5738
+    },
+    "macro_f1_71class": {
+      "mean": 0.4124,
+      "std_sample": 0.0215,
+      "min": 0.3826,
+      "max": 0.4308
+    },
+    "active_class_macro_f1": {
+      "mean": 0.4801,
+      "std_sample": 0.025,
+      "min": 0.4454,
+      "max": 0.5014
+    },
+    "macro_precision": {
+      "mean": 0.3901,
+      "std_sample": 0.0237,
+      "min": 0.3549,
+      "max": 0.4086
+    },
+    "macro_recall": {
+      "mean": 0.4704,
+      "std_sample": 0.0189,
+      "min": 0.4507,
+      "max": 0.493
+    },
+    "val_loss": {
+      "mean": 2.1719,
+      "std_sample": 0.1727,
+      "min": 1.9584,
+      "max": 2.3952
+    },
+    "accuracy_pct": {
+      "mean": 54.756,
+      "std_sample": 2.2003,
+      "min": 52.46,
+      "max": 57.38
+    }
+  },
+  "aggregate_temporal_4b": {
+    "accuracy": {
+      "mean": 0.5148,
+      "std_sample": 0.0692,
+      "min": 0.3934,
+      "max": 0.5574
+    },
+    "macro_f1_71class": {
+      "mean": 0.3755,
+      "std_sample": 0.0612,
+      "min": 0.27,
+      "max": 0.4272
+    },
+    "active_class_macro_f1": {
+      "mean": 0.4371,
+      "std_sample": 0.0713,
+      "min": 0.3142,
+      "max": 0.4973
+    },
+    "macro_precision": {
+      "mean": 0.3506,
+      "std_sample": 0.062,
+      "min": 0.2457,
+      "max": 0.4089
+    },
+    "macro_recall": {
+      "mean": 0.4423,
+      "std_sample": 0.0594,
+      "min": 0.338,
+      "max": 0.4789
+    },
+    "val_loss": {
+      "mean": 2.3057,
+      "std_sample": 0.3203,
+      "min": 2.1319,
+      "max": 2.8759
+    },
+    "accuracy_pct": {
+      "mean": 51.476,
+      "std_sample": 6.9192,
+      "min": 39.34,
+      "max": 55.74
+    }
+  },
+  "aggregate_paired_differences_4b_minus_3a": {
+    "accuracy_pp": {
+      "mean": -3.28,
+      "std_sample": 7.43,
+      "min": -16.4,
+      "max": 1.64
+    },
+    "correct_samples": {
+      "mean": -2.0,
+      "std_sample": 4.53
+    },
+    "macro_f1_71class": {
+      "mean": -0.0369,
+      "std_sample": 0.0673,
+      "min": -0.1549,
+      "max": 0.0094
+    },
+    "active_class_macro_f1": {
+      "mean": -0.043,
+      "std_sample": 0.0783
+    },
+    "macro_precision": {
+      "mean": -0.0394,
+      "std_sample": 0.0683
+    },
+    "macro_recall": {
+      "mean": -0.0282,
+      "std_sample": 0.0638
+    },
+    "val_loss": {
+      "mean": 0.1339,
+      "std_sample": 0.4626
+    },
+    "seeds_positive_accuracy": 1,
+    "seeds_negative_accuracy": 2,
+    "seeds_tied_accuracy": 2,
+    "seeds_positive_macro_f1": 1,
+    "seeds_negative_macro_f1": 3,
+    "seeds_positive_both": 1
+  },
+  "prediction_level_comparison_per_seed": {
+    "42": {
+      "corrected_count": 3,
+      "harmed_count": 2,
+      "prediction_changed_count": 10,
+      "prediction_unchanged_count": 51,
+      "corrected": [
+        {
+          "clip_id": "cold_4",
+          "true_class": "i am feeling cold",
+          "baseline_prediction": "i got hurt",
+          "temporal_prediction": "i am feeling cold"
+        },
+        {
+          "clip_id": "outside_3",
+          "true_class": "shall we go outside",
+          "baseline_prediction": "i am fine. thank you sir",
+          "temporal_prediction": "shall we go outside"
+        },
+        {
+          "clip_id": "room_3",
+          "true_class": "He is going into the room",
+          "baseline_prediction": "do you need something",
+          "temporal_prediction": "He is going into the room"
+        }
+      ],
+      "harmed": [
+        {
+          "clip_id": "congratulations_4",
+          "true_class": "congratulations",
+          "baseline_prediction": "congratulations",
+          "temporal_prediction": "you are good"
+        },
+        {
+          "clip_id": "difference_4",
+          "true_class": "it does not make any difference to me",
+          "baseline_prediction": "it does not make any difference to me",
+          "temporal_prediction": "do not be stubborn"
+        }
+      ],
+      "prediction_changed": [
+        "angry_4",
+        "cold_4",
+        "congratulations_4",
+        "crying_4",
+        "difference_4",
+        "happen",
+        "outside_3",
+        "pour_4",
+        "room_3",
+        "truth_3"
+      ],
+      "prediction_unchanged": [
+        "abuse_3",
+        "afraid_4",
+        "agree_4",
+        "bad_4",
+        "beautiful_3",
+        "become_4",
+        "bed_4",
+        "bored_4",
+        "can_do_4",
+        "comb_4",
+        "dare_4",
+        "disappointed_4",
+        "enjoy_2",
+        "favour_4",
+        "fever_4",
+        "fine_thank_4",
+        "food_3",
+        "free_4",
+        "friend_3",
+        "good_4",
+        "got_hurt_4",
+        "hate_it",
+        "heart_4",
+        "help_4",
+        "hurt_me_3",
+        "i_am_crying_4",
+        "leave_4",
+        "me_angry_4",
+        "mean_4",
+        "medicine_4",
+        "need_something_2",
+        "promise_4",
+        "serve_4",
+        "shirt_4",
+        "sleep_5",
+        "softly_4",
+        "somehow_4",
+        "sorry_hear_4",
+        "stubborn_4",
+        "take_care_4",
+        "tell_him_3",
+        "time_4",
+        "tired_4",
+        "train_4",
+        "trust_4",
+        "turn_on_4",
+        "understand_4",
+        "very_happy_3",
+        "way_3",
+        "welcome_4",
+        "worry_3"
+      ]
+    },
+    "7": {
+      "corrected_count": 0,
+      "harmed_count": 10,
+      "prediction_changed_count": 27,
+      "prediction_unchanged_count": 34,
+      "corrected": [],
+      "harmed": [
+        {
+          "clip_id": "bad_4",
+          "true_class": "you are bad",
+          "baseline_prediction": "you are bad",
+          "temporal_prediction": "you can do it"
+        },
+        {
+          "clip_id": "cold_4",
+          "true_class": "i am feeling cold",
+          "baseline_prediction": "i am feeling cold",
+          "temporal_prediction": "i got hurt"
+        },
+        {
+          "clip_id": "difference_4",
+          "true_class": "it does not make any difference to me",
+          "baseline_prediction": "it does not make any difference to me",
+          "temporal_prediction": "do not be stubborn"
+        },
+        {
+          "clip_id": "got_hurt_4",
+          "true_class": "i got hurt",
+          "baseline_prediction": "i got hurt",
+          "temporal_prediction": "do not hurt me"
+        },
+        {
+          "clip_id": "hate_it",
+          "true_class": "i do not like it",
+          "baseline_prediction": "i do not like it",
+          "temporal_prediction": "you can do it"
+        },
+        {
+          "clip_id": "mean_4",
+          "true_class": "i do not mean it",
+          "baseline_prediction": "i do not mean it",
+          "temporal_prediction": "prepare the bed"
+        },
+        {
+          "clip_id": "sorry_hear_4",
+          "true_class": "i am so sorry to hear that",
+          "baseline_prediction": "i am so sorry to hear that",
+          "temporal_prediction": "take care of yourself"
+        },
+        {
+          "clip_id": "take_care_4",
+          "true_class": "take care of yourself",
+          "baseline_prediction": "take care of yourself",
+          "temporal_prediction": "you can do it"
+        },
+        {
+          "clip_id": "very_happy_3",
+          "true_class": "i am very happy",
+          "baseline_prediction": "i am very happy",
+          "temporal_prediction": "i promise"
+        },
+        {
+          "clip_id": "welcome_4",
+          "true_class": "you are welcome",
+          "baseline_prediction": "you are welcome",
+          "temporal_prediction": "he came by train"
+        }
+      ],
+      "prediction_changed": [
+        "abuse_3",
+        "agree_4",
+        "angry_4",
+        "bad_4",
+        "beautiful_3",
+        "cold_4",
+        "crying_4",
+        "dare_4",
+        "difference_4",
+        "disappointed_4",
+        "fine_thank_4",
+        "food_3",
+        "friend_3",
+        "got_hurt_4",
+        "hate_it",
+        "mean_4",
+        "outside_3",
+        "pour_4",
+        "room_3",
+        "serve_4",
+        "softly_4",
+        "sorry_hear_4",
+        "take_care_4",
+        "train_4",
+        "very_happy_3",
+        "welcome_4",
+        "worry_3"
+      ],
+      "prediction_unchanged": [
+        "afraid_4",
+        "become_4",
+        "bed_4",
+        "bored_4",
+        "can_do_4",
+        "comb_4",
+        "congratulations_4",
+        "enjoy_2",
+        "favour_4",
+        "fever_4",
+        "free_4",
+        "good_4",
+        "happen",
+        "heart_4",
+        "help_4",
+        "hurt_me_3",
+        "i_am_crying_4",
+        "leave_4",
+        "me_angry_4",
+        "medicine_4",
+        "need_something_2",
+        "promise_4",
+        "shirt_4",
+        "sleep_5",
+        "somehow_4",
+        "stubborn_4",
+        "tell_him_3",
+        "time_4",
+        "tired_4",
+        "trust_4",
+        "truth_3",
+        "turn_on_4",
+        "understand_4",
+        "way_3"
+      ]
+    },
+    "21": {
+      "corrected_count": 1,
+      "harmed_count": 2,
+      "prediction_changed_count": 8,
+      "prediction_unchanged_count": 53,
+      "corrected": [
+        {
+          "clip_id": "i_am_crying_4",
+          "true_class": "i am crying",
+          "baseline_prediction": "i am feeling cold",
+          "temporal_prediction": "i am crying"
+        }
+      ],
+      "harmed": [
+        {
+          "clip_id": "fever_4",
+          "true_class": "i am suffering from fever",
+          "baseline_prediction": "i am suffering from fever",
+          "temporal_prediction": "tell me truth"
+        },
+        {
+          "clip_id": "heart_4",
+          "true_class": "do not take it to the heart",
+          "baseline_prediction": "do not take it to the heart",
+          "temporal_prediction": "do not be stubborn"
+        }
+      ],
+      "prediction_changed": [
+        "enjoy_2",
+        "fever_4",
+        "friend_3",
+        "heart_4",
+        "i_am_crying_4",
+        "leave_4",
+        "serve_4",
+        "tired_4"
+      ],
+      "prediction_unchanged": [
+        "abuse_3",
+        "afraid_4",
+        "agree_4",
+        "angry_4",
+        "bad_4",
+        "beautiful_3",
+        "become_4",
+        "bed_4",
+        "bored_4",
+        "can_do_4",
+        "cold_4",
+        "comb_4",
+        "congratulations_4",
+        "crying_4",
+        "dare_4",
+        "difference_4",
+        "disappointed_4",
+        "favour_4",
+        "fine_thank_4",
+        "food_3",
+        "free_4",
+        "good_4",
+        "got_hurt_4",
+        "happen",
+        "hate_it",
+        "help_4",
+        "hurt_me_3",
+        "me_angry_4",
+        "mean_4",
+        "medicine_4",
+        "need_something_2",
+        "outside_3",
+        "pour_4",
+        "promise_4",
+        "room_3",
+        "shirt_4",
+        "sleep_5",
+        "softly_4",
+        "somehow_4",
+        "sorry_hear_4",
+        "stubborn_4",
+        "take_care_4",
+        "tell_him_3",
+        "time_4",
+        "train_4",
+        "trust_4",
+        "truth_3",
+        "turn_on_4",
+        "understand_4",
+        "very_happy_3",
+        "way_3",
+        "welcome_4",
+        "worry_3"
+      ]
+    },
+    "123": {
+      "corrected_count": 2,
+      "harmed_count": 2,
+      "prediction_changed_count": 10,
+      "prediction_unchanged_count": 51,
+      "corrected": [
+        {
+          "clip_id": "cold_4",
+          "true_class": "i am feeling cold",
+          "baseline_prediction": "congratulations",
+          "temporal_prediction": "i am feeling cold"
+        },
+        {
+          "clip_id": "time_4",
+          "true_class": "let him take time",
+          "baseline_prediction": "i do not agree",
+          "temporal_prediction": "let him take time"
+        }
+      ],
+      "harmed": [
+        {
+          "clip_id": "food_3",
+          "true_class": "had your food",
+          "baseline_prediction": "had your food",
+          "temporal_prediction": "how can i trust you"
+        },
+        {
+          "clip_id": "worry_3",
+          "true_class": "do not worry",
+          "baseline_prediction": "do not worry",
+          "temporal_prediction": "how can i trust you"
+        }
+      ],
+      "prediction_changed": [
+        "abuse_3",
+        "beautiful_3",
+        "cold_4",
+        "crying_4",
+        "food_3",
+        "friend_3",
+        "help_4",
+        "time_4",
+        "tired_4",
+        "worry_3"
+      ],
+      "prediction_unchanged": [
+        "afraid_4",
+        "agree_4",
+        "angry_4",
+        "bad_4",
+        "become_4",
+        "bed_4",
+        "bored_4",
+        "can_do_4",
+        "comb_4",
+        "congratulations_4",
+        "dare_4",
+        "difference_4",
+        "disappointed_4",
+        "enjoy_2",
+        "favour_4",
+        "fever_4",
+        "fine_thank_4",
+        "free_4",
+        "good_4",
+        "got_hurt_4",
+        "happen",
+        "hate_it",
+        "heart_4",
+        "hurt_me_3",
+        "i_am_crying_4",
+        "leave_4",
+        "me_angry_4",
+        "mean_4",
+        "medicine_4",
+        "need_something_2",
+        "outside_3",
+        "pour_4",
+        "promise_4",
+        "room_3",
+        "serve_4",
+        "shirt_4",
+        "sleep_5",
+        "softly_4",
+        "somehow_4",
+        "sorry_hear_4",
+        "stubborn_4",
+        "take_care_4",
+        "tell_him_3",
+        "train_4",
+        "trust_4",
+        "truth_3",
+        "turn_on_4",
+        "understand_4",
+        "very_happy_3",
+        "way_3",
+        "welcome_4"
+      ]
+    },
+    "2026": {
+      "corrected_count": 3,
+      "harmed_count": 3,
+      "prediction_changed_count": 17,
+      "prediction_unchanged_count": 44,
+      "corrected": [
+        {
+          "clip_id": "beautiful_3",
+          "true_class": "This place is beautiful",
+          "baseline_prediction": "i do not mean it",
+          "temporal_prediction": "This place is beautiful"
+        },
+        {
+          "clip_id": "favour_4",
+          "true_class": "do me a favour",
+          "baseline_prediction": "i promise",
+          "temporal_prediction": "do me a favour"
+        },
+        {
+          "clip_id": "outside_3",
+          "true_class": "shall we go outside",
+          "baseline_prediction": "you are welcome",
+          "temporal_prediction": "shall we go outside"
+        }
+      ],
+      "harmed": [
+        {
+          "clip_id": "cold_4",
+          "true_class": "i am feeling cold",
+          "baseline_prediction": "i am feeling cold",
+          "temporal_prediction": "i got hurt"
+        },
+        {
+          "clip_id": "congratulations_4",
+          "true_class": "congratulations",
+          "baseline_prediction": "congratulations",
+          "temporal_prediction": "you are good"
+        },
+        {
+          "clip_id": "food_3",
+          "true_class": "had your food",
+          "baseline_prediction": "had your food",
+          "temporal_prediction": "how can i trust you"
+        }
+      ],
+      "prediction_changed": [
+        "agree_4",
+        "bad_4",
+        "beautiful_3",
+        "cold_4",
+        "congratulations_4",
+        "crying_4",
+        "dare_4",
+        "enjoy_2",
+        "favour_4",
+        "fine_thank_4",
+        "food_3",
+        "help_4",
+        "outside_3",
+        "room_3",
+        "serve_4",
+        "shirt_4",
+        "softly_4"
+      ],
+      "prediction_unchanged": [
+        "abuse_3",
+        "afraid_4",
+        "angry_4",
+        "become_4",
+        "bed_4",
+        "bored_4",
+        "can_do_4",
+        "comb_4",
+        "difference_4",
+        "disappointed_4",
+        "fever_4",
+        "free_4",
+        "friend_3",
+        "good_4",
+        "got_hurt_4",
+        "happen",
+        "hate_it",
+        "heart_4",
+        "hurt_me_3",
+        "i_am_crying_4",
+        "leave_4",
+        "me_angry_4",
+        "mean_4",
+        "medicine_4",
+        "need_something_2",
+        "pour_4",
+        "promise_4",
+        "sleep_5",
+        "somehow_4",
+        "sorry_hear_4",
+        "stubborn_4",
+        "take_care_4",
+        "tell_him_3",
+        "time_4",
+        "tired_4",
+        "train_4",
+        "trust_4",
+        "truth_3",
+        "turn_on_4",
+        "understand_4",
+        "very_happy_3",
+        "way_3",
+        "welcome_4",
+        "worry_3"
+      ]
+    }
+  },
+  "prediction_level_comparison_across_seeds": {
+    "category_counts": {
+      "no_directional_change": 23,
+      "consistently_misclassified_by_both_all_five_seeds": 17,
+      "mixed_or_partial": 21
+    },
+    "consistently_improved_all_five_seeds": [],
+    "consistently_harmed_all_five_seeds": [],
+    "consistently_misclassified_by_both_all_five_seeds": [
+      "agree_4",
+      "angry_4",
+      "become_4",
+      "crying_4",
+      "dare_4",
+      "disappointed_4",
+      "enjoy_2",
+      "fine_thank_4",
+      "friend_3",
+      "happen",
+      "help_4",
+      "pour_4",
+      "serve_4",
+      "softly_4",
+      "tell_him_3",
+      "tired_4",
+      "train_4"
+    ],
+    "samples_corrected_in_at_least_one_seed": [
+      "beautiful_3",
+      "cold_4",
+      "favour_4",
+      "i_am_crying_4",
+      "outside_3",
+      "room_3",
+      "time_4"
+    ],
+    "samples_harmed_in_at_least_one_seed": [
+      "bad_4",
+      "cold_4",
+      "congratulations_4",
+      "difference_4",
+      "fever_4",
+      "food_3",
+      "got_hurt_4",
+      "hate_it",
+      "heart_4",
+      "mean_4",
+      "sorry_hear_4",
+      "take_care_4",
+      "very_happy_3",
+      "welcome_4",
+      "worry_3"
+    ],
+    "samples_with_both_correction_and_harm": [
+      "cold_4"
+    ],
+    "samples_with_no_directional_change": [
+      "abuse_3",
+      "afraid_4",
+      "bed_4",
+      "bored_4",
+      "can_do_4",
+      "comb_4",
+      "free_4",
+      "good_4",
+      "hurt_me_3",
+      "leave_4",
+      "me_angry_4",
+      "medicine_4",
+      "need_something_2",
+      "promise_4",
+      "shirt_4",
+      "sleep_5",
+      "somehow_4",
+      "stubborn_4",
+      "trust_4",
+      "truth_3",
+      "turn_on_4",
+      "understand_4",
+      "way_3"
+    ],
+    "category_definitions": {
+      "consistently_improved_all_five_seeds": "3A wrong and 4B correct in all five seeds",
+      "consistently_harmed_all_five_seeds": "3A correct and 4B wrong in all five seeds",
+      "consistently_misclassified_by_both_all_five_seeds": "3A wrong and 4B wrong in all five seeds",
+      "mixed_or_partial": "any other clip with at least one correction or harm in some seed",
+      "no_directional_change": "no seed has a correction or harm (correctness unchanged in all seeds)"
+    },
+    "per_sample": [
+      {
+        "clip_id": "abuse_3",
+        "true_class": "do not abuse him",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": true,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": true,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 1,
+        "correct_seed_count_4b": 1,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          7,
+          123
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          123,
+          2026
+        ],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "why are you crying",
+          "7": "speak softly",
+          "21": "do not abuse him",
+          "123": "i am suffering from fever",
+          "2026": "which collegeschool are you from"
+        },
+        "predictions_4b_by_seed": {
+          "42": "why are you crying",
+          "7": "do not make me angry",
+          "21": "do not abuse him",
+          "123": "which collegeschool are you from",
+          "2026": "which collegeschool are you from"
+        }
+      },
+      {
+        "clip_id": "afraid_4",
+        "true_class": "i am afraid of that",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "i am afraid of that",
+          "7": "i am afraid of that",
+          "21": "i am afraid of that",
+          "123": "i am afraid of that",
+          "2026": "i am afraid of that"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i am afraid of that",
+          "7": "i am afraid of that",
+          "21": "i am afraid of that",
+          "123": "i am afraid of that",
+          "2026": "i am afraid of that"
+        }
+      },
+      {
+        "clip_id": "agree_4",
+        "true_class": "i do not agree",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          7,
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "i am tired",
+          "7": "it does not make any difference to me",
+          "21": "it does not make any difference to me",
+          "123": "it does not make any difference to me",
+          "2026": "it does not make any difference to me"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i am tired",
+          "7": "i am tired",
+          "21": "it does not make any difference to me",
+          "123": "it does not make any difference to me",
+          "2026": "i am feeling bored"
+        }
+      },
+      {
+        "clip_id": "angry_4",
+        "true_class": "why are you angry",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          42,
+          7
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "do not make me angry",
+          "7": "which collegeschool are you from",
+          "21": "try to understand",
+          "123": "do not make me angry",
+          "2026": "try to understand"
+        },
+        "predictions_4b_by_seed": {
+          "42": "try to understand",
+          "7": "do not make me angry",
+          "21": "try to understand",
+          "123": "do not make me angry",
+          "2026": "try to understand"
+        }
+      },
+      {
+        "clip_id": "bad_4",
+        "true_class": "you are bad",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": true,
+          "123": true,
+          "2026": false
+        },
+        "correct_seed_count_3a": 3,
+        "correct_seed_count_4b": 2,
+        "corrected_seeds": [],
+        "harmed_seeds": [
+          7
+        ],
+        "changed_prediction_seeds": [
+          7,
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          2026
+        ],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "you can do it",
+          "7": "you are bad",
+          "21": "you are bad",
+          "123": "you are bad",
+          "2026": "you can do it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "you can do it",
+          "7": "you can do it",
+          "21": "you are bad",
+          "123": "you are bad",
+          "2026": "you are good"
+        }
+      },
+      {
+        "clip_id": "beautiful_3",
+        "true_class": "This place is beautiful",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": true
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 1,
+        "corrected_seeds": [
+          2026
+        ],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          7,
+          123,
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123
+        ],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "i do not mean it",
+          "7": "it does not make any difference to me",
+          "21": "i do not mean it",
+          "123": "i do not mean it",
+          "2026": "i do not mean it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i do not mean it",
+          "7": "let him take time",
+          "21": "i do not mean it",
+          "123": "i am fine. thank you sir",
+          "2026": "This place is beautiful"
+        }
+      },
+      {
+        "clip_id": "become_4",
+        "true_class": "what do you want to become",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "i somehow got to know about it",
+          "7": "i somehow got to know about it",
+          "21": "he is on the way",
+          "123": "i somehow got to know about it",
+          "2026": "i somehow got to know about it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i somehow got to know about it",
+          "7": "i somehow got to know about it",
+          "21": "he is on the way",
+          "123": "i somehow got to know about it",
+          "2026": "i somehow got to know about it"
+        }
+      },
+      {
+        "clip_id": "bed_4",
+        "true_class": "prepare the bed",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "prepare the bed",
+          "7": "prepare the bed",
+          "21": "prepare the bed",
+          "123": "prepare the bed",
+          "2026": "prepare the bed"
+        },
+        "predictions_4b_by_seed": {
+          "42": "prepare the bed",
+          "7": "prepare the bed",
+          "21": "prepare the bed",
+          "123": "prepare the bed",
+          "2026": "prepare the bed"
+        }
+      },
+      {
+        "clip_id": "bored_4",
+        "true_class": "i am feeling bored",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "i am feeling bored",
+          "7": "i am feeling bored",
+          "21": "i am feeling bored",
+          "123": "i am feeling bored",
+          "2026": "i am feeling bored"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i am feeling bored",
+          "7": "i am feeling bored",
+          "21": "i am feeling bored",
+          "123": "i am feeling bored",
+          "2026": "i am feeling bored"
+        }
+      },
+      {
+        "clip_id": "can_do_4",
+        "true_class": "you can do it",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "you can do it",
+          "7": "you can do it",
+          "21": "you can do it",
+          "123": "you can do it",
+          "2026": "you can do it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "you can do it",
+          "7": "you can do it",
+          "21": "you can do it",
+          "123": "you can do it",
+          "2026": "you can do it"
+        }
+      },
+      {
+        "clip_id": "cold_4",
+        "true_class": "i am feeling cold",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": true,
+          "21": true,
+          "123": false,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": false,
+          "21": true,
+          "123": true,
+          "2026": false
+        },
+        "correct_seed_count_3a": 3,
+        "correct_seed_count_4b": 3,
+        "corrected_seeds": [
+          42,
+          123
+        ],
+        "harmed_seeds": [
+          7,
+          2026
+        ],
+        "changed_prediction_seeds": [
+          42,
+          7,
+          123,
+          2026
+        ],
+        "wrong_in_both_seeds": [],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "i got hurt",
+          "7": "i am feeling cold",
+          "21": "i am feeling cold",
+          "123": "congratulations",
+          "2026": "i am feeling cold"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i am feeling cold",
+          "7": "i got hurt",
+          "21": "i am feeling cold",
+          "123": "i am feeling cold",
+          "2026": "i got hurt"
+        }
+      },
+      {
+        "clip_id": "comb_4",
+        "true_class": "comb your hair",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "comb your hair",
+          "7": "comb your hair",
+          "21": "comb your hair",
+          "123": "comb your hair",
+          "2026": "comb your hair"
+        },
+        "predictions_4b_by_seed": {
+          "42": "comb your hair",
+          "7": "comb your hair",
+          "21": "comb your hair",
+          "123": "comb your hair",
+          "2026": "comb your hair"
+        }
+      },
+      {
+        "clip_id": "congratulations_4",
+        "true_class": "congratulations",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": false,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": true,
+          "21": false,
+          "123": true,
+          "2026": false
+        },
+        "correct_seed_count_3a": 4,
+        "correct_seed_count_4b": 2,
+        "corrected_seeds": [],
+        "harmed_seeds": [
+          42,
+          2026
+        ],
+        "changed_prediction_seeds": [
+          42,
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          21
+        ],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "congratulations",
+          "7": "congratulations",
+          "21": "you are good",
+          "123": "congratulations",
+          "2026": "congratulations"
+        },
+        "predictions_4b_by_seed": {
+          "42": "you are good",
+          "7": "congratulations",
+          "21": "you are good",
+          "123": "congratulations",
+          "2026": "you are good"
+        }
+      },
+      {
+        "clip_id": "crying_4",
+        "true_class": "why are you crying",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          42,
+          7,
+          123,
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "do you need something",
+          "7": "tell me truth",
+          "21": "it does not make any difference to me",
+          "123": "how dare you",
+          "2026": "it does not make any difference to me"
+        },
+        "predictions_4b_by_seed": {
+          "42": "which collegeschool are you from",
+          "7": "it does not make any difference to me",
+          "21": "it does not make any difference to me",
+          "123": "i promise",
+          "2026": "serve the food"
+        }
+      },
+      {
+        "clip_id": "dare_4",
+        "true_class": "how dare you",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          7,
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "This place is beautiful",
+          "7": "it does not make any difference to me",
+          "21": "i do not mean it",
+          "123": "it does not make any difference to me",
+          "2026": "i am sitting in the class"
+        },
+        "predictions_4b_by_seed": {
+          "42": "This place is beautiful",
+          "7": "which collegeschool are you from",
+          "21": "i do not mean it",
+          "123": "it does not make any difference to me",
+          "2026": "This place is beautiful"
+        }
+      },
+      {
+        "clip_id": "difference_4",
+        "true_class": "it does not make any difference to me",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": true,
+          "123": true,
+          "2026": false
+        },
+        "correct_seed_count_3a": 4,
+        "correct_seed_count_4b": 2,
+        "corrected_seeds": [],
+        "harmed_seeds": [
+          42,
+          7
+        ],
+        "changed_prediction_seeds": [
+          42,
+          7
+        ],
+        "wrong_in_both_seeds": [
+          2026
+        ],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "it does not make any difference to me",
+          "7": "it does not make any difference to me",
+          "21": "it does not make any difference to me",
+          "123": "it does not make any difference to me",
+          "2026": "i do not agree"
+        },
+        "predictions_4b_by_seed": {
+          "42": "do not be stubborn",
+          "7": "do not be stubborn",
+          "21": "it does not make any difference to me",
+          "123": "it does not make any difference to me",
+          "2026": "i do not agree"
+        }
+      },
+      {
+        "clip_id": "disappointed_4",
+        "true_class": "why are you disappointed",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          7
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "i somehow got to know about it",
+          "7": "i somehow got to know about it",
+          "21": "i somehow got to know about it",
+          "123": "i somehow got to know about it",
+          "2026": "i somehow got to know about it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i somehow got to know about it",
+          "7": "you can do it",
+          "21": "i somehow got to know about it",
+          "123": "i somehow got to know about it",
+          "2026": "i somehow got to know about it"
+        }
+      },
+      {
+        "clip_id": "enjoy_2",
+        "true_class": "i enjoyed a lot",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          21,
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "He is going into the room",
+          "7": "This place is beautiful",
+          "21": "This place is beautiful",
+          "123": "This place is beautiful",
+          "2026": "He is going into the room"
+        },
+        "predictions_4b_by_seed": {
+          "42": "He is going into the room",
+          "7": "This place is beautiful",
+          "21": "prepare the bed",
+          "123": "This place is beautiful",
+          "2026": "i am feeling bored"
+        }
+      },
+      {
+        "clip_id": "favour_4",
+        "true_class": "do me a favour",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": true
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 1,
+        "corrected_seeds": [
+          2026
+        ],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123
+        ],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "can i help you",
+          "7": "can i help you",
+          "21": "i promise",
+          "123": "can i help you",
+          "2026": "i promise"
+        },
+        "predictions_4b_by_seed": {
+          "42": "can i help you",
+          "7": "can i help you",
+          "21": "i promise",
+          "123": "can i help you",
+          "2026": "do me a favour"
+        }
+      },
+      {
+        "clip_id": "fever_4",
+        "true_class": "i am suffering from fever",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": false,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 4,
+        "corrected_seeds": [],
+        "harmed_seeds": [
+          21
+        ],
+        "changed_prediction_seeds": [
+          21
+        ],
+        "wrong_in_both_seeds": [],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "i am suffering from fever",
+          "7": "i am suffering from fever",
+          "21": "i am suffering from fever",
+          "123": "i am suffering from fever",
+          "2026": "i am suffering from fever"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i am suffering from fever",
+          "7": "i am suffering from fever",
+          "21": "tell me truth",
+          "123": "i am suffering from fever",
+          "2026": "i am suffering from fever"
+        }
+      },
+      {
+        "clip_id": "fine_thank_4",
+        "true_class": "i am fine. thank you sir",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          7,
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "This place is beautiful",
+          "7": "it does not make any difference to me",
+          "21": "it does not make any difference to me",
+          "123": "it does not make any difference to me",
+          "2026": "i am sitting in the class"
+        },
+        "predictions_4b_by_seed": {
+          "42": "This place is beautiful",
+          "7": "which collegeschool are you from",
+          "21": "it does not make any difference to me",
+          "123": "it does not make any difference to me",
+          "2026": "He is going into the room"
+        }
+      },
+      {
+        "clip_id": "food_3",
+        "true_class": "had your food",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": true,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 3,
+        "correct_seed_count_4b": 1,
+        "corrected_seeds": [],
+        "harmed_seeds": [
+          123,
+          2026
+        ],
+        "changed_prediction_seeds": [
+          7,
+          123,
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7
+        ],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "how can i trust you",
+          "7": "how can i trust you",
+          "21": "had your food",
+          "123": "had your food",
+          "2026": "had your food"
+        },
+        "predictions_4b_by_seed": {
+          "42": "how can i trust you",
+          "7": "you can do it",
+          "21": "had your food",
+          "123": "how can i trust you",
+          "2026": "how can i trust you"
+        }
+      },
+      {
+        "clip_id": "free_4",
+        "true_class": "are you free today",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "are you free today",
+          "7": "are you free today",
+          "21": "are you free today",
+          "123": "are you free today",
+          "2026": "are you free today"
+        },
+        "predictions_4b_by_seed": {
+          "42": "are you free today",
+          "7": "are you free today",
+          "21": "are you free today",
+          "123": "are you free today",
+          "2026": "are you free today"
+        }
+      },
+      {
+        "clip_id": "friend_3",
+        "true_class": "he she is my friend",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          7,
+          21,
+          123
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "we are all with you",
+          "7": "do me a favour",
+          "21": "do me a favour",
+          "123": "do me a favour",
+          "2026": "do me a favour"
+        },
+        "predictions_4b_by_seed": {
+          "42": "we are all with you",
+          "7": "i promise",
+          "21": "you are welcome",
+          "123": "can i help you",
+          "2026": "do me a favour"
+        }
+      },
+      {
+        "clip_id": "good_4",
+        "true_class": "you are good",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "you are good",
+          "7": "you are good",
+          "21": "you are good",
+          "123": "you are good",
+          "2026": "you are good"
+        },
+        "predictions_4b_by_seed": {
+          "42": "you are good",
+          "7": "you are good",
+          "21": "you are good",
+          "123": "you are good",
+          "2026": "you are good"
+        }
+      },
+      {
+        "clip_id": "got_hurt_4",
+        "true_class": "i got hurt",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": false,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 4,
+        "corrected_seeds": [],
+        "harmed_seeds": [
+          7
+        ],
+        "changed_prediction_seeds": [
+          7
+        ],
+        "wrong_in_both_seeds": [],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "i got hurt",
+          "7": "i got hurt",
+          "21": "i got hurt",
+          "123": "i got hurt",
+          "2026": "i got hurt"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i got hurt",
+          "7": "do not hurt me",
+          "21": "i got hurt",
+          "123": "i got hurt",
+          "2026": "i got hurt"
+        }
+      },
+      {
+        "clip_id": "happen",
+        "true_class": "what happened",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          42
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "i am feeling cold",
+          "7": "try to understand",
+          "21": "it does not make any difference to me",
+          "123": "i am fine. thank you sir",
+          "2026": "i am fine. thank you sir"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i am fine. thank you sir",
+          "7": "try to understand",
+          "21": "it does not make any difference to me",
+          "123": "i am fine. thank you sir",
+          "2026": "i am fine. thank you sir"
+        }
+      },
+      {
+        "clip_id": "hate_it",
+        "true_class": "i do not like it",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": true,
+          "21": false,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 3,
+        "correct_seed_count_4b": 2,
+        "corrected_seeds": [],
+        "harmed_seeds": [
+          7
+        ],
+        "changed_prediction_seeds": [
+          7
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          21
+        ],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "try to understand",
+          "7": "i do not like it",
+          "21": "try to understand",
+          "123": "i do not like it",
+          "2026": "i do not like it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "try to understand",
+          "7": "you can do it",
+          "21": "try to understand",
+          "123": "i do not like it",
+          "2026": "i do not like it"
+        }
+      },
+      {
+        "clip_id": "heart_4",
+        "true_class": "do not take it to the heart",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": false,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 4,
+        "corrected_seeds": [],
+        "harmed_seeds": [
+          21
+        ],
+        "changed_prediction_seeds": [
+          21
+        ],
+        "wrong_in_both_seeds": [],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "do not take it to the heart",
+          "7": "do not take it to the heart",
+          "21": "do not take it to the heart",
+          "123": "do not take it to the heart",
+          "2026": "do not take it to the heart"
+        },
+        "predictions_4b_by_seed": {
+          "42": "do not take it to the heart",
+          "7": "do not take it to the heart",
+          "21": "do not be stubborn",
+          "123": "do not take it to the heart",
+          "2026": "do not take it to the heart"
+        }
+      },
+      {
+        "clip_id": "help_4",
+        "true_class": "can i help you",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          123,
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "i promise",
+          "7": "i do not mean it",
+          "21": "i do not mean it",
+          "123": "i do not mean it",
+          "2026": "i do not mean it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i promise",
+          "7": "i do not mean it",
+          "21": "i do not mean it",
+          "123": "i promise",
+          "2026": "i promise"
+        }
+      },
+      {
+        "clip_id": "hurt_me_3",
+        "true_class": "do not hurt me",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "do not hurt me",
+          "7": "do not hurt me",
+          "21": "do not hurt me",
+          "123": "do not hurt me",
+          "2026": "do not hurt me"
+        },
+        "predictions_4b_by_seed": {
+          "42": "do not hurt me",
+          "7": "do not hurt me",
+          "21": "do not hurt me",
+          "123": "do not hurt me",
+          "2026": "do not hurt me"
+        }
+      },
+      {
+        "clip_id": "i_am_crying_4",
+        "true_class": "i am crying",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": false,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 4,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [
+          21
+        ],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          21
+        ],
+        "wrong_in_both_seeds": [],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "i am crying",
+          "7": "i am crying",
+          "21": "i am feeling cold",
+          "123": "i am crying",
+          "2026": "i am crying"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i am crying",
+          "7": "i am crying",
+          "21": "i am crying",
+          "123": "i am crying",
+          "2026": "i am crying"
+        }
+      },
+      {
+        "clip_id": "leave_4",
+        "true_class": "when will the train leave",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": true
+        },
+        "correct_seed_count_3a": 1,
+        "correct_seed_count_4b": 1,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          21
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123
+        ],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "i am very happy",
+          "7": "i am fine. thank you sir",
+          "21": "congratulations",
+          "123": "i am very happy",
+          "2026": "when will the train leave"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i am very happy",
+          "7": "i am fine. thank you sir",
+          "21": "how dare you",
+          "123": "i am very happy",
+          "2026": "when will the train leave"
+        }
+      },
+      {
+        "clip_id": "me_angry_4",
+        "true_class": "do not make me angry",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "do not make me angry",
+          "7": "do not make me angry",
+          "21": "do not make me angry",
+          "123": "do not make me angry",
+          "2026": "do not make me angry"
+        },
+        "predictions_4b_by_seed": {
+          "42": "do not make me angry",
+          "7": "do not make me angry",
+          "21": "do not make me angry",
+          "123": "do not make me angry",
+          "2026": "do not make me angry"
+        }
+      },
+      {
+        "clip_id": "mean_4",
+        "true_class": "i do not mean it",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": false,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": false,
+          "21": true,
+          "123": false,
+          "2026": true
+        },
+        "correct_seed_count_3a": 4,
+        "correct_seed_count_4b": 3,
+        "corrected_seeds": [],
+        "harmed_seeds": [
+          7
+        ],
+        "changed_prediction_seeds": [
+          7
+        ],
+        "wrong_in_both_seeds": [
+          123
+        ],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "i do not mean it",
+          "7": "i do not mean it",
+          "21": "i do not mean it",
+          "123": "He is going into the room",
+          "2026": "i do not mean it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i do not mean it",
+          "7": "prepare the bed",
+          "21": "i do not mean it",
+          "123": "He is going into the room",
+          "2026": "i do not mean it"
+        }
+      },
+      {
+        "clip_id": "medicine_4",
+        "true_class": "you need a medicine, take this one",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "you need a medicine, take this one",
+          "7": "you need a medicine, take this one",
+          "21": "you need a medicine, take this one",
+          "123": "you need a medicine, take this one",
+          "2026": "you need a medicine, take this one"
+        },
+        "predictions_4b_by_seed": {
+          "42": "you need a medicine, take this one",
+          "7": "you need a medicine, take this one",
+          "21": "you need a medicine, take this one",
+          "123": "you need a medicine, take this one",
+          "2026": "you need a medicine, take this one"
+        }
+      },
+      {
+        "clip_id": "need_something_2",
+        "true_class": "do you need something",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": false
+        },
+        "correct_seed_count_3a": 4,
+        "correct_seed_count_4b": 4,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [
+          2026
+        ],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "do you need something",
+          "7": "do you need something",
+          "21": "do you need something",
+          "123": "do you need something",
+          "2026": "it does not make any difference to me"
+        },
+        "predictions_4b_by_seed": {
+          "42": "do you need something",
+          "7": "do you need something",
+          "21": "do you need something",
+          "123": "do you need something",
+          "2026": "it does not make any difference to me"
+        }
+      },
+      {
+        "clip_id": "outside_3",
+        "true_class": "shall we go outside",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": true,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": false,
+          "21": true,
+          "123": false,
+          "2026": true
+        },
+        "correct_seed_count_3a": 1,
+        "correct_seed_count_4b": 3,
+        "corrected_seeds": [
+          42,
+          2026
+        ],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          42,
+          7,
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          7,
+          123
+        ],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "i am fine. thank you sir",
+          "7": "which collegeschool are you from",
+          "21": "shall we go outside",
+          "123": "i am sitting in the class",
+          "2026": "you are welcome"
+        },
+        "predictions_4b_by_seed": {
+          "42": "shall we go outside",
+          "7": "This place is beautiful",
+          "21": "shall we go outside",
+          "123": "i am sitting in the class",
+          "2026": "shall we go outside"
+        }
+      },
+      {
+        "clip_id": "pour_4",
+        "true_class": "pour some more water into the glass",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          42,
+          7
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "i am fine. thank you sir",
+          "7": "i am fine. thank you sir",
+          "21": "it does not make any difference to me",
+          "123": "i am fine. thank you sir",
+          "2026": "i am fine. thank you sir"
+        },
+        "predictions_4b_by_seed": {
+          "42": "you are welcome",
+          "7": "it does not make any difference to me",
+          "21": "it does not make any difference to me",
+          "123": "i am fine. thank you sir",
+          "2026": "i am fine. thank you sir"
+        }
+      },
+      {
+        "clip_id": "promise_4",
+        "true_class": "i promise",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": false,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": false,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 4,
+        "correct_seed_count_4b": 4,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [
+          21
+        ],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "i promise",
+          "7": "i promise",
+          "21": "i do not mean it",
+          "123": "i promise",
+          "2026": "i promise"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i promise",
+          "7": "i promise",
+          "21": "i do not mean it",
+          "123": "i promise",
+          "2026": "i promise"
+        }
+      },
+      {
+        "clip_id": "room_3",
+        "true_class": "He is going into the room",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": true,
+          "123": true,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": false,
+          "21": true,
+          "123": true,
+          "2026": false
+        },
+        "correct_seed_count_3a": 2,
+        "correct_seed_count_4b": 3,
+        "corrected_seeds": [
+          42
+        ],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          42,
+          7,
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          7,
+          2026
+        ],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "do you need something",
+          "7": "which collegeschool are you from",
+          "21": "He is going into the room",
+          "123": "He is going into the room",
+          "2026": "i am sitting in the class"
+        },
+        "predictions_4b_by_seed": {
+          "42": "He is going into the room",
+          "7": "This place is beautiful",
+          "21": "He is going into the room",
+          "123": "He is going into the room",
+          "2026": "shall we go outside"
+        }
+      },
+      {
+        "clip_id": "serve_4",
+        "true_class": "serve the food",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          7,
+          21,
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "i promise",
+          "7": "you are welcome",
+          "21": "let him take time",
+          "123": "let him take time",
+          "2026": "you are welcome"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i promise",
+          "7": "i promise",
+          "21": "are you free today",
+          "123": "let him take time",
+          "2026": "i promise"
+        }
+      },
+      {
+        "clip_id": "shirt_4",
+        "true_class": "wear the shirt",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": false
+        },
+        "correct_seed_count_3a": 4,
+        "correct_seed_count_4b": 4,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          2026
+        ],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "wear the shirt",
+          "7": "wear the shirt",
+          "21": "wear the shirt",
+          "123": "wear the shirt",
+          "2026": "go and sleep"
+        },
+        "predictions_4b_by_seed": {
+          "42": "wear the shirt",
+          "7": "wear the shirt",
+          "21": "wear the shirt",
+          "123": "wear the shirt",
+          "2026": "i am feeling bored"
+        }
+      },
+      {
+        "clip_id": "sleep_5",
+        "true_class": "go and sleep",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "go and sleep",
+          "7": "go and sleep",
+          "21": "go and sleep",
+          "123": "go and sleep",
+          "2026": "go and sleep"
+        },
+        "predictions_4b_by_seed": {
+          "42": "go and sleep",
+          "7": "go and sleep",
+          "21": "go and sleep",
+          "123": "go and sleep",
+          "2026": "go and sleep"
+        }
+      },
+      {
+        "clip_id": "softly_4",
+        "true_class": "speak softly",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          7,
+          2026
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "you can do it",
+          "7": "he is on the way",
+          "21": "you are good",
+          "123": "he is on the way",
+          "2026": "you can do it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "you can do it",
+          "7": "you can do it",
+          "21": "you are good",
+          "123": "he is on the way",
+          "2026": "you are good"
+        }
+      },
+      {
+        "clip_id": "somehow_4",
+        "true_class": "i somehow got to know about it",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "i somehow got to know about it",
+          "7": "i somehow got to know about it",
+          "21": "i somehow got to know about it",
+          "123": "i somehow got to know about it",
+          "2026": "i somehow got to know about it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i somehow got to know about it",
+          "7": "i somehow got to know about it",
+          "21": "i somehow got to know about it",
+          "123": "i somehow got to know about it",
+          "2026": "i somehow got to know about it"
+        }
+      },
+      {
+        "clip_id": "sorry_hear_4",
+        "true_class": "i am so sorry to hear that",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": false,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 4,
+        "corrected_seeds": [],
+        "harmed_seeds": [
+          7
+        ],
+        "changed_prediction_seeds": [
+          7
+        ],
+        "wrong_in_both_seeds": [],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "i am so sorry to hear that",
+          "7": "i am so sorry to hear that",
+          "21": "i am so sorry to hear that",
+          "123": "i am so sorry to hear that",
+          "2026": "i am so sorry to hear that"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i am so sorry to hear that",
+          "7": "take care of yourself",
+          "21": "i am so sorry to hear that",
+          "123": "i am so sorry to hear that",
+          "2026": "i am so sorry to hear that"
+        }
+      },
+      {
+        "clip_id": "stubborn_4",
+        "true_class": "do not be stubborn",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": false,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": false,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 4,
+        "correct_seed_count_4b": 4,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [
+          21
+        ],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "do not be stubborn",
+          "7": "do not be stubborn",
+          "21": "are you free today",
+          "123": "do not be stubborn",
+          "2026": "do not be stubborn"
+        },
+        "predictions_4b_by_seed": {
+          "42": "do not be stubborn",
+          "7": "do not be stubborn",
+          "21": "are you free today",
+          "123": "do not be stubborn",
+          "2026": "do not be stubborn"
+        }
+      },
+      {
+        "clip_id": "take_care_4",
+        "true_class": "take care of yourself",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": false,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 4,
+        "corrected_seeds": [],
+        "harmed_seeds": [
+          7
+        ],
+        "changed_prediction_seeds": [
+          7
+        ],
+        "wrong_in_both_seeds": [],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "take care of yourself",
+          "7": "take care of yourself",
+          "21": "take care of yourself",
+          "123": "take care of yourself",
+          "2026": "take care of yourself"
+        },
+        "predictions_4b_by_seed": {
+          "42": "take care of yourself",
+          "7": "you can do it",
+          "21": "take care of yourself",
+          "123": "take care of yourself",
+          "2026": "take care of yourself"
+        }
+      },
+      {
+        "clip_id": "tell_him_3",
+        "true_class": "what did you tell him",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "you can do it",
+          "7": "you can do it",
+          "21": "you can do it",
+          "123": "you can do it",
+          "2026": "you can do it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "you can do it",
+          "7": "you can do it",
+          "21": "you can do it",
+          "123": "you can do it",
+          "2026": "you can do it"
+        }
+      },
+      {
+        "clip_id": "time_4",
+        "true_class": "let him take time",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": false,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 4,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [
+          123
+        ],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          123
+        ],
+        "wrong_in_both_seeds": [],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "let him take time",
+          "7": "let him take time",
+          "21": "let him take time",
+          "123": "i do not agree",
+          "2026": "let him take time"
+        },
+        "predictions_4b_by_seed": {
+          "42": "let him take time",
+          "7": "let him take time",
+          "21": "let him take time",
+          "123": "let him take time",
+          "2026": "let him take time"
+        }
+      },
+      {
+        "clip_id": "tired_4",
+        "true_class": "i am tired",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          21,
+          123
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "i am feeling bored",
+          "7": "i am feeling bored",
+          "21": "i am sitting in the class",
+          "123": "i am feeling bored",
+          "2026": "i am feeling bored"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i am feeling bored",
+          "7": "i am feeling bored",
+          "21": "i am feeling bored",
+          "123": "He is going into the room",
+          "2026": "i am feeling bored"
+        }
+      },
+      {
+        "clip_id": "train_4",
+        "true_class": "he came by train",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 0,
+        "correct_seed_count_4b": 0,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          7
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "consistently_misclassified_by_both_all_five_seeds",
+        "predictions_3a_by_seed": {
+          "42": "why are you angry",
+          "7": "which collegeschool are you from",
+          "21": "which collegeschool are you from",
+          "123": "why are you angry",
+          "2026": "which collegeschool are you from"
+        },
+        "predictions_4b_by_seed": {
+          "42": "why are you angry",
+          "7": "do not make me angry",
+          "21": "which collegeschool are you from",
+          "123": "why are you angry",
+          "2026": "which collegeschool are you from"
+        }
+      },
+      {
+        "clip_id": "trust_4",
+        "true_class": "how can i trust you",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": false,
+          "21": false,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 1,
+        "correct_seed_count_4b": 1,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [
+          7,
+          21,
+          123,
+          2026
+        ],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "how can i trust you",
+          "7": "try to understand",
+          "21": "it does not make any difference to me",
+          "123": "it does not make any difference to me",
+          "2026": "i do not agree"
+        },
+        "predictions_4b_by_seed": {
+          "42": "how can i trust you",
+          "7": "try to understand",
+          "21": "it does not make any difference to me",
+          "123": "it does not make any difference to me",
+          "2026": "i do not agree"
+        }
+      },
+      {
+        "clip_id": "truth_3",
+        "true_class": "tell me truth",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": false
+        },
+        "correct_seed_count_3a": 3,
+        "correct_seed_count_4b": 3,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [
+          42
+        ],
+        "wrong_in_both_seeds": [
+          42,
+          2026
+        ],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "i am suffering from fever",
+          "7": "tell me truth",
+          "21": "tell me truth",
+          "123": "tell me truth",
+          "2026": "i am suffering from fever"
+        },
+        "predictions_4b_by_seed": {
+          "42": "do not make me angry",
+          "7": "tell me truth",
+          "21": "tell me truth",
+          "123": "tell me truth",
+          "2026": "i am suffering from fever"
+        }
+      },
+      {
+        "clip_id": "turn_on_4",
+        "true_class": "turn on light turn off light",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "turn on light turn off light",
+          "7": "turn on light turn off light",
+          "21": "turn on light turn off light",
+          "123": "turn on light turn off light",
+          "2026": "turn on light turn off light"
+        },
+        "predictions_4b_by_seed": {
+          "42": "turn on light turn off light",
+          "7": "turn on light turn off light",
+          "21": "turn on light turn off light",
+          "123": "turn on light turn off light",
+          "2026": "turn on light turn off light"
+        }
+      },
+      {
+        "clip_id": "understand_4",
+        "true_class": "try to understand",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 5,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "try to understand",
+          "7": "try to understand",
+          "21": "try to understand",
+          "123": "try to understand",
+          "2026": "try to understand"
+        },
+        "predictions_4b_by_seed": {
+          "42": "try to understand",
+          "7": "try to understand",
+          "21": "try to understand",
+          "123": "try to understand",
+          "2026": "try to understand"
+        }
+      },
+      {
+        "clip_id": "very_happy_3",
+        "true_class": "i am very happy",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": false,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 4,
+        "corrected_seeds": [],
+        "harmed_seeds": [
+          7
+        ],
+        "changed_prediction_seeds": [
+          7
+        ],
+        "wrong_in_both_seeds": [],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "i am very happy",
+          "7": "i am very happy",
+          "21": "i am very happy",
+          "123": "i am very happy",
+          "2026": "i am very happy"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i am very happy",
+          "7": "i promise",
+          "21": "i am very happy",
+          "123": "i am very happy",
+          "2026": "i am very happy"
+        }
+      },
+      {
+        "clip_id": "way_3",
+        "true_class": "he is on the way",
+        "correct_3a_by_seed": {
+          "42": false,
+          "7": false,
+          "21": true,
+          "123": false,
+          "2026": false
+        },
+        "correct_4b_by_seed": {
+          "42": false,
+          "7": false,
+          "21": true,
+          "123": false,
+          "2026": false
+        },
+        "correct_seed_count_3a": 1,
+        "correct_seed_count_4b": 1,
+        "corrected_seeds": [],
+        "harmed_seeds": [],
+        "changed_prediction_seeds": [],
+        "wrong_in_both_seeds": [
+          42,
+          7,
+          123,
+          2026
+        ],
+        "category": "no_directional_change",
+        "predictions_3a_by_seed": {
+          "42": "you can do it",
+          "7": "you can do it",
+          "21": "he is on the way",
+          "123": "you can do it",
+          "2026": "you can do it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "you can do it",
+          "7": "you can do it",
+          "21": "he is on the way",
+          "123": "you can do it",
+          "2026": "you can do it"
+        }
+      },
+      {
+        "clip_id": "welcome_4",
+        "true_class": "you are welcome",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": true,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": false,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_seed_count_3a": 5,
+        "correct_seed_count_4b": 4,
+        "corrected_seeds": [],
+        "harmed_seeds": [
+          7
+        ],
+        "changed_prediction_seeds": [
+          7
+        ],
+        "wrong_in_both_seeds": [],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "you are welcome",
+          "7": "you are welcome",
+          "21": "you are welcome",
+          "123": "you are welcome",
+          "2026": "you are welcome"
+        },
+        "predictions_4b_by_seed": {
+          "42": "you are welcome",
+          "7": "he came by train",
+          "21": "you are welcome",
+          "123": "you are welcome",
+          "2026": "you are welcome"
+        }
+      },
+      {
+        "clip_id": "worry_3",
+        "true_class": "do not worry",
+        "correct_3a_by_seed": {
+          "42": true,
+          "7": false,
+          "21": true,
+          "123": true,
+          "2026": true
+        },
+        "correct_4b_by_seed": {
+          "42": true,
+          "7": false,
+          "21": true,
+          "123": false,
+          "2026": true
+        },
+        "correct_seed_count_3a": 4,
+        "correct_seed_count_4b": 3,
+        "corrected_seeds": [],
+        "harmed_seeds": [
+          123
+        ],
+        "changed_prediction_seeds": [
+          7,
+          123
+        ],
+        "wrong_in_both_seeds": [
+          7
+        ],
+        "category": "mixed_or_partial",
+        "predictions_3a_by_seed": {
+          "42": "do not worry",
+          "7": "do not hurt me",
+          "21": "do not worry",
+          "123": "do not worry",
+          "2026": "do not worry"
+        },
+        "predictions_4b_by_seed": {
+          "42": "do not worry",
+          "7": "you are good",
+          "21": "do not worry",
+          "123": "how can i trust you",
+          "2026": "do not worry"
+        }
+      }
+    ]
+  },
+  "scientific_interpretation": {
+    "1_avg_outperformance": "No: the five-seed mean paired difference (4B minus 3A) is -3.28 pp accuracy and -0.0369 global macro-F1.",
+    "2_consistent_improvement": "No. Experiment 4B improves accuracy in 1/5 seeds (decreases in 2, ties in 2) and improves global macro-F1 in 1/5 seeds; it improves both in 1/5 seeds. The direction is not consistent across seeds.",
+    "3_mean_paired_difference": "Mean paired difference (4B minus 3A) across five seeds: accuracy -3.28 pp, correct samples -2.00, global macro-F1 -0.0369, active macro-F1 -0.0430, validation loss +0.1339.",
+    "4_seed_variability": "Baseline 3A accuracy 54.76% ± 2.20% (range 52.46%–57.38%), macro-F1 0.4124 ± 0.0215. Temporal 4B accuracy 51.48% ± 6.92% (range 39.34%–55.74%), macro-F1 0.3755 ± 0.0612.",
+    "5_consistently_benefiting_samples": "Consistently improved in all five seeds: 0 clip(s) (none). Samples corrected in at least one seed: 7.",
+    "6_consistently_harmed_samples": "Consistently harmed in all five seeds: 0 clip(s) (none). Samples harmed in at least one seed: 15. Samples with both correction and harm across seeds: 1 (cold_4).",
+    "7_optional_status": "Yes, temporal speed scaling may remain an optional, disabled-by-default configuration, but the evidence does not establish a reliable average benefit. The paired direction varies by seed and the five-seed mean difference is small relative to seed variability.",
+    "8_next_experiment": "Investigate data/model limitations first: the dataset has one training clip per signer per class at most (1-5 clips per class) and validation has 61 clips from one signer. Do not add a new augmentation or tune hyperparameters from this result; prioritise cross-signer data coverage, multi-seed validation reliability, and error analysis on the clips wrong in both configurations."
+  },
+  "limitations": [
+    "Validation has 61 samples from one signer (Signer 6); one clip changes accuracy by about 1.64 percentage points.",
+    "Five seeds are small; no statistical significance test was run and no significance is claimed.",
+    "Seed-level standard deviation describes training-seed sensitivity on Signer 6 only; it is not evidence of generalization to unseen signers.",
+    "Early stopping uses the same Signer 6 split that is reported, so best-checkpoint metrics are optimistic.",
+    "Fresh seed-42 baseline may differ from the archived Experiment 3A result because of environment/library details; recorded explicitly in original_exp3a_reference_check.",
+    "Temporal speed scaling changes both model training randomness (augmentation seed draws) and data; matched seeds control initial RNG streams but do not make the two training trajectories identical.",
+    "PYTHONHASHSEED is set after interpreter start and torch deterministic algorithms are not enabled.",
+    "Training durations come from captured training logs."
+  ],
+  "recommendation": "Investigate data/model limitations first: the dataset has one training clip per signer per class at most (1-5 clips per class) and validation has 61 clips from one signer. Do not add a new augmentation or tune hyperparameters from this result; prioritise cross-signer data coverage, multi-seed validation reliability, and error analysis on the clips wrong in both configurations.",
+  "scripts_executed": [
+    "scripts/train_gru.py (existing, unmodified) for seeds 42, 7, 21, 123, 2026 with augmentations disabled",
+    "scripts/evaluate_exp5c_matched_comparison.py (new evaluation/diagnostic script)"
+  ]
+}
