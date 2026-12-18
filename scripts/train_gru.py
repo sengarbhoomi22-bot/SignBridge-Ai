@@ -32,6 +32,9 @@ def main() -> None:
     parser.add_argument("--data-dir", type=str, default="data/processed/isl_csltr_tensors_v2", help="Path to processed tensors.")
     parser.add_argument("--checkpoint-dir", type=str, default="models/checkpoints", help="Path to save checkpoints.")
     parser.add_argument("--model-name", type=str, default="best_gru_model.pt", help="Checkpoint filename.")
+    parser.add_argument("--augment-spatial", action="store_true", help="Enable spatial coordinate jitter augmentation for training.")
+    parser.add_argument("--augment-sigma", type=float, default=0.005, help="Standard deviation of spatial coordinate jitter.")
+    parser.add_argument("--augment-clip-sigma", type=float, default=3.0, help="Noise clipping threshold in units of sigma.")
 
     args = parser.parse_args()
 
@@ -52,6 +55,9 @@ def main() -> None:
         checkpoint_dir=args.checkpoint_dir,
         model_name=args.model_name,
         device=args.device,
+        augmentation_enabled=args.augment_spatial,
+        augmentation_sigma=args.augment_sigma,
+        augmentation_clip_sigma=args.augment_clip_sigma,
     )
 
     print("=" * 70)

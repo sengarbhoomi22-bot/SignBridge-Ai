@@ -70,13 +70,13 @@ def train_gru(
     label_encoder: Optional[LabelEncoder] = None,
 ) -> Dict[str, Any]:
     """Executes the full GRU baseline training loop.
-    
+
     Args:
         config: TrainingConfig dataclass instance.
         train_dataset: Optional pre-instantiated training dataset.
         val_dataset: Optional pre-instantiated validation dataset.
         label_encoder: Optional pre-fitted LabelEncoder.
-        
+
     Returns:
         Summary dictionary containing best validation metrics, history, and checkpoint path.
     """
@@ -124,7 +124,28 @@ def train_gru(
     label_mapping_path = checkpoint_dir / "label_mapping.json"
     label_encoder.save(label_mapping_path)
 
-    # 2. DataLoaders
+    # 2. DataLoaders (with optional training augmentation)
+    if getattr(config, "augmentation_enabled", False):
+        from backend.app.ml.augmentation import (
+            AugmentedLandmarkDataset,
+            SpatialAugmentationConfig,
+            SpatialJitterAugmenter,
+        )
+        aug_cfg = SpatialAugmentationConfig(
+            enabled=True,
+            sigma=getattr(config, "augmentation_sigma", 0.005),
+            clip_sigma=getattr(config, "augmentation_clip_sigma", 3.0),
+            seed=config.seed,
+        )
+        augmenter = SpatialJitterAugmenter(config=aug_cfg)
+        train_dataset = AugmentedLandmarkDataset(
+            base_dataset=train_dataset,
+            augmenter=augmenter,
+            is_training=True,
+            base_seed=config.seed,
+        )
+        print(f"[AUGMENTATION] Spatial jitter active on training split: sigma={aug_cfg.sigma}, clip=+/-{aug_cfg.clip_sigma}*sigma")
+
     collator = SequenceBatchCollator(feature_dim=config.input_dim)
     train_loader = DataLoader(
         train_dataset,
@@ -174,6 +195,8 @@ def train_gru(
     print(f"[TRAIN] Training samples: {len(train_dataset)}, Validation samples: {len(val_dataset) if val_dataset else 0}")
 
     for epoch in range(1, config.epochs + 1):
+        if hasattr(train_dataset, "set_epoch"):
+            train_dataset.set_epoch(epoch)
         model.train()
         running_loss = 0.0
         train_samples = 0

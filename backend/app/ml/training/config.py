@@ -45,6 +45,11 @@ class TrainingConfig:
     # Execution device
     device: str = "auto"  # 'auto', 'cpu', 'cuda'
 
+    # Data augmentation (disabled by default)
+    augmentation_enabled: bool = False
+    augmentation_sigma: float = 0.005
+    augmentation_clip_sigma: float = 3.0
+
     def to_dict(self) -> Dict[str, Any]:
         """Converts configuration to dictionary."""
         return asdict(self)
