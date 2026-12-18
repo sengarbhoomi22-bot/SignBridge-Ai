@@ -14,9 +14,18 @@ from backend.app.ml.augmentation.spatial import (
     SpatialJitterAugmenter,
 )
 
+from backend.app.ml.augmentation.temporal import (
+    TemporalAugmentationConfig,
+    TemporalSpeedScaleAugmenter,
+    compute_resample_indices,
+)
+
 __all__ = [
     "SpatialAugmentationConfig",
     "SpatialJitterAugmenter",
+    "TemporalAugmentationConfig",
+    "TemporalSpeedScaleAugmenter",
+    "compute_resample_indices",
     "AugmentedLandmarkDataset",
     "LEFT_HAND_SLICE",
     "RIGHT_HAND_SLICE",

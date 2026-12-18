@@ -50,6 +50,11 @@ class TrainingConfig:
     augmentation_sigma: float = 0.005
     augmentation_clip_sigma: float = 3.0
 
+    # Temporal speed scaling augmentation (disabled by default)
+    temporal_augmentation_enabled: bool = False
+    temporal_min_speed_factor: float = 0.90
+    temporal_max_speed_factor: float = 1.10
+
     def to_dict(self) -> Dict[str, Any]:
         """Converts configuration to dictionary."""
         return asdict(self)

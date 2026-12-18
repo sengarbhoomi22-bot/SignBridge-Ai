@@ -35,6 +35,9 @@ def main() -> None:
     parser.add_argument("--augment-spatial", action="store_true", help="Enable spatial coordinate jitter augmentation for training.")
     parser.add_argument("--augment-sigma", type=float, default=0.005, help="Standard deviation of spatial coordinate jitter.")
     parser.add_argument("--augment-clip-sigma", type=float, default=3.0, help="Noise clipping threshold in units of sigma.")
+    parser.add_argument("--augment-temporal", action="store_true", help="Enable temporal speed scaling augmentation for training.")
+    parser.add_argument("--temporal-min-speed", type=float, default=0.90, help="Minimum temporal speed scaling factor (< 1.0 is slower).")
+    parser.add_argument("--temporal-max-speed", type=float, default=1.10, help="Maximum temporal speed scaling factor (> 1.0 is faster).")
 
     args = parser.parse_args()
 
@@ -58,6 +61,9 @@ def main() -> None:
         augmentation_enabled=args.augment_spatial,
         augmentation_sigma=args.augment_sigma,
         augmentation_clip_sigma=args.augment_clip_sigma,
+        temporal_augmentation_enabled=args.augment_temporal,
+        temporal_min_speed_factor=args.temporal_min_speed,
+        temporal_max_speed_factor=args.temporal_max_speed,
     )
 
     print("=" * 70)

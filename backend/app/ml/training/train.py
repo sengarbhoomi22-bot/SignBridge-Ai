@@ -124,27 +124,52 @@ def train_gru(
     label_mapping_path = checkpoint_dir / "label_mapping.json"
     label_encoder.save(label_mapping_path)
 
-    # 2. DataLoaders (with optional training augmentation)
-    if getattr(config, "augmentation_enabled", False):
+    # 2. DataLoaders (with optional training augmentation — spatial and/or temporal)
+    spatial_aug_enabled = bool(getattr(config, "augmentation_enabled", False))
+    temporal_aug_enabled = bool(getattr(config, "temporal_augmentation_enabled", False))
+    if spatial_aug_enabled or temporal_aug_enabled:
         from backend.app.ml.augmentation import (
             AugmentedLandmarkDataset,
             SpatialAugmentationConfig,
             SpatialJitterAugmenter,
+            TemporalAugmentationConfig,
+            TemporalSpeedScaleAugmenter,
         )
-        aug_cfg = SpatialAugmentationConfig(
-            enabled=True,
+        spatial_cfg = SpatialAugmentationConfig(
+            enabled=spatial_aug_enabled,
             sigma=getattr(config, "augmentation_sigma", 0.005),
             clip_sigma=getattr(config, "augmentation_clip_sigma", 3.0),
             seed=config.seed,
         )
-        augmenter = SpatialJitterAugmenter(config=aug_cfg)
+        temporal_cfg = TemporalAugmentationConfig(
+            enabled=temporal_aug_enabled,
+            min_speed_factor=getattr(config, "temporal_min_speed_factor", 0.90),
+            max_speed_factor=getattr(config, "temporal_max_speed_factor", 1.10),
+            min_frames=config.min_frames,
+            seed=config.seed,
+        )
         train_dataset = AugmentedLandmarkDataset(
             base_dataset=train_dataset,
-            augmenter=augmenter,
+            augmenter=SpatialJitterAugmenter(config=spatial_cfg),
+            temporal_augmenter=TemporalSpeedScaleAugmenter(config=temporal_cfg),
             is_training=True,
             base_seed=config.seed,
         )
-        print(f"[AUGMENTATION] Spatial jitter active on training split: sigma={aug_cfg.sigma}, clip=+/-{aug_cfg.clip_sigma}*sigma")
+        if spatial_aug_enabled:
+            print(
+                f"[AUGMENTATION] Spatial jitter active on training split: "
+                f"sigma={spatial_cfg.sigma}, clip=+/-{spatial_cfg.clip_sigma}*sigma"
+            )
+        if temporal_aug_enabled:
+            print(
+                f"[AUGMENTATION] Temporal speed scaling active on training split: "
+                f"range=[{temporal_cfg.min_speed_factor}, {temporal_cfg.max_speed_factor}], "
+                f"min_frames={temporal_cfg.min_frames}"
+            )
+        if not spatial_aug_enabled:
+            print("[AUGMENTATION] Spatial jitter: DISABLED")
+        if not temporal_aug_enabled:
+            print("[AUGMENTATION] Temporal speed scaling: DISABLED")
 
     collator = SequenceBatchCollator(feature_dim=config.input_dim)
     train_loader = DataLoader(
