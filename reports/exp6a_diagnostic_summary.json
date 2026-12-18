@@ -1,0 +1,2553 @@
+{
+  "experiment": "6A",
+  "title": "Data Quality, Class Separability and Model Diagnostics",
+  "date": "2026-12-18",
+  "scope": "Read-only diagnostic; no training, fine-tuning, augmentation changes or hyperparameter tuning.",
+  "data_isolation": {
+    "train_signers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "validation_signer": 6,
+    "test_signer_7_sealed": true,
+    "test_partition_accessed": false,
+    "paths_read": [
+      "data\\processed\\isl_csltr_tensors_v2\\train",
+      "data\\processed\\isl_csltr_tensors_v2\\validation"
+    ]
+  },
+  "sources_reused": [
+    "docs/isl-csltr-inspection-report.md",
+    "docs/class-coverage-audit.md",
+    "docs/class-wise-error-analysis.md",
+    "docs/persistent-error-input-analysis.md",
+    "docs/dropout-regularization-experiment-report.md",
+    "docs/attention-pooling-experiment-results.md",
+    "docs/exp5b-multi-seed-robustness-report.md",
+    "docs/exp5c-matched-multiseed-baseline-report.md",
+    "reports/class_coverage_summary.json",
+    "reports/persistent_error_input_analysis.json",
+    "reports/exp5b_multi_seed_results.json",
+    "reports/exp5c_matched_multiseed_results.json",
+    "reports/attention_pooling_experiment_results.json"
+  ],
+  "dataset_coverage": {
+    "train_usable": 298,
+    "validation_usable": 61,
+    "train_unique_classes": 71,
+    "validation_unique_classes": 61,
+    "train_support": {
+      "count": 71,
+      "min": 1.0,
+      "max": 5.0,
+      "mean": 4.197183,
+      "std_sample": 1.129092,
+      "median": 5.0,
+      "p25": 4.0,
+      "p75": 5.0
+    },
+    "validation_support_per_active_class": {
+      "count": 61,
+      "min": 1.0,
+      "max": 1.0,
+      "mean": 1.0,
+      "std_sample": 0.0,
+      "median": 1.0,
+      "p25": 1.0,
+      "p75": 1.0
+    },
+    "train_support_histogram": [
+      {
+        "support": 1,
+        "classes": 2,
+        "share_pct": 2.816901
+      },
+      {
+        "support": 2,
+        "classes": 6,
+        "share_pct": 8.450704
+      },
+      {
+        "support": 3,
+        "classes": 9,
+        "share_pct": 12.676056
+      },
+      {
+        "support": 4,
+        "classes": 13,
+        "share_pct": 18.309859
+      },
+      {
+        "support": 5,
+        "classes": 41,
+        "share_pct": 57.746479
+      }
+    ],
+    "train_classes_absent_from_validation": [
+      "are you hiding something",
+      "how are things",
+      "i am in dilemma what to do",
+      "i am sitting in the class",
+      "i like you i love you",
+      "i was stopped by some one",
+      "we are all with you",
+      "what have you planned for your career",
+      "which collegeschool are you from",
+      "you do anything, i do not care"
+    ],
+    "validation_classes_absent_from_training": [],
+    "validation_classes_with_zero_support": [
+      "are you hiding something",
+      "how are things",
+      "i am in dilemma what to do",
+      "i am sitting in the class",
+      "i like you i love you",
+      "i was stopped by some one",
+      "we are all with you",
+      "what have you planned for your career",
+      "which collegeschool are you from",
+      "you do anything, i do not care"
+    ],
+    "validation_support_distribution": {
+      "support_0_classes": 10,
+      "support_1_classes": 61
+    },
+    "all_validation_active_classes_have_training_support": true,
+    "source": "Indexed train and validation tensors; reconciled with existing class_coverage_summary.json."
+  },
+  "sequence_lengths": {
+    "train": {
+      "count": 298,
+      "min": 50.0,
+      "max": 160.0,
+      "mean": 89.848993,
+      "std_sample": 28.121203,
+      "median": 89.0,
+      "p25": 75.0,
+      "p75": 108.0
+    },
+    "validation": {
+      "count": 61,
+      "min": 62.0,
+      "max": 146.0,
+      "mean": 98.245902,
+      "std_sample": 18.819011,
+      "median": 98.0,
+      "p25": 84.0,
+      "p75": 110.0
+    }
+  },
+  "qc_and_consistency": {
+    "qc_scan": {
+      "train": {
+        "split": "train",
+        "raw_npz_files": 317,
+        "usable_samples": 298,
+        "excluded_samples": 19,
+        "unreadable_files": 0,
+        "reason_counts_nonexclusive": {
+          "qc_pass_false": 19,
+          "suitability_for_training_false": 19
+        }
+      },
+      "validation": {
+        "split": "validation",
+        "raw_npz_files": 66,
+        "usable_samples": 61,
+        "excluded_samples": 5,
+        "unreadable_files": 0,
+        "reason_counts_nonexclusive": {
+          "qc_pass_false": 5
+        }
+      }
+    },
+    "duplicates": {
+      "usable_entries_checked": 359,
+      "duplicate_clip_ids": [],
+      "duplicate_clip_id_count": 0,
+      "clips_with_conflicting_sentence_labels": [],
+      "video_identifier_available_in_metadata": true,
+      "duplicate_video_label_pair_count": 0,
+      "videos_associated_with_multiple_sentence_labels_count": 0,
+      "videos_associated_with_multiple_sentence_labels_examples": [],
+      "labels_differing_only_by_case_or_whitespace": []
+    },
+    "coverage_counts_match_indexed_dataset": true,
+    "coverage_mismatch_classes": [],
+    "documented_source_anomalies_from_inspection_report": [
+      "687 MP4 videos physically present versus 700 stated in the source webpage.",
+      "97 sentence frame directories versus 101 video/gloss sentence categories; 13 videos omitted from archive folders.",
+      "These are source-archive anomalies. Within the current processed usable train/validation set, no clip-label conflicts, duplicate clip IDs or case/whitespace-only label variants were found."
+    ]
+  },
+  "feature_audit": {
+    "train": {
+      "split": "train",
+      "sample_count": 298,
+      "sequence_length_summary": {
+        "count": 298,
+        "min": 50.0,
+        "max": 160.0,
+        "mean": 89.848993,
+        "std_sample": 28.121203,
+        "median": 89.0,
+        "p25": 75.0,
+        "p75": 108.0
+      },
+      "indicator_ratios_per_sample": {
+        "left_hand": {
+          "count": 298,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.458237,
+          "std_sample": 0.323369,
+          "median": 0.414787,
+          "p25": 0.177353,
+          "p75": 0.756667
+        },
+        "right_hand": {
+          "count": 298,
+          "min": 0.04,
+          "max": 0.9,
+          "mean": 0.549313,
+          "std_sample": 0.160089,
+          "median": 0.557778,
+          "p25": 0.46,
+          "p75": 0.66
+        },
+        "pose": {
+          "count": 298,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "std_sample": 0.0,
+          "median": 1.0,
+          "p25": 1.0,
+          "p75": 1.0
+        },
+        "norm_valid": {
+          "count": 298,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "std_sample": 0.0,
+          "median": 1.0,
+          "p25": 1.0,
+          "p75": 1.0
+        }
+      },
+      "samples_with_absent_articulator_entire_clip": {
+        "left_hand": 19
+      },
+      "coordinate_and_presence_audit": {
+        "left_hand": {
+          "valid_frames": 11163,
+          "min_coordinate_present_valid": -2.890742,
+          "max_coordinate_present_valid": 3.29502,
+          "mean_coordinate_present_valid": 0.231613,
+          "mean_dim_std": 0.422198,
+          "max_dim_std": 0.855623,
+          "zero_variance_dim_count": 0,
+          "zero_variance_dim_indices": [],
+          "norm_invalid_while_present_frames": 0,
+          "missing_frames": 15612,
+          "missing_frames_exactly_zero_coordinates": 15612,
+          "missing_zero_fill_fraction": 1.0
+        },
+        "right_hand": {
+          "valid_frames": 15083,
+          "min_coordinate_present_valid": -2.865141,
+          "max_coordinate_present_valid": 3.209734,
+          "mean_coordinate_present_valid": -0.107288,
+          "mean_dim_std": 0.396421,
+          "max_dim_std": 0.814854,
+          "zero_variance_dim_count": 0,
+          "zero_variance_dim_indices": [],
+          "norm_invalid_while_present_frames": 0,
+          "missing_frames": 11692,
+          "missing_frames_exactly_zero_coordinates": 11692,
+          "missing_zero_fill_fraction": 1.0
+        },
+        "pose": {
+          "valid_frames": 26775,
+          "min_coordinate_present_valid": -7.50547,
+          "max_coordinate_present_valid": 10.145997,
+          "mean_coordinate_present_valid": -0.155515,
+          "mean_dim_std": 0.537021,
+          "max_dim_std": 1.857059,
+          "zero_variance_dim_count": 0,
+          "zero_variance_dim_indices": [],
+          "norm_invalid_while_present_frames": 0,
+          "missing_frames": 0,
+          "missing_frames_exactly_zero_coordinates": 0,
+          "missing_zero_fill_fraction": null
+        }
+      },
+      "frame_to_frame_displacement_per_sqrt_dim": {
+        "left_hand": {
+          "count": 259,
+          "min": 0.004547,
+          "max": 0.371826,
+          "mean": 0.063036,
+          "std_sample": 0.053913,
+          "median": 0.048085,
+          "p25": 0.030203,
+          "p75": 0.076103
+        },
+        "right_hand": {
+          "count": 297,
+          "min": 0.008755,
+          "max": 0.350072,
+          "mean": 0.059665,
+          "std_sample": 0.040208,
+          "median": 0.052629,
+          "p25": 0.033864,
+          "p75": 0.073889
+        },
+        "pose": {
+          "count": 298,
+          "min": 0.031855,
+          "max": 0.247995,
+          "mean": 0.106726,
+          "std_sample": 0.033753,
+          "median": 0.106614,
+          "p25": 0.083433,
+          "p75": 0.126874
+        }
+      },
+      "sequence_summary_zero_variance_dims": [
+        227,
+        228
+      ]
+    },
+    "validation": {
+      "split": "validation",
+      "sample_count": 61,
+      "sequence_length_summary": {
+        "count": 61,
+        "min": 62.0,
+        "max": 146.0,
+        "mean": 98.245902,
+        "std_sample": 18.819011,
+        "median": 98.0,
+        "p25": 84.0,
+        "p75": 110.0
+      },
+      "indicator_ratios_per_sample": {
+        "left_hand": {
+          "count": 61,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.373686,
+          "std_sample": 0.29685,
+          "median": 0.389474,
+          "p25": 0.085714,
+          "p75": 0.557895
+        },
+        "right_hand": {
+          "count": 61,
+          "min": 0.347826,
+          "max": 0.878261,
+          "mean": 0.648598,
+          "std_sample": 0.121615,
+          "median": 0.654867,
+          "p25": 0.584746,
+          "p75": 0.717391
+        },
+        "pose": {
+          "count": 61,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "std_sample": 0.0,
+          "median": 1.0,
+          "p25": 1.0,
+          "p75": 1.0
+        },
+        "norm_valid": {
+          "count": 61,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "std_sample": 0.0,
+          "median": 1.0,
+          "p25": 1.0,
+          "p75": 1.0
+        }
+      },
+      "samples_with_absent_articulator_entire_clip": {
+        "left_hand": 7
+      },
+      "coordinate_and_presence_audit": {
+        "left_hand": {
+          "valid_frames": 2272,
+          "min_coordinate_present_valid": -2.331624,
+          "max_coordinate_present_valid": 3.343198,
+          "mean_coordinate_present_valid": 0.521375,
+          "mean_dim_std": 0.59726,
+          "max_dim_std": 1.385858,
+          "zero_variance_dim_count": 0,
+          "zero_variance_dim_indices": [],
+          "norm_invalid_while_present_frames": 0,
+          "missing_frames": 3721,
+          "missing_frames_exactly_zero_coordinates": 3721,
+          "missing_zero_fill_fraction": 1.0
+        },
+        "right_hand": {
+          "valid_frames": 3921,
+          "min_coordinate_present_valid": -2.377959,
+          "max_coordinate_present_valid": 3.126156,
+          "mean_coordinate_present_valid": -0.10917,
+          "mean_dim_std": 0.504592,
+          "max_dim_std": 1.093015,
+          "zero_variance_dim_count": 0,
+          "zero_variance_dim_indices": [],
+          "norm_invalid_while_present_frames": 0,
+          "missing_frames": 2072,
+          "missing_frames_exactly_zero_coordinates": 2072,
+          "missing_zero_fill_fraction": 1.0
+        },
+        "pose": {
+          "valid_frames": 5993,
+          "min_coordinate_present_valid": -7.182825,
+          "max_coordinate_present_valid": 9.411423,
+          "mean_coordinate_present_valid": -0.062198,
+          "mean_dim_std": 0.394853,
+          "max_dim_std": 1.267762,
+          "zero_variance_dim_count": 0,
+          "zero_variance_dim_indices": [],
+          "norm_invalid_while_present_frames": 0,
+          "missing_frames": 0,
+          "missing_frames_exactly_zero_coordinates": 0,
+          "missing_zero_fill_fraction": null
+        }
+      },
+      "frame_to_frame_displacement_per_sqrt_dim": {
+        "left_hand": {
+          "count": 48,
+          "min": 0.011454,
+          "max": 0.283744,
+          "mean": 0.085908,
+          "std_sample": 0.061227,
+          "median": 0.071952,
+          "p25": 0.046723,
+          "p75": 0.092507
+        },
+        "right_hand": {
+          "count": 61,
+          "min": 0.033949,
+          "max": 0.311947,
+          "mean": 0.08187,
+          "std_sample": 0.049005,
+          "median": 0.064846,
+          "p25": 0.052416,
+          "p75": 0.089108
+        },
+        "pose": {
+          "count": 61,
+          "min": 0.066705,
+          "max": 0.159987,
+          "mean": 0.1135,
+          "std_sample": 0.019529,
+          "median": 0.111782,
+          "p25": 0.100856,
+          "p75": 0.124309
+        }
+      },
+      "sequence_summary_zero_variance_dims": [
+        227,
+        228
+      ]
+    }
+  },
+  "class_separability": {
+    "preprocessing_fit": "Train sequence-summary features only; validation features transformed with train mean/std.",
+    "feature_vector": "229-dim clip summary: mean present+norm-valid coordinates (left 63, right 63, pose 99) plus mean presence indicators (4).",
+    "train_only_constant_summary_dim_count": 2,
+    "train_only_constant_summary_dim_indices": [
+      227,
+      228
+    ],
+    "train_summary_nonconstant_dim_count": 227,
+    "pca_on_standardized_train_summary": {
+      "components_available": 229,
+      "cumulative_variance_top5": [
+        0.27529,
+        0.43635,
+        0.556456,
+        0.637939,
+        0.701387
+      ],
+      "components_for_90_percent_variance": 11,
+      "components_for_95_percent_variance": 16,
+      "components_for_99_percent_variance": 29
+    },
+    "pairwise_correlation_train_summary": {
+      "pairs_with_abs_r_ge_0_99": 399,
+      "pairs_with_abs_r_ge_0_95": 961,
+      "total_pairs": 25651,
+      "top_abs_correlation_pairs": [
+        {
+          "dim_a": 160,
+          "dim_b": 163,
+          "pearson_r": -1.0
+        },
+        {
+          "dim_a": 159,
+          "dim_b": 162,
+          "pearson_r": -1.0
+        },
+        {
+          "dim_a": 140,
+          "dim_b": 143,
+          "pearson_r": 1.0
+        },
+        {
+          "dim_a": 131,
+          "dim_b": 134,
+          "pearson_r": 1.0
+        },
+        {
+          "dim_a": 143,
+          "dim_b": 146,
+          "pearson_r": 1.0
+        },
+        {
+          "dim_a": 140,
+          "dim_b": 146,
+          "pearson_r": 1.0
+        },
+        {
+          "dim_a": 134,
+          "dim_b": 137,
+          "pearson_r": 1.0
+        },
+        {
+          "dim_a": 131,
+          "dim_b": 137,
+          "pearson_r": 1.0
+        },
+        {
+          "dim_a": 211,
+          "dim_b": 217,
+          "pearson_r": 1.0
+        },
+        {
+          "dim_a": 208,
+          "dim_b": 214,
+          "pearson_r": 1.0
+        }
+      ]
+    },
+    "within_vs_between_training_features": {
+      "within_class_mean_pairwise_distance": 18.8508,
+      "within_class_median_pairwise_distance": 18.85609,
+      "between_class_centroid_mean_distance": 12.4597,
+      "between_class_centroid_median_distance": 11.707068,
+      "between_to_within_centroid_ratio": 0.660964,
+      "nearest_other_centroid_mean_distance": 6.709344,
+      "mean_silhouette_euclidean_standardized": -0.260471,
+      "note": "Within-class distances use all same-class training pairs (classes with >=2 samples). Distances are in train-standardized feature units, not physical units."
+    },
+    "pairwise_class_centroid_cosine_similarity": {
+      "mean": -0.010013,
+      "median": -0.013591,
+      "min": -0.866223,
+      "max": 0.875984,
+      "top_similar_pairs_numerical_only": [
+        {
+          "class_a": "i am crying",
+          "class_b": "i am feeling cold",
+          "cosine_similarity": 0.875984
+        },
+        {
+          "class_a": "i do not like it",
+          "class_b": "try to understand",
+          "cosine_similarity": 0.871731
+        },
+        {
+          "class_a": "can i help you",
+          "class_b": "do me a favour",
+          "cosine_similarity": 0.858131
+        },
+        {
+          "class_a": "i am very happy",
+          "class_b": "i promise",
+          "cosine_similarity": 0.845705
+        },
+        {
+          "class_a": "do not make me angry",
+          "class_b": "why are you angry",
+          "cosine_similarity": 0.838121
+        },
+        {
+          "class_a": "do me a favour",
+          "class_b": "i am very happy",
+          "cosine_similarity": 0.82386
+        },
+        {
+          "class_a": "he is on the way",
+          "class_b": "speak softly",
+          "cosine_similarity": 0.810722
+        },
+        {
+          "class_a": "i am feeling cold",
+          "class_b": "i got hurt",
+          "cosine_similarity": 0.806929
+        },
+        {
+          "class_a": "he is on the way",
+          "class_b": "you are good",
+          "cosine_similarity": 0.795977
+        },
+        {
+          "class_a": "do me a favour",
+          "class_b": "i promise",
+          "cosine_similarity": 0.7882
+        }
+      ],
+      "note": "Numerical feature similarity only; it is not evidence of semantic or linguistic similarity."
+    },
+    "training_feature_space_reference": {
+      "nearest_centroid_leave_one_out": {
+        "evaluated_samples": 296,
+        "evaluable_classes": 69,
+        "correct": 26,
+        "accuracy": 0.087838
+      },
+      "one_nn_leave_one_out": {
+        "samples": 298,
+        "correct": 18,
+        "accuracy": 0.060403
+      }
+    },
+    "validation_feature_space_reference": {
+      "nearest_centroid_from_train_centroids": {
+        "samples": 61,
+        "correct": 18,
+        "accuracy": 0.295082
+      },
+      "one_nn_from_train": {
+        "samples": 61,
+        "correct": 17,
+        "accuracy": 0.278689
+      },
+      "note": "Exploratory feature-space baseline. Scaler and class centroids/reference points are fitted on training labels only. Validation labels are used only to score predictions."
+    }
+  },
+  "model_architecture_audit": {
+    "input_dim": 229,
+    "hidden_dim": 128,
+    "num_layers": 1,
+    "bidirectional": true,
+    "directions": 2,
+    "gru_output_dim": 256,
+    "pooling_strategy": "mean",
+    "dropout": 0.4,
+    "num_classes": 71,
+    "total_parameters": 270151,
+    "trainable_parameters": 270151,
+    "parameter_count_by_top_level_module": {
+      "input_proj": 29696,
+      "gru": 198144,
+      "classifier": 42311
+    },
+    "parameter_storage_bytes_fp32": 1080604,
+    "exp3a_checkpoint_file_bytes": 3283565,
+    "packed_sequence_masking": true,
+    "mean_pooling_mask": "Valid timesteps t < length only; padded timesteps are zeroed and divided by length.",
+    "forward_path": [
+      "Input features (B, T, 229)",
+      "Linear(229->128) + LayerNorm(128) + GELU + Dropout(0.0 for one layer)",
+      "pack_padded_sequence -> bidirectional GRU (hidden 128 each direction, output 256)",
+      "Mask-aware mean over valid GRU outputs -> 256-dimensional sequence embedding",
+      "Dropout(0.4) -> Linear(256->128) + LayerNorm(128) + GELU + Dropout(0.4) -> Linear(128->71)"
+    ],
+    "notes": [
+      "The single-layer GRU has no internal inter-layer dropout; dropout 0.4 acts in the classification head.",
+      "Packed sequences prevent padded frames from changing recurrent states; the mean-pooling mask prevents padded outputs from entering the average.",
+      "Mean pooling reduces temporal order information after the GRU. The bidirectional GRU states still encode local order, but the final average does not explicitly weight early, late or high-motion frames."
+    ]
+  },
+  "error_analysis_integration": {
+    "sources_reused": {
+      "exp5a_persistent_errors": "reports\\persistent_error_input_analysis.json",
+      "exp5b_multiseed": "reports\\exp5b_multi_seed_results.json",
+      "exp5c_matched_comparison": "reports\\exp5c_matched_multiseed_results.json"
+    },
+    "cross_artifact_counts": {
+      "exp5a_persistent_errors_all_four_configs": 26,
+      "exp5b_wrong_all_five_temporal_seeds": 17,
+      "exp5c_wrong_all_five_seeds_in_both_configs": 17,
+      "exp5b_and_exp5c_sets_identical": true,
+      "exp5c_persistent_errors_inside_exp5a_persistent_set": 17,
+      "exp5c_persistent_errors_outside_exp5a_persistent_set": [],
+      "exp5a_persistent_errors_not_in_exp5c_consistent_set": [
+        "abuse_3",
+        "bad_4",
+        "beautiful_3",
+        "favour_4",
+        "food_3",
+        "hate_it",
+        "leave_4",
+        "truth_3",
+        "way_3"
+      ]
+    },
+    "consistently_wrong_all_five_seeds_both_configs_clip_ids": [
+      "agree_4",
+      "angry_4",
+      "become_4",
+      "crying_4",
+      "dare_4",
+      "disappointed_4",
+      "enjoy_2",
+      "fine_thank_4",
+      "friend_3",
+      "happen",
+      "help_4",
+      "pour_4",
+      "serve_4",
+      "softly_4",
+      "tell_him_3",
+      "tired_4",
+      "train_4"
+    ],
+    "persistent_17_records": [
+      {
+        "clip_id": "agree_4",
+        "true_class": "i do not agree",
+        "train_support_true_class": 5,
+        "sequence_length_frames": 110,
+        "presence": {
+          "left_ratio": 0.9,
+          "right_ratio": 0.8727,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.8091,
+          "neither_hand_ratio": 0.0364,
+          "left_only_ratio": 0.0909,
+          "right_only_ratio": 0.0636,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 99,
+            "spatial_spread_mean": 0.865,
+            "temporal_variation_mean": 0.5057,
+            "frame_displacement_mean": 0.0615,
+            "frame_displacement_max": 0.2911,
+            "consecutive_valid_pairs": 93
+          },
+          "right_hand": {
+            "valid_frames": 96,
+            "spatial_spread_mean": 0.6302,
+            "temporal_variation_mean": 0.4899,
+            "frame_displacement_mean": 0.0778,
+            "frame_displacement_max": 0.2933,
+            "consecutive_valid_pairs": 92
+          },
+          "pose": {
+            "valid_frames": 110,
+            "spatial_spread_mean": 2.306,
+            "temporal_variation_mean": 0.3133,
+            "frame_displacement_mean": 0.1413,
+            "frame_displacement_max": 0.4442,
+            "consecutive_valid_pairs": 109
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "i am tired",
+          "7": "it does not make any difference to me",
+          "21": "it does not make any difference to me",
+          "123": "it does not make any difference to me",
+          "2026": "it does not make any difference to me"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i am tired",
+          "7": "i am tired",
+          "21": "it does not make any difference to me",
+          "123": "it does not make any difference to me",
+          "2026": "i am feeling bored"
+        },
+        "unique_predicted_classes_across_10_runs": 3,
+        "most_common_predicted_class": "it does not make any difference to me",
+        "most_common_predicted_class_count_out_of_10": 6,
+        "predictions": [
+          "i am tired",
+          "it does not make any difference to me",
+          "it does not make any difference to me",
+          "it does not make any difference to me",
+          "it does not make any difference to me",
+          "i am tired",
+          "i am tired",
+          "it does not make any difference to me",
+          "it does not make any difference to me",
+          "i am feeling bored"
+        ]
+      },
+      {
+        "clip_id": "angry_4",
+        "true_class": "why are you angry",
+        "train_support_true_class": 5,
+        "sequence_length_frames": 99,
+        "presence": {
+          "left_ratio": 0.6869,
+          "right_ratio": 0.6869,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.596,
+          "neither_hand_ratio": 0.2222,
+          "left_only_ratio": 0.0909,
+          "right_only_ratio": 0.0909,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 68,
+            "spatial_spread_mean": 1.0014,
+            "temporal_variation_mean": 0.5413,
+            "frame_displacement_mean": 0.0837,
+            "frame_displacement_max": 1.6498,
+            "consecutive_valid_pairs": 62
+          },
+          "right_hand": {
+            "valid_frames": 68,
+            "spatial_spread_mean": 0.3991,
+            "temporal_variation_mean": 0.3376,
+            "frame_displacement_mean": 0.0712,
+            "frame_displacement_max": 0.2141,
+            "consecutive_valid_pairs": 66
+          },
+          "pose": {
+            "valid_frames": 99,
+            "spatial_spread_mean": 2.2535,
+            "temporal_variation_mean": 0.349,
+            "frame_displacement_mean": 0.1997,
+            "frame_displacement_max": 0.7014,
+            "consecutive_valid_pairs": 98
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "do not make me angry",
+          "7": "which collegeschool are you from",
+          "21": "try to understand",
+          "123": "do not make me angry",
+          "2026": "try to understand"
+        },
+        "predictions_4b_by_seed": {
+          "42": "try to understand",
+          "7": "do not make me angry",
+          "21": "try to understand",
+          "123": "do not make me angry",
+          "2026": "try to understand"
+        },
+        "unique_predicted_classes_across_10_runs": 3,
+        "most_common_predicted_class": "try to understand",
+        "most_common_predicted_class_count_out_of_10": 5,
+        "predictions": [
+          "do not make me angry",
+          "which collegeschool are you from",
+          "try to understand",
+          "do not make me angry",
+          "try to understand",
+          "try to understand",
+          "do not make me angry",
+          "try to understand",
+          "do not make me angry",
+          "try to understand"
+        ]
+      },
+      {
+        "clip_id": "become_4",
+        "true_class": "what do you want to become",
+        "train_support_true_class": 5,
+        "sequence_length_frames": 92,
+        "presence": {
+          "left_ratio": 0.0217,
+          "right_ratio": 0.7174,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.0109,
+          "neither_hand_ratio": 0.2717,
+          "left_only_ratio": 0.0109,
+          "right_only_ratio": 0.7065,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 2,
+            "spatial_spread_mean": 0.5071,
+            "temporal_variation_mean": 0.2537,
+            "frame_displacement_mean": null,
+            "frame_displacement_max": null,
+            "consecutive_valid_pairs": 0
+          },
+          "right_hand": {
+            "valid_frames": 66,
+            "spatial_spread_mean": 0.5303,
+            "temporal_variation_mean": 0.4795,
+            "frame_displacement_mean": 0.1305,
+            "frame_displacement_max": 0.3728,
+            "consecutive_valid_pairs": 61
+          },
+          "pose": {
+            "valid_frames": 92,
+            "spatial_spread_mean": 2.2011,
+            "temporal_variation_mean": 0.259,
+            "frame_displacement_mean": 0.1594,
+            "frame_displacement_max": 0.7912,
+            "consecutive_valid_pairs": 91
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "i somehow got to know about it",
+          "7": "i somehow got to know about it",
+          "21": "he is on the way",
+          "123": "i somehow got to know about it",
+          "2026": "i somehow got to know about it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i somehow got to know about it",
+          "7": "i somehow got to know about it",
+          "21": "he is on the way",
+          "123": "i somehow got to know about it",
+          "2026": "i somehow got to know about it"
+        },
+        "unique_predicted_classes_across_10_runs": 2,
+        "most_common_predicted_class": "i somehow got to know about it",
+        "most_common_predicted_class_count_out_of_10": 8,
+        "predictions": [
+          "i somehow got to know about it",
+          "i somehow got to know about it",
+          "he is on the way",
+          "i somehow got to know about it",
+          "i somehow got to know about it",
+          "i somehow got to know about it",
+          "i somehow got to know about it",
+          "he is on the way",
+          "i somehow got to know about it",
+          "i somehow got to know about it"
+        ]
+      },
+      {
+        "clip_id": "crying_4",
+        "true_class": "why are you crying",
+        "train_support_true_class": 5,
+        "sequence_length_frames": 91,
+        "presence": {
+          "left_ratio": 0.4945,
+          "right_ratio": 0.6154,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.4615,
+          "neither_hand_ratio": 0.3516,
+          "left_only_ratio": 0.033,
+          "right_only_ratio": 0.1538,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 45,
+            "spatial_spread_mean": 1.0109,
+            "temporal_variation_mean": 0.5259,
+            "frame_displacement_mean": 0.0774,
+            "frame_displacement_max": 0.3635,
+            "consecutive_valid_pairs": 41
+          },
+          "right_hand": {
+            "valid_frames": 56,
+            "spatial_spread_mean": 0.4055,
+            "temporal_variation_mean": 0.4578,
+            "frame_displacement_mean": 0.2418,
+            "frame_displacement_max": 3.6293,
+            "consecutive_valid_pairs": 51
+          },
+          "pose": {
+            "valid_frames": 91,
+            "spatial_spread_mean": 2.263,
+            "temporal_variation_mean": 0.3704,
+            "frame_displacement_mean": 0.2035,
+            "frame_displacement_max": 0.715,
+            "consecutive_valid_pairs": 90
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "do you need something",
+          "7": "tell me truth",
+          "21": "it does not make any difference to me",
+          "123": "how dare you",
+          "2026": "it does not make any difference to me"
+        },
+        "predictions_4b_by_seed": {
+          "42": "which collegeschool are you from",
+          "7": "it does not make any difference to me",
+          "21": "it does not make any difference to me",
+          "123": "i promise",
+          "2026": "serve the food"
+        },
+        "unique_predicted_classes_across_10_runs": 7,
+        "most_common_predicted_class": "it does not make any difference to me",
+        "most_common_predicted_class_count_out_of_10": 4,
+        "predictions": [
+          "do you need something",
+          "tell me truth",
+          "it does not make any difference to me",
+          "how dare you",
+          "it does not make any difference to me",
+          "which collegeschool are you from",
+          "it does not make any difference to me",
+          "it does not make any difference to me",
+          "i promise",
+          "serve the food"
+        ]
+      },
+      {
+        "clip_id": "dare_4",
+        "true_class": "how dare you",
+        "train_support_true_class": 5,
+        "sequence_length_frames": 79,
+        "presence": {
+          "left_ratio": 0.5443,
+          "right_ratio": 0.6203,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.2532,
+          "neither_hand_ratio": 0.0886,
+          "left_only_ratio": 0.2911,
+          "right_only_ratio": 0.3671,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 43,
+            "spatial_spread_mean": 0.8967,
+            "temporal_variation_mean": 0.4984,
+            "frame_displacement_mean": 0.0691,
+            "frame_displacement_max": 0.3765,
+            "consecutive_valid_pairs": 31
+          },
+          "right_hand": {
+            "valid_frames": 49,
+            "spatial_spread_mean": 0.3952,
+            "temporal_variation_mean": 0.4586,
+            "frame_displacement_mean": 0.2744,
+            "frame_displacement_max": 2.7912,
+            "consecutive_valid_pairs": 40
+          },
+          "pose": {
+            "valid_frames": 79,
+            "spatial_spread_mean": 2.319,
+            "temporal_variation_mean": 0.3228,
+            "frame_displacement_mean": 0.138,
+            "frame_displacement_max": 0.6448,
+            "consecutive_valid_pairs": 78
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "This place is beautiful",
+          "7": "it does not make any difference to me",
+          "21": "i do not mean it",
+          "123": "it does not make any difference to me",
+          "2026": "i am sitting in the class"
+        },
+        "predictions_4b_by_seed": {
+          "42": "This place is beautiful",
+          "7": "which collegeschool are you from",
+          "21": "i do not mean it",
+          "123": "it does not make any difference to me",
+          "2026": "This place is beautiful"
+        },
+        "unique_predicted_classes_across_10_runs": 5,
+        "most_common_predicted_class": "This place is beautiful",
+        "most_common_predicted_class_count_out_of_10": 3,
+        "predictions": [
+          "This place is beautiful",
+          "it does not make any difference to me",
+          "i do not mean it",
+          "it does not make any difference to me",
+          "i am sitting in the class",
+          "This place is beautiful",
+          "which collegeschool are you from",
+          "i do not mean it",
+          "it does not make any difference to me",
+          "This place is beautiful"
+        ]
+      },
+      {
+        "clip_id": "disappointed_4",
+        "true_class": "why are you disappointed",
+        "train_support_true_class": 5,
+        "sequence_length_frames": 99,
+        "presence": {
+          "left_ratio": 0.1313,
+          "right_ratio": 0.5758,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.0707,
+          "neither_hand_ratio": 0.3636,
+          "left_only_ratio": 0.0606,
+          "right_only_ratio": 0.5051,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 13,
+            "spatial_spread_mean": 0.4155,
+            "temporal_variation_mean": 0.2999,
+            "frame_displacement_mean": 0.0182,
+            "frame_displacement_max": 0.0253,
+            "consecutive_valid_pairs": 8
+          },
+          "right_hand": {
+            "valid_frames": 57,
+            "spatial_spread_mean": 0.4691,
+            "temporal_variation_mean": 0.4372,
+            "frame_displacement_mean": 0.1266,
+            "frame_displacement_max": 0.4133,
+            "consecutive_valid_pairs": 51
+          },
+          "pose": {
+            "valid_frames": 99,
+            "spatial_spread_mean": 2.2755,
+            "temporal_variation_mean": 0.2889,
+            "frame_displacement_mean": 0.1685,
+            "frame_displacement_max": 0.6035,
+            "consecutive_valid_pairs": 98
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "i somehow got to know about it",
+          "7": "i somehow got to know about it",
+          "21": "i somehow got to know about it",
+          "123": "i somehow got to know about it",
+          "2026": "i somehow got to know about it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i somehow got to know about it",
+          "7": "you can do it",
+          "21": "i somehow got to know about it",
+          "123": "i somehow got to know about it",
+          "2026": "i somehow got to know about it"
+        },
+        "unique_predicted_classes_across_10_runs": 2,
+        "most_common_predicted_class": "i somehow got to know about it",
+        "most_common_predicted_class_count_out_of_10": 9,
+        "predictions": [
+          "i somehow got to know about it",
+          "i somehow got to know about it",
+          "i somehow got to know about it",
+          "i somehow got to know about it",
+          "i somehow got to know about it",
+          "i somehow got to know about it",
+          "you can do it",
+          "i somehow got to know about it",
+          "i somehow got to know about it",
+          "i somehow got to know about it"
+        ]
+      },
+      {
+        "clip_id": "enjoy_2",
+        "true_class": "i enjoyed a lot",
+        "train_support_true_class": 5,
+        "sequence_length_frames": 83,
+        "presence": {
+          "left_ratio": 0.5542,
+          "right_ratio": 0.5422,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.4458,
+          "neither_hand_ratio": 0.3494,
+          "left_only_ratio": 0.1084,
+          "right_only_ratio": 0.0964,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 46,
+            "spatial_spread_mean": 0.6246,
+            "temporal_variation_mean": 0.6026,
+            "frame_displacement_mean": 0.4293,
+            "frame_displacement_max": 3.8595,
+            "consecutive_valid_pairs": 42
+          },
+          "right_hand": {
+            "valid_frames": 45,
+            "spatial_spread_mean": 0.4188,
+            "temporal_variation_mean": 0.4356,
+            "frame_displacement_mean": 0.095,
+            "frame_displacement_max": 0.2506,
+            "consecutive_valid_pairs": 38
+          },
+          "pose": {
+            "valid_frames": 83,
+            "spatial_spread_mean": 2.3022,
+            "temporal_variation_mean": 0.4127,
+            "frame_displacement_mean": 0.1808,
+            "frame_displacement_max": 0.6354,
+            "consecutive_valid_pairs": 82
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "He is going into the room",
+          "7": "This place is beautiful",
+          "21": "This place is beautiful",
+          "123": "This place is beautiful",
+          "2026": "He is going into the room"
+        },
+        "predictions_4b_by_seed": {
+          "42": "He is going into the room",
+          "7": "This place is beautiful",
+          "21": "prepare the bed",
+          "123": "This place is beautiful",
+          "2026": "i am feeling bored"
+        },
+        "unique_predicted_classes_across_10_runs": 4,
+        "most_common_predicted_class": "This place is beautiful",
+        "most_common_predicted_class_count_out_of_10": 5,
+        "predictions": [
+          "He is going into the room",
+          "This place is beautiful",
+          "This place is beautiful",
+          "This place is beautiful",
+          "He is going into the room",
+          "He is going into the room",
+          "This place is beautiful",
+          "prepare the bed",
+          "This place is beautiful",
+          "i am feeling bored"
+        ]
+      },
+      {
+        "clip_id": "fine_thank_4",
+        "true_class": "i am fine. thank you sir",
+        "train_support_true_class": 5,
+        "sequence_length_frames": 102,
+        "presence": {
+          "left_ratio": 0.9118,
+          "right_ratio": 0.7647,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.6863,
+          "neither_hand_ratio": 0.0098,
+          "left_only_ratio": 0.2255,
+          "right_only_ratio": 0.0784,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 93,
+            "spatial_spread_mean": 0.6967,
+            "temporal_variation_mean": 0.3903,
+            "frame_displacement_mean": 0.0593,
+            "frame_displacement_max": 0.2782,
+            "consecutive_valid_pairs": 88
+          },
+          "right_hand": {
+            "valid_frames": 78,
+            "spatial_spread_mean": 0.3134,
+            "temporal_variation_mean": 0.2678,
+            "frame_displacement_mean": 0.0877,
+            "frame_displacement_max": 0.3003,
+            "consecutive_valid_pairs": 75
+          },
+          "pose": {
+            "valid_frames": 102,
+            "spatial_spread_mean": 2.3141,
+            "temporal_variation_mean": 0.2825,
+            "frame_displacement_mean": 0.1403,
+            "frame_displacement_max": 0.4893,
+            "consecutive_valid_pairs": 101
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "This place is beautiful",
+          "7": "it does not make any difference to me",
+          "21": "it does not make any difference to me",
+          "123": "it does not make any difference to me",
+          "2026": "i am sitting in the class"
+        },
+        "predictions_4b_by_seed": {
+          "42": "This place is beautiful",
+          "7": "which collegeschool are you from",
+          "21": "it does not make any difference to me",
+          "123": "it does not make any difference to me",
+          "2026": "He is going into the room"
+        },
+        "unique_predicted_classes_across_10_runs": 5,
+        "most_common_predicted_class": "it does not make any difference to me",
+        "most_common_predicted_class_count_out_of_10": 5,
+        "predictions": [
+          "This place is beautiful",
+          "it does not make any difference to me",
+          "it does not make any difference to me",
+          "it does not make any difference to me",
+          "i am sitting in the class",
+          "This place is beautiful",
+          "which collegeschool are you from",
+          "it does not make any difference to me",
+          "it does not make any difference to me",
+          "He is going into the room"
+        ]
+      },
+      {
+        "clip_id": "friend_3",
+        "true_class": "he she is my friend",
+        "train_support_true_class": 3,
+        "sequence_length_frames": 76,
+        "presence": {
+          "left_ratio": 0.1447,
+          "right_ratio": 0.5526,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.0921,
+          "neither_hand_ratio": 0.3947,
+          "left_only_ratio": 0.0526,
+          "right_only_ratio": 0.4605,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 11,
+            "spatial_spread_mean": 0.6758,
+            "temporal_variation_mean": 0.4353,
+            "frame_displacement_mean": 0.119,
+            "frame_displacement_max": 0.1651,
+            "consecutive_valid_pairs": 3
+          },
+          "right_hand": {
+            "valid_frames": 42,
+            "spatial_spread_mean": 0.4828,
+            "temporal_variation_mean": 0.4932,
+            "frame_displacement_mean": 0.1427,
+            "frame_displacement_max": 0.4091,
+            "consecutive_valid_pairs": 37
+          },
+          "pose": {
+            "valid_frames": 76,
+            "spatial_spread_mean": 2.3309,
+            "temporal_variation_mean": 0.338,
+            "frame_displacement_mean": 0.1725,
+            "frame_displacement_max": 0.5592,
+            "consecutive_valid_pairs": 75
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "we are all with you",
+          "7": "do me a favour",
+          "21": "do me a favour",
+          "123": "do me a favour",
+          "2026": "do me a favour"
+        },
+        "predictions_4b_by_seed": {
+          "42": "we are all with you",
+          "7": "i promise",
+          "21": "you are welcome",
+          "123": "can i help you",
+          "2026": "do me a favour"
+        },
+        "unique_predicted_classes_across_10_runs": 5,
+        "most_common_predicted_class": "do me a favour",
+        "most_common_predicted_class_count_out_of_10": 5,
+        "predictions": [
+          "we are all with you",
+          "do me a favour",
+          "do me a favour",
+          "do me a favour",
+          "do me a favour",
+          "we are all with you",
+          "i promise",
+          "you are welcome",
+          "can i help you",
+          "do me a favour"
+        ]
+      },
+      {
+        "clip_id": "happen",
+        "true_class": "what happened",
+        "train_support_true_class": 3,
+        "sequence_length_frames": 94,
+        "presence": {
+          "left_ratio": 0.4787,
+          "right_ratio": 0.6277,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.4043,
+          "neither_hand_ratio": 0.2979,
+          "left_only_ratio": 0.0745,
+          "right_only_ratio": 0.2234,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 45,
+            "spatial_spread_mean": 1.1965,
+            "temporal_variation_mean": 0.0808,
+            "frame_displacement_mean": 0.0484,
+            "frame_displacement_max": 0.1239,
+            "consecutive_valid_pairs": 41
+          },
+          "right_hand": {
+            "valid_frames": 59,
+            "spatial_spread_mean": 0.3859,
+            "temporal_variation_mean": 0.3617,
+            "frame_displacement_mean": 0.1329,
+            "frame_displacement_max": 0.2768,
+            "consecutive_valid_pairs": 56
+          },
+          "pose": {
+            "valid_frames": 94,
+            "spatial_spread_mean": 2.2561,
+            "temporal_variation_mean": 0.2971,
+            "frame_displacement_mean": 0.1737,
+            "frame_displacement_max": 0.6482,
+            "consecutive_valid_pairs": 93
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "i am feeling cold",
+          "7": "try to understand",
+          "21": "it does not make any difference to me",
+          "123": "i am fine. thank you sir",
+          "2026": "i am fine. thank you sir"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i am fine. thank you sir",
+          "7": "try to understand",
+          "21": "it does not make any difference to me",
+          "123": "i am fine. thank you sir",
+          "2026": "i am fine. thank you sir"
+        },
+        "unique_predicted_classes_across_10_runs": 4,
+        "most_common_predicted_class": "i am fine. thank you sir",
+        "most_common_predicted_class_count_out_of_10": 5,
+        "predictions": [
+          "i am feeling cold",
+          "try to understand",
+          "it does not make any difference to me",
+          "i am fine. thank you sir",
+          "i am fine. thank you sir",
+          "i am fine. thank you sir",
+          "try to understand",
+          "it does not make any difference to me",
+          "i am fine. thank you sir",
+          "i am fine. thank you sir"
+        ]
+      },
+      {
+        "clip_id": "help_4",
+        "true_class": "can i help you",
+        "train_support_true_class": 5,
+        "sequence_length_frames": 92,
+        "presence": {
+          "left_ratio": 0.4565,
+          "right_ratio": 0.6739,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.337,
+          "neither_hand_ratio": 0.2065,
+          "left_only_ratio": 0.1196,
+          "right_only_ratio": 0.337,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 42,
+            "spatial_spread_mean": 0.8519,
+            "temporal_variation_mean": 0.3335,
+            "frame_displacement_mean": 0.0583,
+            "frame_displacement_max": 0.1799,
+            "consecutive_valid_pairs": 35
+          },
+          "right_hand": {
+            "valid_frames": 62,
+            "spatial_spread_mean": 0.4412,
+            "temporal_variation_mean": 0.4104,
+            "frame_displacement_mean": 0.1354,
+            "frame_displacement_max": 0.887,
+            "consecutive_valid_pairs": 59
+          },
+          "pose": {
+            "valid_frames": 92,
+            "spatial_spread_mean": 2.3335,
+            "temporal_variation_mean": 0.3224,
+            "frame_displacement_mean": 0.1662,
+            "frame_displacement_max": 0.5149,
+            "consecutive_valid_pairs": 91
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "i promise",
+          "7": "i do not mean it",
+          "21": "i do not mean it",
+          "123": "i do not mean it",
+          "2026": "i do not mean it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i promise",
+          "7": "i do not mean it",
+          "21": "i do not mean it",
+          "123": "i promise",
+          "2026": "i promise"
+        },
+        "unique_predicted_classes_across_10_runs": 2,
+        "most_common_predicted_class": "i do not mean it",
+        "most_common_predicted_class_count_out_of_10": 6,
+        "predictions": [
+          "i promise",
+          "i do not mean it",
+          "i do not mean it",
+          "i do not mean it",
+          "i do not mean it",
+          "i promise",
+          "i do not mean it",
+          "i do not mean it",
+          "i promise",
+          "i promise"
+        ]
+      },
+      {
+        "clip_id": "pour_4",
+        "true_class": "pour some more water into the glass",
+        "train_support_true_class": 5,
+        "sequence_length_frames": 92,
+        "presence": {
+          "left_ratio": 1.0,
+          "right_ratio": 0.3478,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.3478,
+          "neither_hand_ratio": 0.0,
+          "left_only_ratio": 0.6522,
+          "right_only_ratio": 0.0,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 92,
+            "spatial_spread_mean": 0.9062,
+            "temporal_variation_mean": 0.367,
+            "frame_displacement_mean": 0.1057,
+            "frame_displacement_max": 1.9532,
+            "consecutive_valid_pairs": 91
+          },
+          "right_hand": {
+            "valid_frames": 32,
+            "spatial_spread_mean": 0.732,
+            "temporal_variation_mean": 0.5572,
+            "frame_displacement_mean": 0.0837,
+            "frame_displacement_max": 0.2183,
+            "consecutive_valid_pairs": 27
+          },
+          "pose": {
+            "valid_frames": 92,
+            "spatial_spread_mean": 2.2325,
+            "temporal_variation_mean": 0.4304,
+            "frame_displacement_mean": 0.2145,
+            "frame_displacement_max": 0.6571,
+            "consecutive_valid_pairs": 91
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "i am fine. thank you sir",
+          "7": "i am fine. thank you sir",
+          "21": "it does not make any difference to me",
+          "123": "i am fine. thank you sir",
+          "2026": "i am fine. thank you sir"
+        },
+        "predictions_4b_by_seed": {
+          "42": "you are welcome",
+          "7": "it does not make any difference to me",
+          "21": "it does not make any difference to me",
+          "123": "i am fine. thank you sir",
+          "2026": "i am fine. thank you sir"
+        },
+        "unique_predicted_classes_across_10_runs": 3,
+        "most_common_predicted_class": "i am fine. thank you sir",
+        "most_common_predicted_class_count_out_of_10": 6,
+        "predictions": [
+          "i am fine. thank you sir",
+          "i am fine. thank you sir",
+          "it does not make any difference to me",
+          "i am fine. thank you sir",
+          "i am fine. thank you sir",
+          "you are welcome",
+          "it does not make any difference to me",
+          "it does not make any difference to me",
+          "i am fine. thank you sir",
+          "i am fine. thank you sir"
+        ]
+      },
+      {
+        "clip_id": "serve_4",
+        "true_class": "serve the food",
+        "train_support_true_class": 4,
+        "sequence_length_frames": 125,
+        "presence": {
+          "left_ratio": 0.4,
+          "right_ratio": 0.704,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.344,
+          "neither_hand_ratio": 0.24,
+          "left_only_ratio": 0.056,
+          "right_only_ratio": 0.36,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 50,
+            "spatial_spread_mean": 0.8518,
+            "temporal_variation_mean": 0.4288,
+            "frame_displacement_mean": 0.1346,
+            "frame_displacement_max": 0.8551,
+            "consecutive_valid_pairs": 36
+          },
+          "right_hand": {
+            "valid_frames": 88,
+            "spatial_spread_mean": 0.6788,
+            "temporal_variation_mean": 0.5864,
+            "frame_displacement_mean": 0.2578,
+            "frame_displacement_max": 1.0509,
+            "consecutive_valid_pairs": 81
+          },
+          "pose": {
+            "valid_frames": 125,
+            "spatial_spread_mean": 2.2936,
+            "temporal_variation_mean": 0.4068,
+            "frame_displacement_mean": 0.1725,
+            "frame_displacement_max": 0.6249,
+            "consecutive_valid_pairs": 124
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "i promise",
+          "7": "you are welcome",
+          "21": "let him take time",
+          "123": "let him take time",
+          "2026": "you are welcome"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i promise",
+          "7": "i promise",
+          "21": "are you free today",
+          "123": "let him take time",
+          "2026": "i promise"
+        },
+        "unique_predicted_classes_across_10_runs": 4,
+        "most_common_predicted_class": "i promise",
+        "most_common_predicted_class_count_out_of_10": 4,
+        "predictions": [
+          "i promise",
+          "you are welcome",
+          "let him take time",
+          "let him take time",
+          "you are welcome",
+          "i promise",
+          "i promise",
+          "are you free today",
+          "let him take time",
+          "i promise"
+        ]
+      },
+      {
+        "clip_id": "softly_4",
+        "true_class": "speak softly",
+        "train_support_true_class": 4,
+        "sequence_length_frames": 84,
+        "presence": {
+          "left_ratio": 0.0,
+          "right_ratio": 0.6429,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.0,
+          "neither_hand_ratio": 0.3571,
+          "left_only_ratio": 0.0,
+          "right_only_ratio": 0.6429,
+          "left_absent_entire_clip": true,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 0,
+            "spatial_spread_mean": null,
+            "temporal_variation_mean": null,
+            "frame_displacement_mean": null,
+            "frame_displacement_max": null,
+            "consecutive_valid_pairs": 0
+          },
+          "right_hand": {
+            "valid_frames": 54,
+            "spatial_spread_mean": 0.2883,
+            "temporal_variation_mean": 0.2469,
+            "frame_displacement_mean": 0.1064,
+            "frame_displacement_max": 0.5756,
+            "consecutive_valid_pairs": 52
+          },
+          "pose": {
+            "valid_frames": 84,
+            "spatial_spread_mean": 2.2766,
+            "temporal_variation_mean": 0.2505,
+            "frame_displacement_mean": 0.1375,
+            "frame_displacement_max": 0.4381,
+            "consecutive_valid_pairs": 83
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "you can do it",
+          "7": "he is on the way",
+          "21": "you are good",
+          "123": "he is on the way",
+          "2026": "you can do it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "you can do it",
+          "7": "you can do it",
+          "21": "you are good",
+          "123": "he is on the way",
+          "2026": "you are good"
+        },
+        "unique_predicted_classes_across_10_runs": 3,
+        "most_common_predicted_class": "you can do it",
+        "most_common_predicted_class_count_out_of_10": 4,
+        "predictions": [
+          "you can do it",
+          "he is on the way",
+          "you are good",
+          "he is on the way",
+          "you can do it",
+          "you can do it",
+          "you can do it",
+          "you are good",
+          "he is on the way",
+          "you are good"
+        ]
+      },
+      {
+        "clip_id": "tell_him_3",
+        "true_class": "what did you tell him",
+        "train_support_true_class": 3,
+        "sequence_length_frames": 106,
+        "presence": {
+          "left_ratio": 0.0,
+          "right_ratio": 0.6887,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.0,
+          "neither_hand_ratio": 0.3113,
+          "left_only_ratio": 0.0,
+          "right_only_ratio": 0.6887,
+          "left_absent_entire_clip": true,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 0,
+            "spatial_spread_mean": null,
+            "temporal_variation_mean": null,
+            "frame_displacement_mean": null,
+            "frame_displacement_max": null,
+            "consecutive_valid_pairs": 0
+          },
+          "right_hand": {
+            "valid_frames": 73,
+            "spatial_spread_mean": 0.4284,
+            "temporal_variation_mean": 0.4604,
+            "frame_displacement_mean": 0.0993,
+            "frame_displacement_max": 0.3618,
+            "consecutive_valid_pairs": 70
+          },
+          "pose": {
+            "valid_frames": 106,
+            "spatial_spread_mean": 2.2654,
+            "temporal_variation_mean": 0.2904,
+            "frame_displacement_mean": 0.1493,
+            "frame_displacement_max": 0.6961,
+            "consecutive_valid_pairs": 105
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "you can do it",
+          "7": "you can do it",
+          "21": "you can do it",
+          "123": "you can do it",
+          "2026": "you can do it"
+        },
+        "predictions_4b_by_seed": {
+          "42": "you can do it",
+          "7": "you can do it",
+          "21": "you can do it",
+          "123": "you can do it",
+          "2026": "you can do it"
+        },
+        "unique_predicted_classes_across_10_runs": 1,
+        "most_common_predicted_class": "you can do it",
+        "most_common_predicted_class_count_out_of_10": 10,
+        "predictions": [
+          "you can do it",
+          "you can do it",
+          "you can do it",
+          "you can do it",
+          "you can do it",
+          "you can do it",
+          "you can do it",
+          "you can do it",
+          "you can do it",
+          "you can do it"
+        ]
+      },
+      {
+        "clip_id": "tired_4",
+        "true_class": "i am tired",
+        "train_support_true_class": 5,
+        "sequence_length_frames": 74,
+        "presence": {
+          "left_ratio": 0.9459,
+          "right_ratio": 0.7432,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.7162,
+          "neither_hand_ratio": 0.027,
+          "left_only_ratio": 0.2297,
+          "right_only_ratio": 0.027,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 70,
+            "spatial_spread_mean": 0.5937,
+            "temporal_variation_mean": 0.4442,
+            "frame_displacement_mean": 0.1386,
+            "frame_displacement_max": 0.8878,
+            "consecutive_valid_pairs": 67
+          },
+          "right_hand": {
+            "valid_frames": 55,
+            "spatial_spread_mean": 0.4353,
+            "temporal_variation_mean": 0.3558,
+            "frame_displacement_mean": 0.1128,
+            "frame_displacement_max": 0.4008,
+            "consecutive_valid_pairs": 48
+          },
+          "pose": {
+            "valid_frames": 74,
+            "spatial_spread_mean": 2.3462,
+            "temporal_variation_mean": 0.3067,
+            "frame_displacement_mean": 0.1258,
+            "frame_displacement_max": 0.4359,
+            "consecutive_valid_pairs": 73
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "i am feeling bored",
+          "7": "i am feeling bored",
+          "21": "i am sitting in the class",
+          "123": "i am feeling bored",
+          "2026": "i am feeling bored"
+        },
+        "predictions_4b_by_seed": {
+          "42": "i am feeling bored",
+          "7": "i am feeling bored",
+          "21": "i am feeling bored",
+          "123": "He is going into the room",
+          "2026": "i am feeling bored"
+        },
+        "unique_predicted_classes_across_10_runs": 3,
+        "most_common_predicted_class": "i am feeling bored",
+        "most_common_predicted_class_count_out_of_10": 8,
+        "predictions": [
+          "i am feeling bored",
+          "i am feeling bored",
+          "i am sitting in the class",
+          "i am feeling bored",
+          "i am feeling bored",
+          "i am feeling bored",
+          "i am feeling bored",
+          "i am feeling bored",
+          "He is going into the room",
+          "i am feeling bored"
+        ]
+      },
+      {
+        "clip_id": "train_4",
+        "true_class": "he came by train",
+        "train_support_true_class": 5,
+        "sequence_length_frames": 106,
+        "presence": {
+          "left_ratio": 0.5377,
+          "right_ratio": 0.6038,
+          "pose_ratio": 1.0,
+          "norm_valid_ratio": 1.0,
+          "both_hands_ratio": 0.3868,
+          "neither_hand_ratio": 0.2453,
+          "left_only_ratio": 0.1509,
+          "right_only_ratio": 0.217,
+          "left_absent_entire_clip": false,
+          "right_absent_entire_clip": false,
+          "pose_absent_entire_clip": false
+        },
+        "feature_stability": {
+          "left_hand": {
+            "valid_frames": 57,
+            "spatial_spread_mean": 0.7574,
+            "temporal_variation_mean": 0.5471,
+            "frame_displacement_mean": 0.485,
+            "frame_displacement_max": 3.3631,
+            "consecutive_valid_pairs": 51
+          },
+          "right_hand": {
+            "valid_frames": 64,
+            "spatial_spread_mean": 0.5348,
+            "temporal_variation_mean": 0.489,
+            "frame_displacement_mean": 0.1668,
+            "frame_displacement_max": 0.3808,
+            "consecutive_valid_pairs": 56
+          },
+          "pose": {
+            "valid_frames": 106,
+            "spatial_spread_mean": 2.2756,
+            "temporal_variation_mean": 0.3032,
+            "frame_displacement_mean": 0.1647,
+            "frame_displacement_max": 0.6489,
+            "consecutive_valid_pairs": 105
+          }
+        },
+        "predictions_3a_by_seed": {
+          "42": "why are you angry",
+          "7": "which collegeschool are you from",
+          "21": "which collegeschool are you from",
+          "123": "why are you angry",
+          "2026": "which collegeschool are you from"
+        },
+        "predictions_4b_by_seed": {
+          "42": "why are you angry",
+          "7": "do not make me angry",
+          "21": "which collegeschool are you from",
+          "123": "why are you angry",
+          "2026": "which collegeschool are you from"
+        },
+        "unique_predicted_classes_across_10_runs": 3,
+        "most_common_predicted_class": "which collegeschool are you from",
+        "most_common_predicted_class_count_out_of_10": 5,
+        "predictions": [
+          "why are you angry",
+          "which collegeschool are you from",
+          "which collegeschool are you from",
+          "why are you angry",
+          "which collegeschool are you from",
+          "why are you angry",
+          "do not make me angry",
+          "which collegeschool are you from",
+          "why are you angry",
+          "which collegeschool are you from"
+        ]
+      }
+    ],
+    "repeated_prediction_bias": {
+      "top_overpredicted_classes_across_all_10_runs": [
+        {
+          "class": "you can do it",
+          "predicted_count_out_of_610": 40,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": 30
+        },
+        {
+          "class": "it does not make any difference to me",
+          "predicted_count_out_of_610": 36,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": 26
+        },
+        {
+          "class": "i somehow got to know about it",
+          "predicted_count_out_of_610": 27,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": 17
+        },
+        {
+          "class": "which collegeschool are you from",
+          "predicted_count_out_of_610": 14,
+          "expected_count_if_perfect": 0,
+          "excess_predicted_minus_expected": 14
+        },
+        {
+          "class": "i do not mean it",
+          "predicted_count_out_of_610": 23,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": 13
+        },
+        {
+          "class": "try to understand",
+          "predicted_count_out_of_610": 23,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": 13
+        },
+        {
+          "class": "i promise",
+          "predicted_count_out_of_610": 22,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": 12
+        },
+        {
+          "class": "i am feeling bored",
+          "predicted_count_out_of_610": 21,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": 11
+        },
+        {
+          "class": "you are good",
+          "predicted_count_out_of_610": 19,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": 9
+        },
+        {
+          "class": "do not make me angry",
+          "predicted_count_out_of_610": 17,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": 7
+        },
+        {
+          "class": "i am sitting in the class",
+          "predicted_count_out_of_610": 6,
+          "expected_count_if_perfect": 0,
+          "excess_predicted_minus_expected": 6
+        },
+        {
+          "class": "i am fine. thank you sir",
+          "predicted_count_out_of_610": 15,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": 5
+        }
+      ],
+      "top_underpredicted_classes_across_all_10_runs": [
+        {
+          "class": "he she is my friend",
+          "predicted_count_out_of_610": 0,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": -10
+        },
+        {
+          "class": "i enjoyed a lot",
+          "predicted_count_out_of_610": 0,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": -10
+        },
+        {
+          "class": "pour some more water into the glass",
+          "predicted_count_out_of_610": 0,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": -10
+        },
+        {
+          "class": "what did you tell him",
+          "predicted_count_out_of_610": 0,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": -10
+        },
+        {
+          "class": "what do you want to become",
+          "predicted_count_out_of_610": 0,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": -10
+        },
+        {
+          "class": "what happened",
+          "predicted_count_out_of_610": 0,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": -10
+        },
+        {
+          "class": "why are you disappointed",
+          "predicted_count_out_of_610": 0,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": -10
+        },
+        {
+          "class": "he came by train",
+          "predicted_count_out_of_610": 1,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": -9
+        },
+        {
+          "class": "serve the food",
+          "predicted_count_out_of_610": 1,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": -9
+        },
+        {
+          "class": "speak softly",
+          "predicted_count_out_of_610": 1,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": -9
+        },
+        {
+          "class": "do not abuse him",
+          "predicted_count_out_of_610": 2,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": -8
+        },
+        {
+          "class": "how dare you",
+          "predicted_count_out_of_610": 2,
+          "expected_count_if_perfect": 10,
+          "excess_predicted_minus_expected": -8
+        }
+      ],
+      "top_predicted_targets_on_the_17_consistently_wrong_clips": [
+        {
+          "predicted_class": "it does not make any difference to me",
+          "count_out_of_170_wrong_predictions": 23
+        },
+        {
+          "predicted_class": "i somehow got to know about it",
+          "count_out_of_170_wrong_predictions": 17
+        },
+        {
+          "predicted_class": "you can do it",
+          "count_out_of_170_wrong_predictions": 15
+        },
+        {
+          "predicted_class": "i am fine. thank you sir",
+          "count_out_of_170_wrong_predictions": 11
+        },
+        {
+          "predicted_class": "i am feeling bored",
+          "count_out_of_170_wrong_predictions": 10
+        },
+        {
+          "predicted_class": "i promise",
+          "count_out_of_170_wrong_predictions": 10
+        },
+        {
+          "predicted_class": "This place is beautiful",
+          "count_out_of_170_wrong_predictions": 10
+        },
+        {
+          "predicted_class": "which collegeschool are you from",
+          "count_out_of_170_wrong_predictions": 9
+        },
+        {
+          "predicted_class": "i do not mean it",
+          "count_out_of_170_wrong_predictions": 8
+        },
+        {
+          "predicted_class": "try to understand",
+          "count_out_of_170_wrong_predictions": 7
+        },
+        {
+          "predicted_class": "do not make me angry",
+          "count_out_of_170_wrong_predictions": 5
+        },
+        {
+          "predicted_class": "he is on the way",
+          "count_out_of_170_wrong_predictions": 5
+        },
+        {
+          "predicted_class": "He is going into the room",
+          "count_out_of_170_wrong_predictions": 5
+        },
+        {
+          "predicted_class": "do me a favour",
+          "count_out_of_170_wrong_predictions": 5
+        },
+        {
+          "predicted_class": "you are welcome",
+          "count_out_of_170_wrong_predictions": 4
+        }
+      ]
+    },
+    "support_group_association": {
+      "groups": {
+        "2": {
+          "active_validation_classes": 4,
+          "persistent_errors_in_group": 0,
+          "persistent_error_fraction_within_group": 0.0,
+          "correct_predictions_across_10_runs": 20,
+          "total_predictions_across_10_runs": 40,
+          "error_rate_across_10_runs": 0.5
+        },
+        "3": {
+          "active_validation_classes": 6,
+          "persistent_errors_in_group": 3,
+          "persistent_error_fraction_within_group": 0.5,
+          "correct_predictions_across_10_runs": 11,
+          "total_predictions_across_10_runs": 60,
+          "error_rate_across_10_runs": 0.816667
+        },
+        "4": {
+          "active_validation_classes": 11,
+          "persistent_errors_in_group": 2,
+          "persistent_error_fraction_within_group": 0.181818,
+          "correct_predictions_across_10_runs": 77,
+          "total_predictions_across_10_runs": 110,
+          "error_rate_across_10_runs": 0.3
+        },
+        "5": {
+          "active_validation_classes": 40,
+          "persistent_errors_in_group": 12,
+          "persistent_error_fraction_within_group": 0.3,
+          "correct_predictions_across_10_runs": 216,
+          "total_predictions_across_10_runs": 400,
+          "error_rate_across_10_runs": 0.46
+        }
+      },
+      "correlations_across_61_active_classes": {
+        "active_validation_classes": 61,
+        "pearson_r_train_support_vs_persistent_error_indicator": 0.070199,
+        "pearson_r_train_support_vs_error_rate_across_10_runs": -0.117408,
+        "note": "Descriptive only. One validation clip per active class and few support values limit interpretation; association is not causal."
+      }
+    },
+    "input_characteristics_17_vs_remaining_44": {
+      "persistent_17": {
+        "sample_count": 17,
+        "sequence_length_frames": {
+          "count": 17,
+          "min": 74.0,
+          "max": 125.0,
+          "mean": 94.352941,
+          "std_sample": 13.247364,
+          "median": 92.0,
+          "p25": 84.0,
+          "p75": 102.0
+        },
+        "left_ratio": {
+          "count": 17,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.482835,
+          "std_sample": 0.337081,
+          "median": 0.4945,
+          "p25": 0.1447,
+          "p75": 0.6869
+        },
+        "right_ratio": {
+          "count": 17,
+          "min": 0.3478,
+          "max": 0.8727,
+          "mean": 0.645882,
+          "std_sample": 0.11312,
+          "median": 0.6429,
+          "p25": 0.6038,
+          "p75": 0.704
+        },
+        "pose_ratio": {
+          "count": 17,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "std_sample": 0.0,
+          "median": 1.0,
+          "p25": 1.0,
+          "p75": 1.0
+        },
+        "norm_valid_ratio": {
+          "count": 17,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "std_sample": 0.0,
+          "median": 1.0,
+          "p25": 1.0,
+          "p75": 1.0
+        },
+        "both_hands_ratio": {
+          "count": 17,
+          "min": 0.0,
+          "max": 0.8091,
+          "mean": 0.350688,
+          "std_sample": 0.257207,
+          "median": 0.3478,
+          "p25": 0.0921,
+          "p75": 0.4615
+        },
+        "neither_hand_ratio": {
+          "count": 17,
+          "min": 0.0,
+          "max": 0.3947,
+          "mean": 0.221947,
+          "std_sample": 0.137625,
+          "median": 0.2453,
+          "p25": 0.0886,
+          "p75": 0.3494
+        },
+        "left_hand_frame_displacement_mean": {
+          "count": 14,
+          "min": 0.0182,
+          "max": 0.485,
+          "mean": 0.134864,
+          "std_sample": 0.141065,
+          "median": 0.08055,
+          "p25": 0.05985,
+          "p75": 0.1307
+        },
+        "right_hand_frame_displacement_mean": {
+          "count": 17,
+          "min": 0.0712,
+          "max": 0.2744,
+          "mean": 0.137812,
+          "std_sample": 0.062922,
+          "median": 0.1266,
+          "p25": 0.095,
+          "p75": 0.1427
+        },
+        "pose_frame_displacement_mean": {
+          "count": 17,
+          "min": 0.1258,
+          "max": 0.2145,
+          "mean": 0.165188,
+          "std_sample": 0.025074,
+          "median": 0.1662,
+          "p25": 0.1413,
+          "p75": 0.1737
+        }
+      },
+      "remaining_44": {
+        "sample_count": 44,
+        "sequence_length_frames": {
+          "count": 44,
+          "min": 62.0,
+          "max": 146.0,
+          "mean": 99.75,
+          "std_sample": 20.507656,
+          "median": 100.0,
+          "p25": 86.25,
+          "p75": 113.25
+        },
+        "left_ratio": {
+          "count": 44,
+          "min": 0.0,
+          "max": 0.8509,
+          "mean": 0.331509,
+          "std_sample": 0.272305,
+          "median": 0.3273,
+          "p25": 0.0685,
+          "p75": 0.5084
+        },
+        "right_ratio": {
+          "count": 44,
+          "min": 0.3485,
+          "max": 0.8783,
+          "mean": 0.649657,
+          "std_sample": 0.125987,
+          "median": 0.6608,
+          "p25": 0.58285,
+          "p75": 0.747175
+        },
+        "pose_ratio": {
+          "count": 44,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "std_sample": 0.0,
+          "median": 1.0,
+          "p25": 1.0,
+          "p75": 1.0
+        },
+        "norm_valid_ratio": {
+          "count": 44,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "std_sample": 0.0,
+          "median": 1.0,
+          "p25": 1.0,
+          "p75": 1.0
+        },
+        "both_hands_ratio": {
+          "count": 44,
+          "min": 0.0,
+          "max": 0.7143,
+          "mean": 0.249148,
+          "std_sample": 0.209672,
+          "median": 0.2642,
+          "p25": 0.015375,
+          "p75": 0.380075
+        },
+        "neither_hand_ratio": {
+          "count": 44,
+          "min": 0.0439,
+          "max": 0.5051,
+          "mean": 0.267984,
+          "std_sample": 0.11364,
+          "median": 0.24265,
+          "p25": 0.197575,
+          "p75": 0.352925
+        },
+        "left_hand_frame_displacement_mean": {
+          "count": 34,
+          "min": 0.0292,
+          "max": 0.447,
+          "mean": 0.146779,
+          "std_sample": 0.08961,
+          "median": 0.12775,
+          "p25": 0.0921,
+          "p75": 0.175775
+        },
+        "right_hand_frame_displacement_mean": {
+          "count": 44,
+          "min": 0.0554,
+          "max": 0.5339,
+          "mean": 0.133993,
+          "std_sample": 0.091319,
+          "median": 0.10485,
+          "p25": 0.083275,
+          "p75": 0.147825
+        },
+        "pose_frame_displacement_mean": {
+          "count": 44,
+          "min": 0.0869,
+          "max": 0.2241,
+          "mean": 0.152082,
+          "std_sample": 0.028361,
+          "median": 0.1499,
+          "p25": 0.133225,
+          "p75": 0.167
+        }
+      },
+      "note": "Reused flag-derived sequence length, presence and feature stability from Experiment 5A; comparisons are descriptive and post-hoc, not causal."
+    },
+    "same_difficult_classes_across_configurations": {
+      "count_true_classes_wrong_in_all_10_runs": 17,
+      "all_are_single_validation_clip_classes": true,
+      "consistent_errors_are_shared_by_baseline_and_temporal": true
+    },
+    "missing_or_unmatched_validation_ids": []
+  },
+  "scientific_limitations": [
+    "Only 298 usable training clips cover 71 sentence categories: mean 4.20 clips per class, range 1–5.",
+    "Only five signers contribute training data (Signers 1–5). Signer-specific variation can dominate a small class sample.",
+    "Validation uses a single signer (Signer 6) and only 61 clips: one clip per active class, 10 classes absent.",
+    "Accuracy steps by about 1.64 percentage points per validation clip; small metric differences are unstable.",
+    "Seed sensitivity is high in prior multi-seed experiments: baseline five-seed accuracy std 2.20 pp; temporal std 6.92 pp; paired seed differences range from +1.64 to −16.40 pp.",
+    "Training support is low for every class (1–5 clips, mean 4.20). Persistent errors occur in classes with 3–5 clips as well as lower-support classes, and the descriptive support-error correlation is weak (-0.117) in this small validation set.",
+    "The 229-dimensional summary and feature audit are exploratory. Numeric feature similarity does not establish semantic sentence similarity.",
+    "This is a closed-set classifier over 71 sentence categories. It cannot reject an unseen sentence class or represent open-set input without additional design.",
+    "Signer 7 remains sealed, so no conclusion about final test generalization is possible from this experiment.",
+    "Diagnostic comparisons are descriptive and post-hoc; no statistical significance or causal claim is made."
+  ],
+  "recommendations_ranked": [
+    {
+      "rank": 1,
+      "recommendation": "Increase signer-diverse training data and class support before adding model complexity or augmentation.",
+      "evidence_strength": "Strong for the limitation; prospective for the fix",
+      "rationale": "Strong: measured 298 clips / 71 classes, 1–5 clips per class, five training signers, single-signer validation, and negative mean temporal-augmentation effect across five matched seeds. The expected benefit of adding data is a reasoned recommendation, not yet measured."
+    },
+    {
+      "rank": 2,
+      "recommendation": "Build a stronger validation estimate using Signers 1–5 (for example, leave-one-signer-out diagnostics) without opening Signer 7.",
+      "evidence_strength": "Strong for evaluation limitation",
+      "rationale": "Strong: current validation has only 61 Signer 6 clips and one clip per active class; one clip changes accuracy by 1.64 percentage points. A signer-held-out diagnostic can estimate variation without touching the sealed test signer."
+    },
+    {
+      "rank": 3,
+      "recommendation": "Audit and target the persistent error classes with matched examples and error analysis before changing the classifier.",
+      "evidence_strength": "Moderate",
+      "rationale": "17 clips fail in all 10 runs across baseline and temporal configurations and 21 other clips show mixed/partial changes. The repeated wrong targets are measurable, but the causes are not identified."
+    },
+    {
+      "rank": 4,
+      "recommendation": "Improve feature input efficiency: remove or compress constant/redundant dimensions and treat hand/pose blocks explicitly.",
+      "evidence_strength": "Moderate for representation redundancy; weak for performance gain",
+      "rationale": "Measured constant dimensions and high correlations exist, and left/right hand presence varies. A performance benefit from compacting or separating features has not been tested."
+    },
+    {
+      "rank": 5,
+      "recommendation": "Try a lightweight temporal architecture change only after data coverage improves.",
+      "evidence_strength": "Weak",
+      "rationale": "Mean pooling may suppress ordering, but learned attention was worse than mean pooling in Experiment 2. Temporal convolution or Transformer changes are plausible research options, not evidence-backed fixes yet."
+    }
+  ],
+  "direct_answers": [
+    {
+      "question": "1. What is the most serious dataset limitation?",
+      "answer": "The combination of very small training support per class (298 clips for 71 classes; min 1, max 5, mean 4.20) and a single-signer validation set (61 clips, one clip per active class). This limits both learning and reliable measurement. Ten of 71 classes have zero validation support."
+    },
+    {
+      "question": "2. Are 71 classes adequately supported?",
+      "answer": "No. Two classes have 1 training clip, 6 have 2, 9 have 3, 13 have 4, and 41 have 5. Validation has only one clip for each of 61 active classes and no clip for 10 classes. This is not enough to estimate stable per-class performance for 71 classes."
+    },
+    {
+      "question": "3. Is the current 229-dimensional landmark representation informative enough?",
+      "answer": "It contains usable signal but is not clearly sufficient for reliable 71-class separation. In the training-fitted exploratory clip-summary space, validation nearest-centroid accuracy is 29.51% and 1-NN is 27.87%; training silhouette is -0.260 and between/within centroid distance ratio is 0.661. The learned baseline reaches 54.76% mean validation accuracy across five seeds, so sequence modelling extracts more information than simple clip means. The audit also finds constant or redundant dimensions, and missing hands are common. Evidence does not show that raw landmark representation alone is the bottleneck."
+    },
+    {
+      "question": "4. Does mean pooling present a plausible architectural limitation?",
+      "answer": "Yes, as a plausible limitation on temporal order, but the evidence does not show it is the main bottleneck. Mean pooling averages all valid GRU states with equal weight and compresses order/timing into a 256-dim vector. Experiment 2 learned temporal attention scored 49.18% accuracy / 0.3545 macro-F1, below mean pooling's 52.46% / 0.3751. Attention was not better in this data regime."
+    },
+    {
+      "question": "5. What do persistent errors suggest?",
+      "answer": "17 clips are wrong in all five baseline seeds and all five temporal seeds. All 17 are inside the 26 persistent errors shared across the four prior configurations, and they are concentrated on shared wrong-target classes. 3 of the 17 have true-class training support ≤3 (out of 10 active validation classes with support ≤3). The support-error correlation across all 61 active classes is -0.117, so low support alone does not explain the pattern. These errors are stable across seeds and configurations and are consistent with class-level ambiguity, signer-specific execution or representation limits. They are not proof of any single cause."
+    },
+    {
+      "question": "6. Which future architecture direction is most justified by the evidence?",
+      "answer": "No complex architecture is justified as the immediate next step. More data and stronger validation come first. If an architectural study follows, the most modest justified option is explicit hand/pose feature separation or landmark-aware input encoding, not an automatic move to a Transformer. Experiment 2 already found temporal attention worse than mean pooling; a Transformer has more capacity and no evidence here that capacity is the limiting factor."
+    },
+    {
+      "question": "7. Would more signer-diverse training data likely be more valuable than another augmentation?",
+      "answer": "Yes, it is the stronger priority. The matched five-seed comparison found temporal augmentation changed mean accuracy by −3.28 percentage points and macro-F1 by −0.0369, with large seed variation. The dataset has only five training signers and 1–5 clips per class; validation is one unseen signer with one clip per class. More signer-diverse examples would directly address the measured coverage and signer-generalization limits. This is a well-supported recommendation, not a causal guarantee."
+    },
+    {
+      "question": "8. What should Experiment 6B investigate?",
+      "answer": "Run a read-only-safe, signer-held-out diagnostic on the existing training signers (leave-one-signer-out over Signers 1–5) to estimate cross-signer variability without opening Signer 7, and produce a data-coverage plan that states how many additional signers and clips per class are needed before another architecture or augmentation experiment. Signer 7 stays sealed."
+    }
+  ],
+  "proposed_experiment_6b": {
+    "title": "Experiment 6B: Cross-signer validation and data-coverage study within Signers 1–5",
+    "summary": "Run a read-only-safe, signer-held-out diagnostic on the existing training signers (leave-one-signer-out over Signers 1–5) to estimate cross-signer variability without opening Signer 7, and produce a data-coverage plan that states how many additional signers and clips per class are needed before another architecture or augmentation experiment. Signer 7 stays sealed.",
+    "steps": [
+      "Reuse only Signers 1–5 train clips and Signer 6 validation; do not access Signer 7.",
+      "Measure leave-one-signer-out performance on Signers 1–5 with the current baseline configuration to separate signer identity effects from class difficulty.",
+      "Quantify minimum clips per class and number of additional signers needed so every class has validation support and stable per-class estimates.",
+      "Recheck the 17 persistent error classes with any newly available permitted data before considering architecture changes.",
+      "Define a pre-registered comparison protocol with multiple seeds and paired metrics before testing any new model."
+    ]
+  },
+  "final_audit": {
+    "signer_7_never_accessed": "Verified: script reads only train and validation split directories; no test path exists in the script.",
+    "training_or_fine_tuning_occurred": "No. No optimizer, backward pass or training loop was run.",
+    "checkpoint_modified": "No. Checkpoints were only read for metadata/size context; the architecture audit instantiated the model class without loading or saving weights.",
+    "original_tensor_or_label_modified": "No. Input `.npz` files were opened read-only.",
+    "existing_source_or_report_overwritten": "No existing report or source file was modified.",
+    "all_results_reproducible_from_permitted_data": "Yes. The script recomputes diagnostics from train/validation only and reuses named JSON artifacts for prior experiment results.",
+    "json_parses_successfully": "Yes. The script parsed the JSON after writing it before generating this report.",
+    "report_json_agreement": "Yes. The report is generated from the same results dictionary as the JSON.",
+    "git_changes": "Only the three new Experiment 6A artifacts are added; verified with git status after generation.",
+    "tests_reported": "No test suite was run for this read-only diagnostic. Python syntax check and JSON parse were performed."
+  },
+  "scripts_executed": [
+    "scripts/exp6a_data_model_diagnostics.py"
+  ]
+}
