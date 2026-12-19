@@ -1,0 +1,165 @@
+{
+  "experiment": "6I",
+  "title": "Temporal Sampling and FPS Provenance Audit",
+  "status": "read_only_audit",
+  "research_question": "Does the current ISL-CSLTR video-to-tensor pipeline preserve enough trustworthy timing information to express 6H coordinate differences using actual inter-frame intervals?",
+  "timing_concepts": {
+    "original_video_acquisition_rate": {
+      "definition": "Camera acquisition cadence; a container's track timestamps are evidence of encoded stream cadence, not independent sensor telemetry.",
+      "existing_source_report": {
+        "reported_rate_fps": 25.0,
+        "basis": "MP4 mvhd timescale of 25000 and stts sample deltas of 1000 ticks per frame.",
+        "scope_caveat": "This audit relied on the existing repository report and did not re-open source videos or independently re-verify acquisition cadence per clip."
+      }
+    },
+    "processed_tensor_sampling_rate": {
+      "definition": "Temporal spacing between consecutive feature rows after decoding and preprocessing.",
+      "pipeline_behavior": "One feature row is appended for each successfully decoded frame in order; the current tensor-generation path does not temporally resample.",
+      "rate_status": "Assumed to follow the decoded source stream; not independently verified per-frame because source timestamps are not saved."
+    },
+    "declared_or_substituted_nominal_rate": {
+      "metadata_key": "fps_declared",
+      "source": "OpenCV CAP_PROP_FPS, or FPS_EXPECTED=25.0 when the returned value is falsey.",
+      "fallback_provenance_saved": false,
+      "per_frame_timestamps_saved": false
+    }
+  },
+  "metadata_only_audit": {
+    "directories_opened": [
+      "data/processed/isl_csltr_tensors_v2/train",
+      "data/processed/isl_csltr_tensors_v2/validation"
+    ],
+    "tensor_members_read": [
+      "metadata"
+    ],
+    "feature_arrays_read": false,
+    "train": {
+      "metadata_records": 317,
+      "expected_signers": [1, 2, 3, 4, 5],
+      "unexpected_signer_metadata_records": 0,
+      "fps_declared_unique_values": [25.0],
+      "fps_declared_missing_or_metadata_missing": 0,
+      "fps_declared_invalid_nonfinite_or_nonpositive": 0,
+      "fps_source_or_provenance_fields": 0,
+      "fps_fallback_applied_fields": 0,
+      "per_frame_timestamp_fields": 0,
+      "original_declared_frame_count_fields": 0,
+      "frames_extracted_missing_or_invalid": 0
+    },
+    "validation": {
+      "metadata_records": 66,
+      "expected_signers": [6],
+      "unexpected_signer_metadata_records": 0,
+      "fps_declared_unique_values": [25.0],
+      "fps_declared_missing_or_metadata_missing": 0,
+      "fps_declared_invalid_nonfinite_or_nonpositive": 0,
+      "fps_source_or_provenance_fields": 0,
+      "fps_fallback_applied_fields": 0,
+      "per_frame_timestamp_fields": 0,
+      "original_declared_frame_count_fields": 0,
+      "frames_extracted_missing_or_invalid": 0
+    },
+    "interpretation": "All saved permitted tensor metadata entries have fps_declared=25.0, but fallback use is indistinguishable from a video-reported value. A constant metadata value does not prove actual per-frame timing."
+  },
+  "source_level_findings": {
+    "fps_constant": "FPS_EXPECTED is 25.0.",
+    "fallback_expression": "cap.get(cv2.CAP_PROP_FPS) or FPS_EXPECTED",
+    "fallback_validation": "Falsey values use the fallback; no explicit finite-positive validation or fallback-provenance field exists.",
+    "timestamp_generation": "Synthetic timestamp_ms is computed from frame_idx and fps_declared for MediaPipe; source per-frame presentation timestamps are not retrieved or persisted.",
+    "frame_count_handling": {
+      "container_declared_frame_count": "CAP_PROP_FRAME_COUNT is assigned to frames_declared but is not persisted or compared.",
+      "processed_frame_count": "frames_read is stored as frames_extracted; one feature frame is appended for each successful decode.",
+      "per_clip_count_discrepancy_auditable_from_tensor": false
+    },
+    "tensor_schema": {
+      "arrays": ["features", "presence_mask"],
+      "metadata_fields": ["fps_declared", "frames_extracted"],
+      "missing_fields": [
+        "per-frame source timestamps",
+        "FPS source/fallback provenance",
+        "source-declared frame count"
+      ],
+      "documentation_mismatch": "Older preprocessing design example uses native_fps; active preprocessing writes fps_declared."
+    },
+    "manifest": {
+      "csv_row_includes_fps_declared": false,
+      "helper_default_for_missing_fps": 25.0,
+      "risk": "The helper default can conceal missing FPS provenance in manifest exports."
+    },
+    "loader_and_collator": {
+      "dataset_loader_reads_metadata": true,
+      "dataset_loader_validates_fps": false,
+      "collator_preserves_metadata_list": true,
+      "model_training_receives_fps_metadata": false
+    },
+    "resampling": {
+      "preprocessing_temporal_resampling": false,
+      "collation": "Padding only; true sequence lengths are retained.",
+      "optional_temporal_speed_augmentation": "Nearest-neighbour whole-frame resampling can drop or repeat frames.",
+      "corrected_6b_augmentation_enabled": false
+    }
+  },
+  "original_vs_processed_frame_counts": {
+    "declared_source_count_read": true,
+    "declared_source_count_persisted": false,
+    "decoded_processed_count_persisted": true,
+    "counts_compared": false,
+    "frames_extracted_matches_feature_rows_by_construction": true
+  },
+  "nominal_rate_interpretation": {
+    "all_scanned_permitted_tensor_metadata_reports_fps": 25.0,
+    "nominal_interval_seconds": 0.04,
+    "permitted_description": "Normalized-coordinate units per nominal second, conditional on uniform 25 FPS sampling.",
+    "physical_velocity_claim_supported": false
+  },
+  "experiment_6h_readiness": {
+    "ready_as_specified_for_actual_intervals": false,
+    "can_proceed_without_preprocessing_change_only_if": "The protocol is explicitly relaxed to use nominal 25 FPS coordinate rates and accepts that fallback provenance and actual per-frame intervals are unverified.",
+    "recommended_before_6h": [
+      "Persist source per-frame presentation timestamps or validated per-frame intervals.",
+      "Record source-reported FPS separately from the chosen processing rate and fallback provenance.",
+      "Persist source-declared and successfully decoded frame counts and audit discrepancies.",
+      "Validate finite positive FPS and finite strictly increasing timestamps.",
+      "Include timing fields in manifests without silently defaulting missing FPS to 25.",
+      "Keep temporal augmentation disabled unless its timestamp transformation is specified."
+    ],
+    "additional_dependency": "Wait for Experiment 6F to finish and freeze the same pooling method for both 6H arms."
+  },
+  "data_isolation_and_execution": {
+    "mode": "Read-only source inspection and metadata-only audit.",
+    "permitted_train_and_validation_metadata_only": true,
+    "raw_video_files_opened": false,
+    "feature_arrays_loaded": false,
+    "checkpoints_loaded": false,
+    "training_or_inference_run": false,
+    "signer_7_or_test_partition_accessed": false,
+    "experiment_6f_status_at_audit_check": "Still running; no result inspected or assumed.",
+    "experiment_6f_modified_or_interrupted": false,
+    "preprocessing_or_production_code_modified": false
+  },
+  "limitations": [
+    "fps_declared does not distinguish an OpenCV-reported value from the 25 FPS fallback.",
+    "Per-frame presentation timestamps are not stored, so variable or irregular frame intervals cannot be reconstructed.",
+    "The source-reported container cadence is not an independent camera acquisition log.",
+    "The source-declared frame count is read but not retained or compared with decoded frame count.",
+    "No new source-video-level verification was performed in this audit."
+  ],
+  "references": [
+    "docs/isl-csltr-inspection-report.md",
+    "docs/exp6c1-landmark-representation-investigation.md",
+    "reports/exp6c1_landmark_representation_investigation.json",
+    "docs/preprocessing-design.md",
+    "scripts/preprocess_isl_csltr.py",
+    "scripts/test_mediapipe_extraction.py",
+    "backend/app/ml/dataset.py",
+    "backend/app/ml/collate.py",
+    "backend/app/ml/augmentation/temporal.py",
+    "backend/app/ml/training/train.py",
+    "scripts/exp6b_loso_evaluation.py",
+    "docs/exp6h-temporal-difference-experiment-protocol.md"
+  ],
+  "deliverables": [
+    "docs/exp6i-temporal-sampling-provenance-audit.md",
+    "reports/exp6i_temporal_sampling_provenance.json"
+  ]
+}
