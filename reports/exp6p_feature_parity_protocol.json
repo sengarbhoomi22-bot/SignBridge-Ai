@@ -1,0 +1,515 @@
+{
+  "experiment": {
+    "id": "6P",
+    "title": "PyAV + MediaPipe Feature Parity Protocol and Test Design",
+    "type": "protocol_design_only",
+    "execution_status": "NOT RUN",
+    "scope": "Future isolated comparison using independently generated synthetic videos; no integration implemented in this experiment.",
+    "readiness_verdict": "READY FOR ISOLATED PROTOTYPE",
+    "verdict_basis": "Experiment 6N documents selected synthetic PyAV timestamp checks, and 6O finds a guarded integration architecture feasible. Neither demonstrates MediaPipe feature parity or production readiness."
+  },
+  "feature_representation": {
+    "dimension": 229,
+    "dtype": "float32",
+    "index_layout": [
+      {
+        "name": "left_hand",
+        "slice": [
+          0,
+          63
+        ],
+        "width": 63,
+        "semantics": "21 ordered (x,y,z) landmarks"
+      },
+      {
+        "name": "right_hand",
+        "slice": [
+          63,
+          126
+        ],
+        "width": 63,
+        "semantics": "21 ordered (x,y,z) landmarks"
+      },
+      {
+        "name": "pose",
+        "slice": [
+          126,
+          225
+        ],
+        "width": 99,
+        "semantics": "33 ordered (x,y,z) landmarks"
+      },
+      {
+        "name": "indicators",
+        "slice": [
+          225,
+          229
+        ],
+        "width": 4,
+        "order": [
+          "m_left",
+          "m_right",
+          "m_pose",
+          "m_norm"
+        ]
+      }
+    ],
+    "presence_mask_shape": [
+      "T",
+      4
+    ],
+    "missingness": "Missing landmark groups retain existing zero-fill plus indicator semantics. Coordinate zeros are not a missingness test; indicator values are authoritative.",
+    "normalization": "Hold the existing normalization code and configuration fixed across arms."
+  },
+  "comparison_arms": [
+    {
+      "id": "A",
+      "name": "OpenCV control",
+      "decoder": "Existing OpenCV VideoCapture path",
+      "mediapipe": "Existing MediaPipe Tasks extraction and 229D feature assembly"
+    },
+    {
+      "id": "B",
+      "name": "PyAV candidate",
+      "decoder": "Isolated PyAV adapter",
+      "mediapipe": "Same MediaPipe assets, configuration, call order, clocks, normalization, and feature assembly as Arm A"
+    }
+  ],
+  "methodology": {
+    "media_source": "Generate each synthetic fixture once outside the repository and pass identical file bytes to both arms.",
+    "frame_markers": "Use unique visible markers in a border region; verify marker-to-decoder-ordinal correspondence before landmark comparison.",
+    "decoder_first": true,
+    "feature_comparison_second": true,
+    "mediapipe_mode": "VIDEO for both primary arms; static-image mode is not a substitute and may only be a separately labeled diagnostic.",
+    "configuration_controls": [
+      "Pin and record OpenCV, PyAV, FFmpeg, MediaPipe, Python, model asset hashes, options, delegate, and thread settings.",
+      "Use fresh hand and pose tasks per clip per arm.",
+      "Keep input dimensions, orientation, BGR-to-RGB conversion, image_format=SRGB, call order, and handedness mapping identical.",
+      "Pass the same legacy ordinal/FPS-derived compatibility timestamp sequence to both arms.",
+      "Keep source PTS/time bases separate; a PTS-driven MediaPipe clock is a separate optional experiment."
+    ],
+    "frame_mapping": "Retain decoder output ordinal, optional validated source index, PTS/time base, MediaPipe timestamp, feature index, and per-stage status. Do not compact or silently drop rows.",
+    "timing_comparison": "Validate PyAV PTS against the validated synthetic muxed timeline. Current OpenCV preprocessing does not preserve per-frame source PTS, so do not claim OpenCV/PyAV source-PTS parity.",
+    "synthetic_detection_qualification": "Predeclare expected no-hand/one-hand/both-hand/missing-pose presence patterns. If generated scenes cannot reliably produce the target state under the pinned baseline, report that case NOT TESTED."
+  },
+  "test_cases": [
+    {
+      "id": 1,
+      "name": "normal_cfr",
+      "input": "Synthetic CFR video with unique frame markers and trusted frame count.",
+      "expected_behavior": "Both arms produce the expected count and identical marker order/dimensions; matching frames get identical compatibility timestamps.",
+      "metrics": [
+        "decoded count",
+        "marker order and one-to-one mapping",
+        "frame dimensions",
+        "feature shape and parity metrics"
+      ],
+      "pass_condition": "Exact count/order/dimensions/marker mapping; any missing or extra frame fails.",
+      "synthetic_generation": "yes",
+      "priority": "mandatory",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 2,
+      "name": "variable_frame_rate",
+      "input": "Synthetic VFR video with known unequal presentation intervals.",
+      "expected_behavior": "PyAV preserves the validated PTS/time-base schedule; both arms process matching frames in order and use identical compatibility timestamps.",
+      "metrics": [
+        "marker-to-PTS mapping",
+        "exact rational time conversion",
+        "compatibility timestamp equality",
+        "decoded order"
+      ],
+      "pass_condition": "Exact validated PyAV PTS mapping and arm timestamp equality; no FPS-derived source timestamps.",
+      "synthetic_generation": "yes",
+      "priority": "mandatory",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 3,
+      "name": "irregular_frame_intervals",
+      "input": "Synthetic video with irregularly spaced known PTS.",
+      "expected_behavior": "Actual PTS intervals remain visible without resampling or reconstruction.",
+      "metrics": [
+        "exact PTS sequence",
+        "interval sequence",
+        "marker order"
+      ],
+      "pass_condition": "Exact marker-to-PTS association; no inferred or repaired timestamp.",
+      "synthetic_generation": "yes",
+      "priority": "mandatory",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 4,
+      "name": "duplicate_pts",
+      "input": "Synthetic duplicate-PTS video where the muxer permits, plus adapter validation.",
+      "expected_behavior": "Preserve duplicate at its original ordinal; timing is ineligible; feature rows remain aligned.",
+      "metrics": [
+        "duplicate PTS values and indices",
+        "timing eligibility",
+        "row mapping"
+      ],
+      "pass_condition": "Raw values preserved, no sorting/repair, timing ineligible, mapping intact.",
+      "synthetic_generation": "media if supported; adapter fixture otherwise",
+      "priority": "mandatory adapter test",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 5,
+      "name": "missing_pts",
+      "input": "Frame-timing adapter injection; seek a muxed missing-PTS fixture separately.",
+      "expected_behavior": "PTS and time remain null, timing is ineligible, and separate compatibility-clock processing does not shift rows.",
+      "metrics": [
+        "missing ordinal",
+        "null preservation",
+        "fabricated timestamp count",
+        "row mapping"
+      ],
+      "pass_condition": "Missing value retained as null; zero synthesized timestamps; no row shift.",
+      "synthetic_generation": "adapter injection; container fixture optional",
+      "priority": "mandatory adapter test; optional media fixture",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 6,
+      "name": "truncated_video",
+      "input": "Synthetic video truncated after encoding with known original frame count.",
+      "expected_behavior": "Partial output is not complete even if iteration ends normally; quarantine.",
+      "metrics": [
+        "trusted expected count",
+        "decoded count",
+        "completion status",
+        "partial marker map"
+      ],
+      "pass_condition": "Known mismatch is partial/quarantined; no complete status.",
+      "synthetic_generation": "yes",
+      "priority": "mandatory",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 7,
+      "name": "invalid_container",
+      "input": "Synthetic invalid-container bytes supplied to each decoder.",
+      "expected_behavior": "Reject with explicit open/decoder error and no valid-sample archive.",
+      "metrics": [
+        "open status",
+        "error type",
+        "archive/output status"
+      ],
+      "pass_condition": "Explicit rejection; no success-shaped output.",
+      "synthetic_generation": "yes",
+      "priority": "mandatory",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 8,
+      "name": "no_detectable_hands",
+      "input": "Qualified synthetic scene without detectable hands.",
+      "expected_behavior": "Both hand coordinate blocks zero-filled with both hand indicators zero; no fabricated landmarks.",
+      "metrics": [
+        "left/right presence indicators",
+        "hand block values",
+        "pose and normalization indicators"
+      ],
+      "pass_condition": "Expected hand indicators and zero-fill semantics exact in both arms.",
+      "synthetic_generation": "yes, subject to fixture qualification",
+      "priority": "mandatory after qualification",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 9,
+      "name": "one_detectable_hand",
+      "input": "Qualified synthetic scene with one visible hand.",
+      "expected_behavior": "Detected hand maps to its handedness slot; other hand remains absent and zero-filled.",
+      "metrics": [
+        "handedness assignment",
+        "left/right indicators",
+        "side-specific coordinates"
+      ],
+      "pass_condition": "Correct and identical side indicators/slot assignment; no left-right swap.",
+      "synthetic_generation": "yes, subject to fixture qualification",
+      "priority": "mandatory after qualification",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 10,
+      "name": "both_detectable_hands",
+      "input": "Qualified synthetic scene with both hands visible.",
+      "expected_behavior": "Both hand groups are present and retain left/right slot assignments.",
+      "metrics": [
+        "left/right indicators",
+        "handedness association",
+        "per-side coordinate errors"
+      ],
+      "pass_condition": "Both indicators and slot assignments exact across arms.",
+      "synthetic_generation": "yes, subject to fixture qualification",
+      "priority": "mandatory after qualification",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 11,
+      "name": "missing_pose",
+      "input": "Synthetic hand-focused scene or injected pose result with no pose landmarks.",
+      "expected_behavior": "Pose block zero-filled and m_pose=0; m_norm follows the unchanged fallback contract and is not falsely marked valid.",
+      "metrics": [
+        "pose indicator",
+        "normalization indicator",
+        "pose block",
+        "frame mapping"
+      ],
+      "pass_condition": "Exact presence/fallback semantics and finite feature row.",
+      "synthetic_generation": "yes or adapter injection",
+      "priority": "mandatory",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 12,
+      "name": "mediapipe_extraction_failure",
+      "input": "Injected task exception at a known frame; spontaneous failure is a separate optional case.",
+      "expected_behavior": "Record task/frame error, preserve mapping, and quarantine by default instead of disguising as no-detection.",
+      "metrics": [
+        "error task and frame",
+        "row/index mapping",
+        "QC/quarantine outcome"
+      ],
+      "pass_condition": "Explicit error, no silent compaction, clip excluded from valid output.",
+      "synthetic_generation": "fault injection",
+      "priority": "mandatory injected failure; spontaneous optional",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 13,
+      "name": "trusted_frame_count_mismatch",
+      "input": "Synthetic fixture with trusted expected count intentionally different from decoded count.",
+      "expected_behavior": "Known partial/count mismatch and quarantine.",
+      "metrics": [
+        "expected count",
+        "decoded count",
+        "completion state",
+        "quarantine flag"
+      ],
+      "pass_condition": "Never classified complete; no default-training eligibility.",
+      "synthetic_generation": "yes",
+      "priority": "mandatory",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 14,
+      "name": "invalid_image_dimensions",
+      "input": "Adapter-boundary injection of zero dimensions, invalid channels, or invalid dtype.",
+      "expected_behavior": "Reject before MediaPipe and retain explicit frame error status.",
+      "metrics": [
+        "shape/type validation",
+        "error status",
+        "row mapping"
+      ],
+      "pass_condition": "Explicit rejection; no valid sample and no shifted rows.",
+      "synthetic_generation": "adapter fault injection",
+      "priority": "mandatory",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 15,
+      "name": "color_channel_conversion",
+      "input": "Synthetic primary-color chart in a controlled lossless format.",
+      "expected_behavior": "Both arms present RGB SRGB channel identity correctly; no BGR/RGB reversal.",
+      "metrics": [
+        "primary-channel identity",
+        "per-channel pixel difference",
+        "dimensions"
+      ],
+      "pass_condition": "Channel identity exact; proposed maximum chart pixel difference no greater than 1 intensity level.",
+      "synthetic_generation": "yes",
+      "priority": "mandatory",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "id": 16,
+      "name": "midstream_decoder_exception",
+      "input": "Injected decoder exception after valid frames; real codec failure is optional.",
+      "expected_behavior": "Explicit partial status and quarantine, never complete.",
+      "metrics": [
+        "error and ordinal",
+        "expected/decoded counts",
+        "completion state",
+        "archive status"
+      ],
+      "pass_condition": "Partial/error visible; no success-shaped complete sample.",
+      "synthetic_generation": "fault injection",
+      "priority": "mandatory injected failure; real codec failure optional",
+      "execution_status": "NOT RUN"
+    }
+  ],
+  "acceptance_criteria": {
+    "evidence_status": "PROPOSED; NOT MEASURED",
+    "exact": {
+      "feature_shape": [
+        "T",
+        229
+      ],
+      "dtype": "float32",
+      "feature_order": [
+        "left_hand[0:63]",
+        "right_hand[63:126]",
+        "pose[126:225]",
+        "indicators[225:229]"
+      ],
+      "indicator_order": [
+        "m_left",
+        "m_right",
+        "m_pose",
+        "m_norm"
+      ],
+      "presence_mask_shape": [
+        "T",
+        4
+      ],
+      "mask_equals_embedded_indicators": true,
+      "frame_marker_mapping": "100% one-to-one for accepted complete fixtures",
+      "frame_dimensions": "exact",
+      "indicator_equality_across_arms": "exact for every matched frame",
+      "numeric_validity": "all feature coordinates finite"
+    },
+    "coordinate_tolerances_normalized_units": {
+      "applies_per_block": [
+        "left_hand",
+        "right_hand",
+        "pose"
+      ],
+      "compare_only_when_present_in_both_arms": true,
+      "median_absolute_difference_max": 0.002,
+      "rmse_max": 0.005,
+      "p95_absolute_difference_max": 0.01,
+      "maximum_absolute_difference_max": 0.05,
+      "status": "proposed experimental thresholds; validate same-arm repeatability before interpreting"
+    },
+    "timing": {
+      "pyav_pts_and_time_base_mapping": "exact against validated synthetic muxed timeline",
+      "rational_time_conversion": "exact rational PTS*time_base; floating seconds error <= 1e-12 seconds",
+      "compatibility_clock_between_arms": "exact equality",
+      "missing_pts": "null; no reconstruction",
+      "duplicate_or_decreasing_pts": "preserve raw values and mark timing ineligible",
+      "opencv_source_pts_parity": "not claimed; current path does not preserve per-frame source PTS"
+    },
+    "reliability": {
+      "complete_verified_requires": "no decode error and exact match with independently trusted synthetic expected frame count",
+      "iterator_exhaustion_alone_is_sufficient": false,
+      "failure_behavior": "trusted count mismatch, decoder error, invalid image, MediaPipe exception, non-finite feature, or mapping mismatch rejects/quarantines clip",
+      "unproducible_case": "NOT TESTED, never PASS"
+    },
+    "performance_ratios": {
+      "evidence_status": "proposed, not measured",
+      "pyav_to_opencv_median_decode_only_max": 1.25,
+      "pyav_to_opencv_median_end_to_end_max": 1.10,
+      "pyav_to_opencv_p95_end_to_end_max": 1.15,
+      "pyav_to_opencv_peak_resident_memory_max": 1.20
+    }
+  },
+  "failure_policies": [
+    {
+      "condition": "invalid container, no stream, or no frames",
+      "action": "reject with explicit error; no success-shaped archive"
+    },
+    {
+      "condition": "decoder error, truncation, or unverified completion",
+      "action": "record partial/error status and quarantine; never infer complete from iterator exhaustion"
+    },
+    {
+      "condition": "missing, duplicate, decreasing, or invalid-time-base PTS",
+      "action": "preserve raw/null values; mark timing ineligible; never repair or synthesize timestamps"
+    },
+    {
+      "condition": "trusted frame-count mismatch",
+      "action": "mark partial and quarantine"
+    },
+    {
+      "condition": "genuine missing hand or pose",
+      "action": "retain row, zero-fill missing block, set existing indicator to zero; do not fabricate or drop"
+    },
+    {
+      "condition": "MediaPipe task exception",
+      "action": "record task/frame error, preserve mapping, quarantine by default"
+    },
+    {
+      "condition": "invalid image, conversion, normalization, or non-finite features",
+      "action": "fail closed and quarantine; explicit frame status"
+    },
+    {
+      "condition": "frame/PTS/feature index mismatch",
+      "action": "reject or quarantine before serialization; never sort or compact"
+    },
+    {
+      "condition": "diagnostic placeholder row",
+      "action": "all-zero row and indicators with explicit error status; quarantine only"
+    }
+  ],
+  "performance_metrics": {
+    "status": "NOT MEASURED",
+    "measurement_plan": {
+      "warmup_runs_per_arm": 2,
+      "timed_repetitions_per_fixture_and_arm": 10,
+      "arm_order": "alternate/counterbalance; do not run concurrently",
+      "measure": [
+        "task initialization",
+        "decode-only time",
+        "color conversion time",
+        "hand task time",
+        "pose task time",
+        "normalization and assembly time",
+        "end-to-end wall time",
+        "CPU time",
+        "peak resident memory",
+        "frames per second"
+      ],
+      "summaries": [
+        "median",
+        "p95",
+        "min/max",
+        "raw per-run measurements"
+      ],
+      "limitations": "Synthetic results apply only to tested codec, dimensions, host, and model configuration."
+    },
+    "proposed_ratio_thresholds": {
+      "median_decode_only_max": 1.25,
+      "median_end_to_end_max": 1.10,
+      "p95_end_to_end_max": 1.15,
+      "peak_resident_memory_max": 1.20
+    }
+  },
+  "prerequisites": [
+    "Explicit authorization for future synthetic-only MediaPipe inference and approved task assets.",
+    "Pinned and recorded OpenCV, PyAV, FFmpeg, MediaPipe, Python, task-asset hashes, options, delegate, and thread settings.",
+    "External synthetic fixture generation with unique frame markers, recorded commands, intended and actual muxed timing, and trusted fixture counts.",
+    "A separate research adapter/output path; no production preprocessor, loader, collator, model, training code, or existing archive changes.",
+    "One frame envelope per decoder output, explicit feature mapping, distinct source-PTS and MediaPipe clocks, and fail-closed QC.",
+    "Decoder parity and same-arm repeatability gates completed before feature tolerance decisions."
+  ],
+  "limitations": [
+    "No MediaPipe parity or inference was run in 6N, 6O, or 6P.",
+    "6N synthetic PyAV timestamp evidence does not establish source-file frame indices or real-source decode completeness.",
+    "Current OpenCV preprocessing does not preserve per-frame source PTS; direct source-PTS parity cannot be claimed.",
+    "Synthetic hand/pose scenes may not meet the intended detector state; unqualified cases remain NOT TESTED.",
+    "Coordinate and performance thresholds are proposed and have not been calibrated.",
+    "No deployment-hardware throughput, Windows packaging, or production-media behavior is established."
+  ],
+  "safety_scope": {
+    "integration_implemented": false,
+    "videos_generated": false,
+    "preprocessing_run": false,
+    "dataset_media_or_tensors_accessed": false,
+    "training_or_inference_run": false,
+    "checkpoint_loaded": false,
+    "held_out_or_test_data_accessed": false,
+    "experiment_6f_resources_or_process_accessed": false,
+    "experiment_6f_state_checked": false,
+    "project_dependencies_changed": false,
+    "production_code_changed": false
+  },
+  "readiness": {
+    "verdict": "READY FOR ISOLATED PROTOTYPE",
+    "production_integration": "NOT READY",
+    "meaning": "Proceed only with a separately authorized synthetic-only prototype meeting prerequisites; this protocol itself implements and runs nothing."
+  },
+  "report_path": "docs/exp6p-pyav-mediapipe-feature-parity-protocol.md"
+}
