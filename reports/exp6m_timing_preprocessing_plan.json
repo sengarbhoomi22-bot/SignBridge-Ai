@@ -1,0 +1,239 @@
+{
+  "experiment": "6M",
+  "title": "Timing-Aware Preprocessing Integration Plan",
+  "status": "implementation_plan_only",
+  "readiness": {
+    "ready_for_guarded_versioned_prototype": true,
+    "ready_for_default_production_adoption": false,
+    "reason": "Experiment 6L validated PTS and time-base alignment for its tested synthetic FFV1/Matroska cases, but missing/decreasing PTS decoder behavior and source-format coverage remain unverified. A truncated fixture yielded partial output without a decoder exception, so a trustworthy completion criterion is required."
+  },
+  "current_pipeline": {
+    "decoder": "OpenCV VideoCapture with automatic backend selection",
+    "fps_handling": "CAP_PROP_FPS is used with a falsey 25 FPS fallback",
+    "mediapipe_timestamps": "Generated from frame ordinal and the selected processing FPS",
+    "declared_frame_count": "Read but not persisted or compared",
+    "archive_keys": [
+      "features",
+      "presence_mask",
+      "metadata"
+    ],
+    "feature_dimension": 229,
+    "loader": "Reads features and metadata; optional timing arrays are not loaded",
+    "collator": "Pads existing features and preserves lengths/masks; does not collate timestamps",
+    "permitted_metadata_records_observed_in_6I": {
+      "training_signers_1_to_5": 317,
+      "validation_signer_6": 66,
+      "fps_declared_value": 25.0,
+      "fps_provenance_preserved": false,
+      "per_frame_pts_preserved": false,
+      "source_frame_count_preserved": false
+    }
+  },
+  "evidence": {
+    "experiment_6L": {
+      "pyav_version": "19.1.0",
+      "synthetic_cases_with_pts_alignment_observed": [
+        "constant_frame_rate",
+        "variable_frame_rate",
+        "irregular_presentation_intervals",
+        "duplicate_pts"
+      ],
+      "missing_pts_decoder_behavior": "not established; fixture muxing was rejected before decoder testing",
+      "decreasing_pts_decoder_behavior": "not established; fixture muxing was rejected before decoder testing",
+      "truncated_fixture": {
+        "decoded_frames": 3,
+        "expected_frames": 10,
+        "decoder_exception": false,
+        "conclusion": "normal iterator exhaustion alone does not establish complete decoding"
+      },
+      "source_frame_index": "frame.index was unavailable in the tested run; use a distinct decoder-output ordinal and leave source index unknown"
+    }
+  },
+  "proposed_architecture": {
+    "decoder": "Pinned PyAV in a separately versioned adapter; explicitly select and record the video stream",
+    "frame_conversion": "Convert each yielded PyAV frame once for the existing downstream orientation and landmark pipeline",
+    "timing_capture": "Capture raw PTS and frame time base from the same frame object used for feature extraction",
+    "processing_clock": "Keep the legacy generated MediaPipe clock separate and labeled; do not write it as source PTS",
+    "output_root": "A new isolated versioned root such as isl_csltr_tensors_v3_timing",
+    "legacy_outputs": "Read-only; no rewrite of existing tensors, manifests, checkpoints, or Experiment 6B results",
+    "loader": "Timing arrays are opt-in; legacy loader/collator behavior remains the default"
+  },
+  "metadata_schema": {
+    "proposed_version": 2,
+    "status": "draft refined from the unimplemented Experiment 6J proposal",
+    "preserved_existing_keys": [
+      "features",
+      "presence_mask",
+      "metadata"
+    ],
+    "preserved_feature_dimension": 229,
+    "legacy_fps_declared_semantics": "Compatibility alias for the selected MediaPipe processing rate, not proof of source acquisition rate",
+    "reported_stream_rates": [
+      "average_rate",
+      "base_rate",
+      "guessed_rate"
+    ],
+    "rate_storage": "Exact rational numerator/denominator where exposed; null/unknown where unavailable",
+    "source_fps_semantics": "Container/stream-reported rate is not independent camera acquisition telemetry",
+    "suggested_metadata_fields": [
+      "decoder name, version, bundled FFmpeg library versions, video stream index, and codec",
+      "reported stream rates and any separate dataset-declared FPS",
+      "processing rate, provenance, and fallback reason",
+      "raw and normalized source frame count with source and known/unknown status",
+      "decoded frame count, processed frame count, and decoder-output index semantics",
+      "PTS availability status, time-base status, and decode warnings/errors",
+      "decode iterator status, completion status, and completion evidence",
+      "array-key names for sparse PTS and processed-row mappings"
+    ],
+    "suggested_optional_npz_arrays": {
+      "decoder_output_indices": "One zero-based yielded-frame ordinal per decoded frame",
+      "source_pts": "Only actual integer PTS values; no placeholders for absent timestamps",
+      "source_pts_decoder_indices": "Decoder-output index corresponding to each stored PTS",
+      "source_pts_time_base": "Exact numerator/denominator pair per stored PTS",
+      "source_frame_indices": "Optional actual source-file frame indices only when exposed and validated",
+      "source_frame_indices_decoder_indices": "Mapping for any stored source frame indices",
+      "processed_decoder_output_indices": "One decoder-output index per feature row; length must equal features.shape[0]"
+    },
+    "unknown_values": "Use null/unknown or omit optional arrays; never replace missing PTS, rates, counts, or source indices with inferred values"
+  },
+  "decode_and_timestamp_policy": {
+    "timestamp_conversion": "t = PTS × exact rational frame time base; convert to floating seconds only at an explicit consumer boundary",
+    "frame_alignment": "Capture PTS/time base and frame marker in the same decoder iteration; map each processed feature row back to its decoder-output ordinal",
+    "completion_states": [
+      "complete_verified",
+      "known_partial",
+      "completion_unverified",
+      "open_failed",
+      "decode_error"
+    ],
+    "complete_verified_rule": "No decode error and a tested trustworthy completeness criterion is satisfied; iterator exhaustion alone is insufficient",
+    "known_partial_rule": "Decode error, mismatch against a validated expected count, or verified row/index accounting failure",
+    "completion_unverified_rule": "Iterator ends but no tested trustworthy completeness evidence is available",
+    "timing_eligibility_rule": "Verified-complete decode, valid PTS and time bases for every processed row, strictly increasing timestamps, and a verified row mapping",
+    "missing_or_partial_pts": "Preserve only observed PTS values with sparse output-index mappings; mark partial/unavailable and exclude from temporal features",
+    "duplicate_or_decreasing_pts": "Preserve raw values and warnings; mark timing invalid; do not sort, repair, or use for rate features",
+    "invalid_or_mixed_time_base": "Preserve available raw information; mark timing invalid unless per-frame rational bases are valid and supported",
+    "unknown_frame_count": "Normalize API sentinel values such as zero to null/unknown; do not treat as a measured zero-frame source",
+    "processing_failures": "Surface per-clip warnings/errors; no silent decoder fallback or success-shaped partial result"
+  },
+  "handling_policy": {
+    "reject_or_quarantine": [
+      "Open failure, no valid frames, unrecoverable decode failure, known partial decode, or inconsistent feature/index accounting"
+    ],
+    "retain_but_timing_ineligible": [
+      "Verified-complete decode with missing, partial, duplicate, decreasing, or invalid-time-base PTS; valid 229D features may remain usable if existing QC passes"
+    ],
+    "completion_unverified": "Retain only for review; exclude from default training and temporal analysis until completion is established",
+    "default_temporal_use": "Fail closed unless timing eligibility is explicitly verified"
+  },
+  "backward_compatibility": {
+    "existing_dataset_rewritten": false,
+    "new_output_path": "Separate versioned root; do not write to existing v2 directories",
+    "legacy_metadata": "Missing schema version means legacy/unversioned and all timing is unknown",
+    "legacy_loader_default": "Unchanged; reads current feature/mask/metadata contract",
+    "timing_loading": "Opt-in new loader/collator path with explicit validity and padding masks",
+    "model_input_dimension": 229,
+    "existing_checkpoints_and_6b_results": "Remain bound to original feature data and unchanged"
+  },
+  "future_coordinate_rate_constraints": [
+    "Both timestamps and time bases are valid and delta time is finite and positive",
+    "Rows are adjacent decoder outputs with no dropped feature row or unaccounted frame-selection operation",
+    "Relevant modality is present in both frames; do not bridge missing observations",
+    "Compute before padding or use true sequence lengths to exclude padding",
+    "Require verified decode completion and timestamp alignment",
+    "Describe results as normalized-coordinate units per PTS second, not physical landmark velocity"
+  ],
+  "test_plan": [
+    {
+      "case": "CFR, VFR, and irregular intervals",
+      "existing_6L_evidence": "Passed for tested synthetic fixtures",
+      "required_assertion": "Exact PTS/time-base conversion and frame-marker alignment; preserve unequal intervals"
+    },
+    {
+      "case": "Duplicate PTS",
+      "existing_6L_evidence": "Fixture decoded with duplicate PTS",
+      "required_assertion": "Preserve raw values, fail strict monotonicity, exclude from timing features"
+    },
+    {
+      "case": "Missing PTS",
+      "existing_6L_evidence": "Not established; fixture muxing failed",
+      "required_assertion": "Test adapter with PTS=None and seek a valid-container fixture; keep gate open if unavailable"
+    },
+    {
+      "case": "Decreasing PTS and invalid/mixed time bases",
+      "existing_6L_evidence": "Not established for decreasing PTS; invalid/mixed bases require tests",
+      "required_assertion": "Preserve raw values/status and prevent temporal eligibility"
+    },
+    {
+      "case": "Truncated/incomplete decode",
+      "existing_6L_evidence": "Partial frames returned without decoder exception",
+      "required_assertion": "Iterator exhaustion alone never yields complete_verified"
+    },
+    {
+      "case": "Frame-count mismatch",
+      "existing_6L_evidence": "Requires new test",
+      "required_assertion": "Distinguish validated expected count from unknown/estimated count"
+    },
+    {
+      "case": "Serialization, alignment, and conversion failures",
+      "existing_6L_evidence": "Requires new tests",
+      "required_assertion": "Round-trip exact rational fields, sparse mappings, null/unknown states, counts, and visible failures"
+    },
+    {
+      "case": "Legacy metadata and default loader/collator",
+      "existing_6L_evidence": "Requires regression tests",
+      "required_assertion": "Legacy behavior unchanged; features remain (T, 229) and timing remains unknown"
+    }
+  ],
+  "implementation_sequence": [
+    "Freeze schema/status vocabulary and test serializer/validator without video data",
+    "Build isolated pinned PyAV adapter with explicit stream selection and Windows validation",
+    "Extend isolated synthetic fixtures for missing/decreasing PTS and truncation",
+    "Verify same-frame alignment and synthetic feature parity while keeping MediaPipe clock separate",
+    "Write only to a new versioned output root and validate all counts/mappings",
+    "Add opt-in timing loader/collator and legacy regression tests",
+    "Request approval before any limited permitted-data pilot; never access Signer 7 or a test partition"
+  ],
+  "acceptance_criteria": [
+    "All supported synthetic timing cases pass; unsupported cases remain explicitly unknown",
+    "Partial decoding cannot be marked complete based only on iterator exhaustion",
+    "No fabricated PTS, source FPS, source frame index, or source count is emitted",
+    "Decoded, processed, timestamp, and feature-row mappings reconcile exactly",
+    "Legacy loader/collator outputs and the 229D model input remain unchanged",
+    "New outputs are isolated from existing datasets and Experiment 6B outputs",
+    "No Signer 7/test partition access, training, inference, or checkpoint loading occurs"
+  ],
+  "limitations": [
+    "PTS is presentation timing, not independent camera acquisition telemetry",
+    "6L covers only tested synthetic FFV1/Matroska media and one PyAV environment",
+    "Missing/decreasing PTS decoder behavior remains unverified",
+    "PyAV did not provide a source-file frame index in the tested run",
+    "A trustworthy completeness criterion for deployed source formats remains to be demonstrated",
+    "Changing decoder or MediaPipe clock can alter extracted features and requires separate parity evaluation"
+  ],
+  "safeguards": {
+    "production_code_modified": false,
+    "dependencies_modified": false,
+    "dataset_or_tensor_rewritten": false,
+    "training_or_inference_run": false,
+    "checkpoint_loaded": false,
+    "signer_7_or_test_partition_accessed": false,
+    "experiment_6f_accessed_or_interfered_with": false,
+    "existing_experiment_6b_outputs_modified": false
+  },
+  "references": [
+    "../docs/exp6i-temporal-sampling-provenance-audit.md",
+    "../reports/exp6i_temporal_sampling_provenance.json",
+    "../docs/exp6j-preprocessing-timing-provenance-design.md",
+    "../docs/exp6k-decoder-timestamp-feasibility-audit.md",
+    "../docs/exp6l-decoder-timestamp-proof-of-concept.md",
+    "../scripts/exp6l_decoder_timestamp_poc.py",
+    "../reports/exp6l_decoder_timestamp_results.json",
+    "../scripts/preprocess_isl_csltr.py",
+    "../backend/app/ml/dataset.py",
+    "../backend/app/ml/collate.py",
+    "../backend/tests/test_preprocessing.py",
+    "../docs/exp6b-corrected-cross-signer-report.md",
+    "../scripts/exp6b_corrected_loso_evaluation.py"
+  ]
+}
