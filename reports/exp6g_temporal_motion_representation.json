@@ -1,0 +1,297 @@
+{
+  "experiment": "6G",
+  "title": "Temporal Motion Representation Investigation",
+  "status": "read_only_research_investigation",
+  "research_question": "Does the current 229-dimensional ordered landmark sequence explicitly represent movement, direction, speed, and transitions, or must the recurrent model infer them from successive positions?",
+  "evidence_labels": {
+    "verified": "Supported by inspected source code or existing saved reports.",
+    "hypothesis": "A reasoned proposal that has not been tested in this investigation."
+  },
+  "verified_findings": {
+    "representation": {
+      "per_frame_dimensions": 229,
+      "components": {
+        "left_hand_coordinates": 63,
+        "right_hand_coordinates": 63,
+        "pose_coordinates": 99,
+        "presence_and_normalization_indicators": 4
+      },
+      "normalization": "Coordinates are normalized using a frame-dependent torso anchor and scale, with shoulder, hip, bounded temporal-reference, and frame-center fallbacks.",
+      "explicit_derivative_channels": false,
+      "explicit_inter_hand_displacement": false,
+      "explicit_temporal_phase_or_duration_scalar": false,
+      "frame_order_preserved": true,
+      "missingness": "Absent landmark blocks are zero-filled and presence/normalization indicators accompany the coordinates; coordinate value zero alone is not a missingness test."
+    },
+    "effective_model_reference": {
+      "reference": "Corrected Experiment 6B effective configuration, not the generic model constructor default.",
+      "architecture": "One-layer bidirectional GRU",
+      "input_dimension": 229,
+      "hidden_size_per_direction": 128,
+      "pooling": "masked mean over valid hidden states",
+      "padding": "Packed valid lengths are used for GRU processing; mean pooling excludes padded timesteps.",
+      "presence_mask_handling": "The dataset/collator carries a separate presence-mask tensor, but the training loop passes features and lengths only; the model sees the four presence/normalization indicators embedded in the 229D feature vector.",
+      "offline": "The backward recurrent direction uses future frames, so the current model is not causal real-time inference."
+    },
+    "temporal_sampling": {
+      "preprocessing": "Every successfully decoded frame is processed and appended in order; the preprocessing path does not resample clips to fixed length.",
+      "fps_source": "Video-declared FPS, falling back to 25 FPS if unavailable.",
+      "observed_fps_in_existing_6c1_report": [25.0],
+      "training_length_frames": {
+        "minimum": 50,
+        "median": 89,
+        "maximum": 160
+      },
+      "optional_temporal_augmentation": "When enabled, monotonic nearest-neighbour whole-frame resampling preserves endpoints and avoids coordinate interpolation.",
+      "corrected_6b_augmentation": "Spatial and temporal augmentation are disabled."
+    },
+    "motion_evidence": {
+      "source": "Existing Experiment 6C.1 report",
+      "measured_displacement_units": "normalized coordinate units",
+      "interpretation": "Nonzero adjacent-frame displacement was measured for hand and pose blocks when block presence and normalization-valid flags were active at both endpoints. These summaries can include detector jitter or other body movement and are not model evidence."
+    },
+    "data_sufficiency": {
+      "training_clips": 298,
+      "signers": [1, 2, 3, 4, 5],
+      "classes": 71,
+      "mean_clips_per_class": 4.2,
+      "balanced_classes_across_all_five_signers": 41,
+      "clips_per_signer_class_cell": "At most one exact-class clip per signer in the reviewed inventory."
+    },
+    "cross_signer_reference": {
+      "source": "Corrected Experiment 6B",
+      "pooled_shared_class_accuracy": {
+        "correct": 250,
+        "total": 1480,
+        "value": 0.1689
+      },
+      "pooled_full_class_accuracy": {
+        "correct": 250,
+        "total": 1490,
+        "value": 0.1678
+      },
+      "interpretation": "A cross-signer reference only; it does not establish that the representation caused errors."
+    }
+  },
+  "temporal_information_assessment": [
+    {
+      "information": "Landmark positions",
+      "explicitly_supplied": true,
+      "potentially_inferable": "Directly available as normalized per-frame coordinates."
+    },
+    {
+      "information": "Frame-to-frame displacement and direction",
+      "explicitly_supplied": false,
+      "potentially_inferable": "A recurrent model may infer signed changes from ordered neighboring positions and recurrent state."
+    },
+    {
+      "information": "Relative motion of both hands",
+      "explicitly_supplied": false,
+      "potentially_inferable": "Both hand coordinate blocks are supplied at each frame, so joint trajectories can be compared by the model."
+    },
+    {
+      "information": "Hand-to-body movement",
+      "explicitly_supplied": "No explicit hand-to-shoulder feature; hand and pose x/y positions share frame normalization when the same normalization is valid.",
+      "potentially_inferable": "The model may combine hand and pose coordinates to infer relative movement; the preprocessor applies the same per-frame center and scale, including fallbacks, to both x/y blocks."
+    },
+    {
+      "information": "Temporal ordering",
+      "explicitly_supplied": true,
+      "potentially_inferable": "The forward and backward GRU states encode temporal context."
+    },
+    {
+      "information": "Duration and variable signing speed",
+      "explicitly_supplied": "Valid sequence lengths are supplied to packing/pooling, but no separate duration or speed scalar is included.",
+      "potentially_inferable": "Duration and transition speed may be reflected indirectly in frame count and state trajectories; neither is explicitly normalized."
+    },
+    {
+      "information": "Missing landmark information",
+      "explicitly_supplied": "Four indicators accompany zero-filled absent blocks.",
+      "potentially_inferable": "The model may condition on the indicators; zeros alone do not identify missingness."
+    }
+  ],
+  "candidate_representations": [
+    {
+      "id": "A",
+      "name": "Existing 229D positions",
+      "status": "verified baseline",
+      "potential_benefit": "Preserves normalized positions, sequence order, and presence indicators; the GRU can infer changes from ordered inputs.",
+      "potential_information_loss": "No direct transition channel; coordinate trajectories retain normalization and detection noise.",
+      "noise_sensitivity": "Affected by landmark jitter and frame-dependent anchor/scale changes.",
+      "missingness_sensitivity": "Use presence indicators; absent blocks are zero-filled.",
+      "computational_cost": "Existing baseline cost.",
+      "dataset_compatibility": "Directly compatible with the 298-clip training inventory and current model.",
+      "overfitting_risk": "Lowest incremental risk of these options, though underlying signer/class scarcity remains.",
+      "nested_loso": "Use as control with the corrected 6B protocol."
+    },
+    {
+      "id": "B",
+      "name": "Positions + first differences",
+      "status": "hypothesis; not implemented or evaluated",
+      "potential_benefit": "May expose local signed coordinate changes and transitions while retaining static pose information.",
+      "potential_information_loss": "Difference-only input loses static pose/hold information; concatenating original positions avoids that loss.",
+      "noise_sensitivity": "Finite differences can amplify landmark jitter and normalization-anchor/scale changes.",
+      "missingness_sensitivity": "Compute only for adjacent valid observations; do not bridge missing spans or padded frames; carry validity information.",
+      "computational_cost": "Low arithmetic cost; concatenating differences roughly doubles coordinate channels before validity indicators and changes input projection parameter count.",
+      "dataset_compatibility": "Feasible, but small data makes added capacity/noise a concern.",
+      "overfitting_risk": "Moderate relative risk due to more input channels and parameters.",
+      "nested_loso": "Good candidate for a controlled ablation; fit feature scaling on each inner training subset only."
+    },
+    {
+      "id": "C",
+      "name": "Positions + first and second differences",
+      "status": "hypothesis; not implemented or evaluated",
+      "potential_benefit": "May expose changes in transition rate as an acceleration-like descriptor.",
+      "potential_information_loss": "Difference-only features lose static pose; retaining positions mitigates that. Second differences require three consecutive valid frames and justified timing.",
+      "noise_sensitivity": "High; second differences amplify noise and normalization changes further.",
+      "missingness_sensitivity": "Require three consecutive valid observations and true sequence lengths; no padding or missing-span differences.",
+      "computational_cost": "Higher channel count and input-projection parameters than B.",
+      "dataset_compatibility": "Technically compatible, but weakly justified at current sample size.",
+      "overfitting_risk": "Higher than B.",
+      "nested_loso": "Defer until B establishes stable value; any statistics must be fit inside training folds."
+    },
+    {
+      "id": "D",
+      "name": "Relative landmark features",
+      "status": "hypothesis; not implemented or evaluated",
+      "potential_benefit": "May make hand-to-shoulder or hand-to-torso relations explicit and reduce some signer-specific translation/scale variation.",
+      "potential_information_loss": "Magnitude-only distances discard signed direction; some x/y relations may duplicate current torso normalization.",
+      "noise_sensitivity": "Landmark jitter affects both endpoints and their derived relation.",
+      "missingness_sensitivity": "Any relation with a missing landmark is invalid; hand and pose z are not established to share a coordinate origin.",
+      "computational_cost": "Low computation, but increases feature count and design choices.",
+      "dataset_compatibility": "Possible for carefully chosen 2D relations; avoid unvalidated cross-modality 3D distances.",
+      "overfitting_risk": "Additional feature selection choices may overfit the small signer/class inventory.",
+      "nested_loso": "Compatible if relations are fixed in advance and all learned normalization is training-fold-only."
+    },
+    {
+      "id": "E",
+      "name": "Normalized-time / phase representation",
+      "status": "hypothesis; not implemented or evaluated",
+      "potential_benefit": "May align comparable signing phases across clips with different frame counts or speed.",
+      "potential_information_loss": "Can erase absolute duration, speed cues, and transition timing.",
+      "noise_sensitivity": "Temporal alignment may magnify local detector noise; interpolation can fabricate values.",
+      "missingness_sensitivity": "Must operate only on valid lengths and preserve missingness; never interpolate through missing landmarks.",
+      "computational_cost": "Modest, but phase bins/warping add design and tuning choices.",
+      "dataset_compatibility": "Possible with existing variable-length clips; current optional resampler uses whole frames rather than interpolation.",
+      "overfitting_risk": "Higher if phase mapping choices are tuned with limited signer data.",
+      "nested_loso": "Compatible only with predeclared mapping or inner-training-only tuning; preserve duration separately if appropriate."
+    }
+  ],
+  "methodological_safeguards": [
+    "Treat first differences as coordinate changes per frame, not physical velocities, unless sampling intervals, coordinate calibration, and normalization stability are justified.",
+    "At the reported 25 FPS, the nominal frame interval is 0.04 seconds; coordinates remain normalized image-landmark values rather than calibrated physical positions.",
+    "Compute differences only within each sample's true valid length.",
+    "Require both adjacent modality observations and valid normalization for a difference; do not subtract zero-filled missing blocks or bridge missing spans.",
+    "Represent undefined first-frame differences with validity metadata, not an undocumented assumed motion value.",
+    "Require three consecutive valid frames for second differences.",
+    "Do not interpret zero coordinates as missing; use the explicit presence/normalization indicators.",
+    "Fit any feature statistics only on the relevant training subset, including each inner training split.",
+    "Do not introduce future-frame information into a proposed real-time model; the current bidirectional GRU is offline."
+  ],
+  "recommended_next_experiment": {
+    "id": "6G.1",
+    "name": "Masked first-difference feature ablation",
+    "research_question": "Does adding masked adjacent-frame first differences improve cross-signer classification over positions alone?",
+    "hypothesis": "Explicit local changes may help identify direction and transitions; this is untested and may be outweighed by noise or additional parameters.",
+    "code_changes": "Future isolated feature transform and validity handling; adjust input dimension as needed. Do not modify production inference or shared model code while Experiment 6F is active.",
+    "control": "Corrected 6B effective mean-pooling configuration: one-layer bidirectional GRU, hidden size 128 per direction, same classifier, optimizer, loss, seeds, and training rules.",
+    "data": "Only signer-held-out folds within Signers 1-5; do not introduce Signer 6, Signer 7, or the test partition.",
+    "evaluation_protocol": "Corrected nested LOSO. For each outer signer, use the other four as development signers, run four inner signer-validation splits, choose training duration from inner best epochs, fit encoders and feature statistics only on relevant training subsets, train a fresh final model on all four development signers, then evaluate the outer signer.",
+    "primary_metric": "Pooled shared-class accuracy.",
+    "secondary_metrics": [
+      "Pooled full-class accuracy",
+      "Active-class macro-F1",
+      "Per-fold and per-signer results",
+      "Per-seed results",
+      "Paired arm differences and class support"
+    ],
+    "independent_unit": "Signer, not clip; five outer signers do not support casual significance claims.",
+    "decision_rule": "Continue only if improvements are reasonably consistent across outer signers and seeds, not driven by one signer, and free of invalid/missingness artifacts. Predeclare any numerical acceptance threshold and seek replication with more independent signers.",
+    "risks": [
+      "Derivative noise and normalization-reference changes",
+      "Incorrect missing-pair or padding handling",
+      "Additional input-projection parameters",
+      "Limited signer/class support"
+    ],
+    "status": "proposal_only"
+  },
+  "relationship_to_experiment_6f": {
+    "6f_question": "Temporal pooling: masked mean versus masked attention.",
+    "6g_question": "Input representation of temporal trajectories.",
+    "6f_files_and_process_modified_by_6g": false,
+    "6f_outcome_assumed": false,
+    "future_6g_control": "Corrected 6B mean-pooling baseline."
+  },
+  "data_isolation_and_verification": {
+    "investigation_mode": "Read-only source and existing-report inspection.",
+    "dataset_partition_files_enumerated_or_opened": false,
+    "raw_tensors_loaded": false,
+    "checkpoints_loaded": false,
+    "training_or_inference_performed_for_6g": false,
+    "signer_7_accessed": false,
+    "test_partition_accessed": false,
+    "signer_6_used_for_6g_decisions": false,
+    "existing_reports_or_source_modified_by_6g": false,
+    "6f_outputs_or_process_modified_by_6g": false,
+    "accuracy_improvement_claimed": false,
+    "note": "The separate Experiment 6F process was left untouched; this statement is specific to the 6G investigation."
+  },
+  "deliverables": [
+    "docs/exp6g-temporal-motion-representation-investigation.md",
+    "reports/exp6g_temporal_motion_representation.json"
+  ],
+  "references": [
+    {
+      "path": "scripts/preprocess_isl_csltr.py",
+      "relevance": "FPS, timestamps, frame processing, coordinate normalization, feature layout."
+    },
+    {
+      "path": "backend/app/ml/dataset.py",
+      "relevance": "Variable-length sample loading."
+    },
+    {
+      "path": "backend/app/ml/collate.py",
+      "relevance": "Sequence lengths, padding, and presence masks."
+    },
+    {
+      "path": "backend/app/ml/models/gru_classifier.py",
+      "relevance": "GRU, packing, and pooling implementations."
+    },
+    {
+      "path": "backend/app/ml/augmentation/temporal.py",
+      "relevance": "Optional nearest-neighbour temporal speed scaling."
+    },
+    {
+      "path": "scripts/exp6b_loso_evaluation.py",
+      "relevance": "Effective corrected-6B model configuration and disabled augmentations."
+    },
+    {
+      "path": "docs/exp6a-data-model-diagnostic-report.md",
+      "relevance": "Existing model/data diagnostic context."
+    },
+    {
+      "path": "docs/exp6b-corrected-cross-signer-report.md",
+      "relevance": "Corrected nested LOSO protocol and pooled metrics."
+    },
+    {
+      "path": "docs/exp6c1-landmark-representation-investigation.md",
+      "relevance": "Existing sequence lengths, frame rate, and displacement summaries."
+    },
+    {
+      "path": "docs/exp6c2-signer-class-coverage-investigation.md",
+      "relevance": "Signer and class support limitations."
+    },
+    {
+      "path": "docs/exp6e-model-improvement-roadmap.md",
+      "relevance": "Existing architecture and cross-signer research context."
+    },
+    {
+      "path": "docs/exp6f-attention-vs-mean-pooling.md",
+      "relevance": "Separate pooling investigation protocol."
+    },
+    {
+      "path": "scripts/exp6f_attention_vs_mean_evaluation.py",
+      "relevance": "Separate Experiment 6F runner; not modified by 6G."
+    }
+  ]
+}

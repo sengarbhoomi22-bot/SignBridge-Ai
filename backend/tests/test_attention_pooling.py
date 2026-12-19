@@ -233,6 +233,32 @@ def test_forward_backward_finite_values_and_gradients() -> None:
             assert torch.isfinite(param.grad).all(), f"NaN or Inf gradient in {name}"
 
 
+def test_attention_pooling_is_stable_for_extreme_finite_inputs() -> None:
+    torch.manual_seed(7)
+    model = SignBridgeGRUClassifier(
+        input_dim=229,
+        hidden_dim=32,
+        num_classes=5,
+        bidirectional=True,
+        pooling_strategy="attention",
+    )
+    model.eval()
+    with torch.no_grad():
+        model.attention_scorer.weight.fill_(1e6)
+        model.attention_scorer.bias.zero_()
+    features = torch.randn(2, 20, 229)
+    lengths = torch.tensor([9, 20], dtype=torch.long)
+
+    with torch.no_grad():
+        logits, weights = model(features, lengths, return_attention=True)
+
+    assert torch.isfinite(logits).all()
+    assert weights is not None
+    assert torch.isfinite(weights).all()
+    assert torch.count_nonzero(weights[0, 9:]) == 0
+    assert torch.allclose(weights.sum(dim=1), torch.ones(2, 1), atol=1e-6)
+
+
 # -----------------------------------------------------------------------------
 # 8. Configuration Serialization & Roundtrip
 # -----------------------------------------------------------------------------
