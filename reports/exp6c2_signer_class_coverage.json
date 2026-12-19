@@ -1,0 +1,2303 @@
+{
+  "investigation": "Experiment 6C.2 - Signer and Class Coverage Investigation",
+  "status": "read_only_metadata_and_saved_aggregate_audit",
+  "scope": {
+    "metadata_directories_read": [
+      "data/processed/isl_csltr_tensors_v2/train",
+      "data/processed/isl_csltr_tensors_v2/validation"
+    ],
+    "saved_results_read": [
+      "reports/exp6b_corrected_loso_results.json (protocol and aggregate fields only)"
+    ],
+    "training_signers": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "validation_signer": "6",
+    "metadata_only": true,
+    "feature_or_prediction_arrays_opened": false,
+    "model_or_checkpoint_loaded": false,
+    "training_or_inference_performed": false,
+    "signer_7_or_prohibited_partition_accessed": false,
+    "validation_performance_used_for_model_selection": false,
+    "label_rule": "Exact sentence_text after strip; the existing encoder is case-sensitive.",
+    "usable_definition": "Existing loader QC/suitability and label filters, plus frames_extracted >= 10; frame counts are taken from metadata, not feature tensors."
+  },
+  "training": {
+    "raw_metadata_clips": 317,
+    "usable_clips": 298,
+    "total_frames": 26775,
+    "distinct_classes": 71,
+    "signer_distribution": {
+      "1": {
+        "usable_clips": 57,
+        "total_frames": 4399,
+        "clip_share": 0.191275,
+        "frame_share": 0.164295,
+        "distinct_classes": 57,
+        "sequence_length_frames": {
+          "min": 50,
+          "p25": 75.0,
+          "median": 75.0,
+          "mean": 77.18,
+          "p75": 75.0,
+          "max": 150
+        }
+      },
+      "2": {
+        "usable_clips": 63,
+        "total_frames": 3849,
+        "clip_share": 0.211409,
+        "frame_share": 0.143754,
+        "distinct_classes": 63,
+        "sequence_length_frames": {
+          "min": 50,
+          "p25": 50.0,
+          "median": 50.0,
+          "mean": 61.1,
+          "p75": 75.0,
+          "max": 125
+        }
+      },
+      "3": {
+        "usable_clips": 60,
+        "total_frames": 6156,
+        "clip_share": 0.201342,
+        "frame_share": 0.229916,
+        "distinct_classes": 60,
+        "sequence_length_frames": {
+          "min": 54,
+          "p25": 89.0,
+          "median": 100.0,
+          "mean": 102.6,
+          "p75": 117.25,
+          "max": 149
+        }
+      },
+      "4": {
+        "usable_clips": 58,
+        "total_frames": 5733,
+        "clip_share": 0.194631,
+        "frame_share": 0.214118,
+        "distinct_classes": 58,
+        "sequence_length_frames": {
+          "min": 51,
+          "p25": 78.25,
+          "median": 95.5,
+          "mean": 98.84,
+          "p75": 112.5,
+          "max": 160
+        }
+      },
+      "5": {
+        "usable_clips": 60,
+        "total_frames": 6638,
+        "clip_share": 0.201342,
+        "frame_share": 0.247918,
+        "distinct_classes": 60,
+        "sequence_length_frames": {
+          "min": 69,
+          "p25": 94.75,
+          "median": 107.0,
+          "mean": 110.63,
+          "p75": 122.0,
+          "max": 158
+        }
+      }
+    },
+    "quality_control": {
+      "by_signer": {
+        "1": {
+          "raw_metadata_clips": 61,
+          "qc_pass_clips": 57,
+          "qc_failed_clips": 4,
+          "qc_failed_short_duration": 4,
+          "qc_failed_long_duration": 0,
+          "other_qc_failure": 0,
+          "usable_clips": 57
+        },
+        "2": {
+          "raw_metadata_clips": 70,
+          "qc_pass_clips": 63,
+          "qc_failed_clips": 7,
+          "qc_failed_short_duration": 6,
+          "qc_failed_long_duration": 1,
+          "other_qc_failure": 0,
+          "usable_clips": 63
+        },
+        "3": {
+          "raw_metadata_clips": 62,
+          "qc_pass_clips": 60,
+          "qc_failed_clips": 2,
+          "qc_failed_short_duration": 0,
+          "qc_failed_long_duration": 2,
+          "other_qc_failure": 0,
+          "usable_clips": 60
+        },
+        "4": {
+          "raw_metadata_clips": 58,
+          "qc_pass_clips": 58,
+          "qc_failed_clips": 0,
+          "qc_failed_short_duration": 0,
+          "qc_failed_long_duration": 0,
+          "other_qc_failure": 0,
+          "usable_clips": 58
+        },
+        "5": {
+          "raw_metadata_clips": 66,
+          "qc_pass_clips": 60,
+          "qc_failed_clips": 6,
+          "qc_failed_short_duration": 0,
+          "qc_failed_long_duration": 6,
+          "other_qc_failure": 0,
+          "usable_clips": 60
+        }
+      },
+      "qc_duration_bounds_frames": {
+        "minimum_inclusive": 30,
+        "maximum_inclusive": 160
+      },
+      "failure_reason_counts": {
+        "QC-2: Duration out of bounds (166 frames)": 1,
+        "QC-2: Duration out of bounds (168 frames)": 1,
+        "QC-2: Duration out of bounds (173 frames)": 1,
+        "QC-2: Duration out of bounds (174 frames)": 1,
+        "QC-2: Duration out of bounds (182 frames)": 1,
+        "QC-2: Duration out of bounds (183 frames)": 1,
+        "QC-2: Duration out of bounds (186 frames)": 1,
+        "QC-2: Duration out of bounds (190 frames)": 1,
+        "QC-2: Duration out of bounds (25 frames)": 10,
+        "QC-2: Duration out of bounds (4500 frames)": 1
+      }
+    },
+    "class_support": {
+      "mean_clips_per_class": 4.1972,
+      "median_clips_per_class": 5.0,
+      "minimum_clips_per_class": 1,
+      "maximum_clips_per_class": 5,
+      "class_count_histogram": {
+        "1": 2,
+        "2": 6,
+        "3": 9,
+        "4": 13,
+        "5": 41
+      },
+      "distinct_signer_coverage_histogram": {
+        "1": 2,
+        "2": 6,
+        "3": 9,
+        "4": 13,
+        "5": 41
+      },
+      "classes_with_one_signer": [
+        "are you hiding something",
+        "what have you planned for your career"
+      ],
+      "classes_with_two_or_three_signers": [
+        "He is going into the room",
+        "do not abuse him",
+        "had your food",
+        "he is on the way",
+        "he she is my friend",
+        "how are things",
+        "i am in dilemma what to do",
+        "i am so sorry to hear that",
+        "i like you i love you",
+        "i was stopped by some one",
+        "shall we go outside",
+        "what did you tell him",
+        "what happened",
+        "you are bad",
+        "you do anything, i do not care"
+      ],
+      "classes_with_four_or_five_signers": [
+        "This place is beautiful",
+        "are you free today",
+        "can i help you",
+        "comb your hair",
+        "congratulations",
+        "do me a favour",
+        "do not be stubborn",
+        "do not hurt me",
+        "do not make me angry",
+        "do not take it to the heart",
+        "do not worry",
+        "do you need something",
+        "go and sleep",
+        "he came by train",
+        "how can i trust you",
+        "how dare you",
+        "i am afraid of that",
+        "i am crying",
+        "i am feeling bored",
+        "i am feeling cold",
+        "i am fine. thank you sir",
+        "i am sitting in the class",
+        "i am suffering from fever",
+        "i am tired",
+        "i am very happy",
+        "i do not agree",
+        "i do not like it",
+        "i do not mean it",
+        "i enjoyed a lot",
+        "i got hurt",
+        "i promise",
+        "i somehow got to know about it",
+        "it does not make any difference to me",
+        "let him take time",
+        "pour some more water into the glass",
+        "prepare the bed",
+        "serve the food",
+        "speak softly",
+        "take care of yourself",
+        "tell me truth",
+        "try to understand",
+        "turn on light turn off light",
+        "we are all with you",
+        "wear the shirt",
+        "what do you want to become",
+        "when will the train leave",
+        "which collegeschool are you from",
+        "why are you angry",
+        "why are you crying",
+        "why are you disappointed",
+        "you are good",
+        "you are welcome",
+        "you can do it",
+        "you need a medicine, take this one"
+      ],
+      "balanced_all_five_signers_classes": [
+        "This place is beautiful",
+        "can i help you",
+        "comb your hair",
+        "congratulations",
+        "do me a favour",
+        "do not be stubborn",
+        "do not hurt me",
+        "do not make me angry",
+        "do not take it to the heart",
+        "do not worry",
+        "go and sleep",
+        "he came by train",
+        "how can i trust you",
+        "how dare you",
+        "i am afraid of that",
+        "i am crying",
+        "i am feeling bored",
+        "i am feeling cold",
+        "i am fine. thank you sir",
+        "i am suffering from fever",
+        "i am tired",
+        "i do not agree",
+        "i do not mean it",
+        "i enjoyed a lot",
+        "i got hurt",
+        "i promise",
+        "it does not make any difference to me",
+        "let him take time",
+        "pour some more water into the glass",
+        "prepare the bed",
+        "take care of yourself",
+        "try to understand",
+        "turn on light turn off light",
+        "we are all with you",
+        "wear the shirt",
+        "what do you want to become",
+        "when will the train leave",
+        "why are you angry",
+        "why are you crying",
+        "why are you disappointed",
+        "you can do it"
+      ],
+      "balanced_definition": "All five signers are represented and max-minus-min clips per signer is at most one.",
+      "maximum_clips_in_any_signer_class_cell": 1,
+      "casefold_duplicate_label_groups": []
+    },
+    "classes": [
+      {
+        "sentence_class": "He is going into the room",
+        "clips_per_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 0
+        },
+        "training_clips": 2,
+        "distinct_training_signers": 2,
+        "validation_clips": 1,
+        "coverage_profile": "limited (2 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "This place is beautiful",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "are you free today",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 4,
+        "distinct_training_signers": 4,
+        "validation_clips": 1,
+        "coverage_profile": "4 of 5 signers",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "are you hiding something",
+        "clips_per_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "training_clips": 1,
+        "distinct_training_signers": 1,
+        "validation_clips": 0,
+        "coverage_profile": "1 signer",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "can i help you",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "comb your hair",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "congratulations",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "do me a favour",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "do not abuse him",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 0
+        },
+        "training_clips": 3,
+        "distinct_training_signers": 3,
+        "validation_clips": 1,
+        "coverage_profile": "limited (3 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "do not be stubborn",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "do not hurt me",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "do not make me angry",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "do not take it to the heart",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "do not worry",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "do you need something",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 4,
+        "distinct_training_signers": 4,
+        "validation_clips": 1,
+        "coverage_profile": "4 of 5 signers",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "go and sleep",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "had your food",
+        "clips_per_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 0
+        },
+        "training_clips": 2,
+        "distinct_training_signers": 2,
+        "validation_clips": 1,
+        "coverage_profile": "limited (2 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "he came by train",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "he is on the way",
+        "clips_per_signer": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 0,
+          "5": 1
+        },
+        "training_clips": 2,
+        "distinct_training_signers": 2,
+        "validation_clips": 1,
+        "coverage_profile": "limited (2 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "he she is my friend",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 0,
+          "5": 1
+        },
+        "training_clips": 3,
+        "distinct_training_signers": 3,
+        "validation_clips": 1,
+        "coverage_profile": "limited (3 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "how are things",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 1
+        },
+        "training_clips": 2,
+        "distinct_training_signers": 2,
+        "validation_clips": 0,
+        "coverage_profile": "limited (2 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "how can i trust you",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "how dare you",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "i am afraid of that",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "i am crying",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "i am feeling bored",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "i am feeling cold",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "i am fine. thank you sir",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "i am in dilemma what to do",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 1,
+          "5": 0
+        },
+        "training_clips": 3,
+        "distinct_training_signers": 3,
+        "validation_clips": 0,
+        "coverage_profile": "limited (3 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "i am sitting in the class",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 0
+        },
+        "training_clips": 4,
+        "distinct_training_signers": 4,
+        "validation_clips": 0,
+        "coverage_profile": "4 of 5 signers",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "i am so sorry to hear that",
+        "clips_per_signer": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 0
+        },
+        "training_clips": 2,
+        "distinct_training_signers": 2,
+        "validation_clips": 1,
+        "coverage_profile": "limited (2 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "i am suffering from fever",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "i am tired",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "i am very happy",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 1
+        },
+        "training_clips": 4,
+        "distinct_training_signers": 4,
+        "validation_clips": 1,
+        "coverage_profile": "4 of 5 signers",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "i do not agree",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "i do not like it",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 4,
+        "distinct_training_signers": 4,
+        "validation_clips": 1,
+        "coverage_profile": "4 of 5 signers",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "i do not mean it",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "i enjoyed a lot",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "i got hurt",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "i like you i love you",
+        "clips_per_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 0,
+          "5": 1
+        },
+        "training_clips": 2,
+        "distinct_training_signers": 2,
+        "validation_clips": 0,
+        "coverage_profile": "limited (2 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "i promise",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "i somehow got to know about it",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 4,
+        "distinct_training_signers": 4,
+        "validation_clips": 1,
+        "coverage_profile": "4 of 5 signers",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "i was stopped by some one",
+        "clips_per_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 3,
+        "distinct_training_signers": 3,
+        "validation_clips": 0,
+        "coverage_profile": "limited (3 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "it does not make any difference to me",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "let him take time",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "pour some more water into the glass",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "prepare the bed",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "serve the food",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 0
+        },
+        "training_clips": 4,
+        "distinct_training_signers": 4,
+        "validation_clips": 1,
+        "coverage_profile": "4 of 5 signers",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "shall we go outside",
+        "clips_per_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 3,
+        "distinct_training_signers": 3,
+        "validation_clips": 1,
+        "coverage_profile": "limited (3 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "speak softly",
+        "clips_per_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 4,
+        "distinct_training_signers": 4,
+        "validation_clips": 1,
+        "coverage_profile": "4 of 5 signers",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "take care of yourself",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "tell me truth",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 1
+        },
+        "training_clips": 4,
+        "distinct_training_signers": 4,
+        "validation_clips": 1,
+        "coverage_profile": "4 of 5 signers",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "try to understand",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "turn on light turn off light",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "we are all with you",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 0,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "wear the shirt",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "what did you tell him",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 0,
+          "5": 1
+        },
+        "training_clips": 3,
+        "distinct_training_signers": 3,
+        "validation_clips": 1,
+        "coverage_profile": "limited (3 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "what do you want to become",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "what happened",
+        "clips_per_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 3,
+        "distinct_training_signers": 3,
+        "validation_clips": 1,
+        "coverage_profile": "limited (3 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "what have you planned for your career",
+        "clips_per_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "training_clips": 1,
+        "distinct_training_signers": 1,
+        "validation_clips": 0,
+        "coverage_profile": "1 signer",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "when will the train leave",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "which collegeschool are you from",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 0
+        },
+        "training_clips": 4,
+        "distinct_training_signers": 4,
+        "validation_clips": 0,
+        "coverage_profile": "4 of 5 signers",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "why are you angry",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "why are you crying",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "why are you disappointed",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "you are bad",
+        "clips_per_signer": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 3,
+        "distinct_training_signers": 3,
+        "validation_clips": 1,
+        "coverage_profile": "limited (3 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "you are good",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 4,
+        "distinct_training_signers": 4,
+        "validation_clips": 1,
+        "coverage_profile": "4 of 5 signers",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "you are welcome",
+        "clips_per_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 4,
+        "distinct_training_signers": 4,
+        "validation_clips": 1,
+        "coverage_profile": "4 of 5 signers",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "you can do it",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 5,
+        "distinct_training_signers": 5,
+        "validation_clips": 1,
+        "coverage_profile": "all 5; balanced",
+        "balanced_all_five_signers": true
+      },
+      {
+        "sentence_class": "you do anything, i do not care",
+        "clips_per_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 0
+        },
+        "training_clips": 3,
+        "distinct_training_signers": 3,
+        "validation_clips": 0,
+        "coverage_profile": "limited (3 signers)",
+        "balanced_all_five_signers": false
+      },
+      {
+        "sentence_class": "you need a medicine, take this one",
+        "clips_per_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "training_clips": 4,
+        "distinct_training_signers": 4,
+        "validation_clips": 1,
+        "coverage_profile": "4 of 5 signers",
+        "balanced_all_five_signers": false
+      }
+    ],
+    "signer_class_matrix": {
+      "1": {
+        "He is going into the room": 0,
+        "This place is beautiful": 1,
+        "are you free today": 1,
+        "are you hiding something": 0,
+        "can i help you": 1,
+        "comb your hair": 1,
+        "congratulations": 1,
+        "do me a favour": 1,
+        "do not abuse him": 1,
+        "do not be stubborn": 1,
+        "do not hurt me": 1,
+        "do not make me angry": 1,
+        "do not take it to the heart": 1,
+        "do not worry": 1,
+        "do you need something": 1,
+        "go and sleep": 1,
+        "had your food": 0,
+        "he came by train": 1,
+        "he is on the way": 0,
+        "he she is my friend": 1,
+        "how are things": 1,
+        "how can i trust you": 1,
+        "how dare you": 1,
+        "i am afraid of that": 1,
+        "i am crying": 1,
+        "i am feeling bored": 1,
+        "i am feeling cold": 1,
+        "i am fine. thank you sir": 1,
+        "i am in dilemma what to do": 1,
+        "i am sitting in the class": 1,
+        "i am so sorry to hear that": 0,
+        "i am suffering from fever": 1,
+        "i am tired": 1,
+        "i am very happy": 1,
+        "i do not agree": 1,
+        "i do not like it": 1,
+        "i do not mean it": 1,
+        "i enjoyed a lot": 1,
+        "i got hurt": 1,
+        "i like you i love you": 0,
+        "i promise": 1,
+        "i somehow got to know about it": 1,
+        "i was stopped by some one": 0,
+        "it does not make any difference to me": 1,
+        "let him take time": 1,
+        "pour some more water into the glass": 1,
+        "prepare the bed": 1,
+        "serve the food": 1,
+        "shall we go outside": 0,
+        "speak softly": 0,
+        "take care of yourself": 1,
+        "tell me truth": 1,
+        "try to understand": 1,
+        "turn on light turn off light": 1,
+        "we are all with you": 1,
+        "wear the shirt": 1,
+        "what did you tell him": 1,
+        "what do you want to become": 1,
+        "what happened": 0,
+        "what have you planned for your career": 0,
+        "when will the train leave": 1,
+        "which collegeschool are you from": 1,
+        "why are you angry": 1,
+        "why are you crying": 1,
+        "why are you disappointed": 1,
+        "you are bad": 0,
+        "you are good": 1,
+        "you are welcome": 0,
+        "you can do it": 1,
+        "you do anything, i do not care": 1,
+        "you need a medicine, take this one": 0
+      },
+      "2": {
+        "He is going into the room": 1,
+        "This place is beautiful": 1,
+        "are you free today": 0,
+        "are you hiding something": 1,
+        "can i help you": 1,
+        "comb your hair": 1,
+        "congratulations": 1,
+        "do me a favour": 1,
+        "do not abuse him": 1,
+        "do not be stubborn": 1,
+        "do not hurt me": 1,
+        "do not make me angry": 1,
+        "do not take it to the heart": 1,
+        "do not worry": 1,
+        "do you need something": 1,
+        "go and sleep": 1,
+        "had your food": 1,
+        "he came by train": 1,
+        "he is on the way": 0,
+        "he she is my friend": 1,
+        "how are things": 0,
+        "how can i trust you": 1,
+        "how dare you": 1,
+        "i am afraid of that": 1,
+        "i am crying": 1,
+        "i am feeling bored": 1,
+        "i am feeling cold": 1,
+        "i am fine. thank you sir": 1,
+        "i am in dilemma what to do": 1,
+        "i am sitting in the class": 1,
+        "i am so sorry to hear that": 0,
+        "i am suffering from fever": 1,
+        "i am tired": 1,
+        "i am very happy": 1,
+        "i do not agree": 1,
+        "i do not like it": 0,
+        "i do not mean it": 1,
+        "i enjoyed a lot": 1,
+        "i got hurt": 1,
+        "i like you i love you": 1,
+        "i promise": 1,
+        "i somehow got to know about it": 0,
+        "i was stopped by some one": 1,
+        "it does not make any difference to me": 1,
+        "let him take time": 1,
+        "pour some more water into the glass": 1,
+        "prepare the bed": 1,
+        "serve the food": 1,
+        "shall we go outside": 1,
+        "speak softly": 1,
+        "take care of yourself": 1,
+        "tell me truth": 1,
+        "try to understand": 1,
+        "turn on light turn off light": 1,
+        "we are all with you": 1,
+        "wear the shirt": 1,
+        "what did you tell him": 1,
+        "what do you want to become": 1,
+        "what happened": 1,
+        "what have you planned for your career": 1,
+        "when will the train leave": 1,
+        "which collegeschool are you from": 1,
+        "why are you angry": 1,
+        "why are you crying": 1,
+        "why are you disappointed": 1,
+        "you are bad": 0,
+        "you are good": 0,
+        "you are welcome": 1,
+        "you can do it": 1,
+        "you do anything, i do not care": 1,
+        "you need a medicine, take this one": 1
+      },
+      "3": {
+        "He is going into the room": 1,
+        "This place is beautiful": 1,
+        "are you free today": 1,
+        "are you hiding something": 0,
+        "can i help you": 1,
+        "comb your hair": 1,
+        "congratulations": 1,
+        "do me a favour": 1,
+        "do not abuse him": 1,
+        "do not be stubborn": 1,
+        "do not hurt me": 1,
+        "do not make me angry": 1,
+        "do not take it to the heart": 1,
+        "do not worry": 1,
+        "do you need something": 0,
+        "go and sleep": 1,
+        "had your food": 1,
+        "he came by train": 1,
+        "he is on the way": 1,
+        "he she is my friend": 0,
+        "how are things": 0,
+        "how can i trust you": 1,
+        "how dare you": 1,
+        "i am afraid of that": 1,
+        "i am crying": 1,
+        "i am feeling bored": 1,
+        "i am feeling cold": 1,
+        "i am fine. thank you sir": 1,
+        "i am in dilemma what to do": 0,
+        "i am sitting in the class": 1,
+        "i am so sorry to hear that": 1,
+        "i am suffering from fever": 1,
+        "i am tired": 1,
+        "i am very happy": 1,
+        "i do not agree": 1,
+        "i do not like it": 1,
+        "i do not mean it": 1,
+        "i enjoyed a lot": 1,
+        "i got hurt": 1,
+        "i like you i love you": 0,
+        "i promise": 1,
+        "i somehow got to know about it": 1,
+        "i was stopped by some one": 0,
+        "it does not make any difference to me": 1,
+        "let him take time": 1,
+        "pour some more water into the glass": 1,
+        "prepare the bed": 1,
+        "serve the food": 1,
+        "shall we go outside": 0,
+        "speak softly": 1,
+        "take care of yourself": 1,
+        "tell me truth": 1,
+        "try to understand": 1,
+        "turn on light turn off light": 1,
+        "we are all with you": 1,
+        "wear the shirt": 1,
+        "what did you tell him": 0,
+        "what do you want to become": 1,
+        "what happened": 0,
+        "what have you planned for your career": 0,
+        "when will the train leave": 1,
+        "which collegeschool are you from": 1,
+        "why are you angry": 1,
+        "why are you crying": 1,
+        "why are you disappointed": 1,
+        "you are bad": 1,
+        "you are good": 1,
+        "you are welcome": 1,
+        "you can do it": 1,
+        "you do anything, i do not care": 1,
+        "you need a medicine, take this one": 1
+      },
+      "4": {
+        "He is going into the room": 0,
+        "This place is beautiful": 1,
+        "are you free today": 1,
+        "are you hiding something": 0,
+        "can i help you": 1,
+        "comb your hair": 1,
+        "congratulations": 1,
+        "do me a favour": 1,
+        "do not abuse him": 0,
+        "do not be stubborn": 1,
+        "do not hurt me": 1,
+        "do not make me angry": 1,
+        "do not take it to the heart": 1,
+        "do not worry": 1,
+        "do you need something": 1,
+        "go and sleep": 1,
+        "had your food": 0,
+        "he came by train": 1,
+        "he is on the way": 0,
+        "he she is my friend": 0,
+        "how are things": 0,
+        "how can i trust you": 1,
+        "how dare you": 1,
+        "i am afraid of that": 1,
+        "i am crying": 1,
+        "i am feeling bored": 1,
+        "i am feeling cold": 1,
+        "i am fine. thank you sir": 1,
+        "i am in dilemma what to do": 1,
+        "i am sitting in the class": 1,
+        "i am so sorry to hear that": 1,
+        "i am suffering from fever": 1,
+        "i am tired": 1,
+        "i am very happy": 0,
+        "i do not agree": 1,
+        "i do not like it": 1,
+        "i do not mean it": 1,
+        "i enjoyed a lot": 1,
+        "i got hurt": 1,
+        "i like you i love you": 0,
+        "i promise": 1,
+        "i somehow got to know about it": 1,
+        "i was stopped by some one": 1,
+        "it does not make any difference to me": 1,
+        "let him take time": 1,
+        "pour some more water into the glass": 1,
+        "prepare the bed": 1,
+        "serve the food": 1,
+        "shall we go outside": 1,
+        "speak softly": 1,
+        "take care of yourself": 1,
+        "tell me truth": 0,
+        "try to understand": 1,
+        "turn on light turn off light": 1,
+        "we are all with you": 1,
+        "wear the shirt": 1,
+        "what did you tell him": 0,
+        "what do you want to become": 1,
+        "what happened": 1,
+        "what have you planned for your career": 0,
+        "when will the train leave": 1,
+        "which collegeschool are you from": 1,
+        "why are you angry": 1,
+        "why are you crying": 1,
+        "why are you disappointed": 1,
+        "you are bad": 1,
+        "you are good": 1,
+        "you are welcome": 1,
+        "you can do it": 1,
+        "you do anything, i do not care": 0,
+        "you need a medicine, take this one": 1
+      },
+      "5": {
+        "He is going into the room": 0,
+        "This place is beautiful": 1,
+        "are you free today": 1,
+        "are you hiding something": 0,
+        "can i help you": 1,
+        "comb your hair": 1,
+        "congratulations": 1,
+        "do me a favour": 1,
+        "do not abuse him": 0,
+        "do not be stubborn": 1,
+        "do not hurt me": 1,
+        "do not make me angry": 1,
+        "do not take it to the heart": 1,
+        "do not worry": 1,
+        "do you need something": 1,
+        "go and sleep": 1,
+        "had your food": 0,
+        "he came by train": 1,
+        "he is on the way": 1,
+        "he she is my friend": 1,
+        "how are things": 1,
+        "how can i trust you": 1,
+        "how dare you": 1,
+        "i am afraid of that": 1,
+        "i am crying": 1,
+        "i am feeling bored": 1,
+        "i am feeling cold": 1,
+        "i am fine. thank you sir": 1,
+        "i am in dilemma what to do": 0,
+        "i am sitting in the class": 0,
+        "i am so sorry to hear that": 0,
+        "i am suffering from fever": 1,
+        "i am tired": 1,
+        "i am very happy": 1,
+        "i do not agree": 1,
+        "i do not like it": 1,
+        "i do not mean it": 1,
+        "i enjoyed a lot": 1,
+        "i got hurt": 1,
+        "i like you i love you": 1,
+        "i promise": 1,
+        "i somehow got to know about it": 1,
+        "i was stopped by some one": 1,
+        "it does not make any difference to me": 1,
+        "let him take time": 1,
+        "pour some more water into the glass": 1,
+        "prepare the bed": 1,
+        "serve the food": 0,
+        "shall we go outside": 1,
+        "speak softly": 1,
+        "take care of yourself": 1,
+        "tell me truth": 1,
+        "try to understand": 1,
+        "turn on light turn off light": 1,
+        "we are all with you": 1,
+        "wear the shirt": 1,
+        "what did you tell him": 1,
+        "what do you want to become": 1,
+        "what happened": 1,
+        "what have you planned for your career": 0,
+        "when will the train leave": 1,
+        "which collegeschool are you from": 0,
+        "why are you angry": 1,
+        "why are you crying": 1,
+        "why are you disappointed": 1,
+        "you are bad": 1,
+        "you are good": 1,
+        "you are welcome": 1,
+        "you can do it": 1,
+        "you do anything, i do not care": 0,
+        "you need a medicine, take this one": 1
+      }
+    },
+    "matrix_summary": {
+      "possible_signer_class_cells": 355,
+      "observed_signer_class_cells": 298,
+      "missing_signer_class_cells": 57,
+      "row_totals_by_signer": {
+        "1": 57,
+        "2": 63,
+        "3": 60,
+        "4": 58,
+        "5": 60
+      },
+      "column_totals_by_class": {
+        "He is going into the room": 2,
+        "This place is beautiful": 5,
+        "are you free today": 4,
+        "are you hiding something": 1,
+        "can i help you": 5,
+        "comb your hair": 5,
+        "congratulations": 5,
+        "do me a favour": 5,
+        "do not abuse him": 3,
+        "do not be stubborn": 5,
+        "do not hurt me": 5,
+        "do not make me angry": 5,
+        "do not take it to the heart": 5,
+        "do not worry": 5,
+        "do you need something": 4,
+        "go and sleep": 5,
+        "had your food": 2,
+        "he came by train": 5,
+        "he is on the way": 2,
+        "he she is my friend": 3,
+        "how are things": 2,
+        "how can i trust you": 5,
+        "how dare you": 5,
+        "i am afraid of that": 5,
+        "i am crying": 5,
+        "i am feeling bored": 5,
+        "i am feeling cold": 5,
+        "i am fine. thank you sir": 5,
+        "i am in dilemma what to do": 3,
+        "i am sitting in the class": 4,
+        "i am so sorry to hear that": 2,
+        "i am suffering from fever": 5,
+        "i am tired": 5,
+        "i am very happy": 4,
+        "i do not agree": 5,
+        "i do not like it": 4,
+        "i do not mean it": 5,
+        "i enjoyed a lot": 5,
+        "i got hurt": 5,
+        "i like you i love you": 2,
+        "i promise": 5,
+        "i somehow got to know about it": 4,
+        "i was stopped by some one": 3,
+        "it does not make any difference to me": 5,
+        "let him take time": 5,
+        "pour some more water into the glass": 5,
+        "prepare the bed": 5,
+        "serve the food": 4,
+        "shall we go outside": 3,
+        "speak softly": 4,
+        "take care of yourself": 5,
+        "tell me truth": 4,
+        "try to understand": 5,
+        "turn on light turn off light": 5,
+        "we are all with you": 5,
+        "wear the shirt": 5,
+        "what did you tell him": 3,
+        "what do you want to become": 5,
+        "what happened": 3,
+        "what have you planned for your career": 1,
+        "when will the train leave": 5,
+        "which collegeschool are you from": 4,
+        "why are you angry": 5,
+        "why are you crying": 5,
+        "why are you disappointed": 5,
+        "you are bad": 3,
+        "you are good": 4,
+        "you are welcome": 4,
+        "you can do it": 5,
+        "you do anything, i do not care": 3,
+        "you need a medicine, take this one": 4
+      }
+    },
+    "validation_comparison": {
+      "usable_validation_classes": 61,
+      "classes_present_in_validation_but_absent_from_training": [],
+      "training_classes_absent_from_validation": [
+        "are you hiding something",
+        "how are things",
+        "i am in dilemma what to do",
+        "i am sitting in the class",
+        "i like you i love you",
+        "i was stopped by some one",
+        "we are all with you",
+        "what have you planned for your career",
+        "which collegeschool are you from",
+        "you do anything, i do not care"
+      ],
+      "validation_clip_counts_by_class": {
+        "He is going into the room": 1,
+        "This place is beautiful": 1,
+        "are you free today": 1,
+        "can i help you": 1,
+        "comb your hair": 1,
+        "congratulations": 1,
+        "do me a favour": 1,
+        "do not abuse him": 1,
+        "do not be stubborn": 1,
+        "do not hurt me": 1,
+        "do not make me angry": 1,
+        "do not take it to the heart": 1,
+        "do not worry": 1,
+        "do you need something": 1,
+        "go and sleep": 1,
+        "had your food": 1,
+        "he came by train": 1,
+        "he is on the way": 1,
+        "he she is my friend": 1,
+        "how can i trust you": 1,
+        "how dare you": 1,
+        "i am afraid of that": 1,
+        "i am crying": 1,
+        "i am feeling bored": 1,
+        "i am feeling cold": 1,
+        "i am fine. thank you sir": 1,
+        "i am so sorry to hear that": 1,
+        "i am suffering from fever": 1,
+        "i am tired": 1,
+        "i am very happy": 1,
+        "i do not agree": 1,
+        "i do not like it": 1,
+        "i do not mean it": 1,
+        "i enjoyed a lot": 1,
+        "i got hurt": 1,
+        "i promise": 1,
+        "i somehow got to know about it": 1,
+        "it does not make any difference to me": 1,
+        "let him take time": 1,
+        "pour some more water into the glass": 1,
+        "prepare the bed": 1,
+        "serve the food": 1,
+        "shall we go outside": 1,
+        "speak softly": 1,
+        "take care of yourself": 1,
+        "tell me truth": 1,
+        "try to understand": 1,
+        "turn on light turn off light": 1,
+        "wear the shirt": 1,
+        "what did you tell him": 1,
+        "what do you want to become": 1,
+        "what happened": 1,
+        "when will the train leave": 1,
+        "why are you angry": 1,
+        "why are you crying": 1,
+        "why are you disappointed": 1,
+        "you are bad": 1,
+        "you are good": 1,
+        "you are welcome": 1,
+        "you can do it": 1,
+        "you need a medicine, take this one": 1
+      }
+    }
+  },
+  "validation": {
+    "raw_metadata_clips": 66,
+    "usable_clips": 61,
+    "total_frames": 5993,
+    "sequence_length_frames": {
+      "min": 62,
+      "p25": 84.0,
+      "median": 98.0,
+      "mean": 98.25,
+      "p75": 110.0,
+      "max": 146
+    },
+    "quality_control": {
+      "by_signer": {
+        "6": {
+          "raw_metadata_clips": 66,
+          "qc_pass_clips": 61,
+          "qc_failed_clips": 5,
+          "qc_failed_short_duration": 0,
+          "qc_failed_long_duration": 5,
+          "other_qc_failure": 0,
+          "usable_clips": 61
+        }
+      },
+      "qc_duration_bounds_frames": {
+        "minimum_inclusive": 30,
+        "maximum_inclusive": 160
+      },
+      "failure_reason_counts": {
+        "QC-2: Duration out of bounds (165 frames)": 1,
+        "QC-2: Duration out of bounds (169 frames)": 1,
+        "QC-2: Duration out of bounds (177 frames)": 1,
+        "QC-2: Duration out of bounds (192 frames)": 2
+      }
+    },
+    "usable_validation_classes": 61,
+    "classes_present_in_validation_but_absent_from_training": [],
+    "training_classes_absent_from_validation": [
+      "are you hiding something",
+      "how are things",
+      "i am in dilemma what to do",
+      "i am sitting in the class",
+      "i like you i love you",
+      "i was stopped by some one",
+      "we are all with you",
+      "what have you planned for your career",
+      "which collegeschool are you from",
+      "you do anything, i do not care"
+    ],
+    "validation_clip_counts_by_class": {
+      "He is going into the room": 1,
+      "This place is beautiful": 1,
+      "are you free today": 1,
+      "can i help you": 1,
+      "comb your hair": 1,
+      "congratulations": 1,
+      "do me a favour": 1,
+      "do not abuse him": 1,
+      "do not be stubborn": 1,
+      "do not hurt me": 1,
+      "do not make me angry": 1,
+      "do not take it to the heart": 1,
+      "do not worry": 1,
+      "do you need something": 1,
+      "go and sleep": 1,
+      "had your food": 1,
+      "he came by train": 1,
+      "he is on the way": 1,
+      "he she is my friend": 1,
+      "how can i trust you": 1,
+      "how dare you": 1,
+      "i am afraid of that": 1,
+      "i am crying": 1,
+      "i am feeling bored": 1,
+      "i am feeling cold": 1,
+      "i am fine. thank you sir": 1,
+      "i am so sorry to hear that": 1,
+      "i am suffering from fever": 1,
+      "i am tired": 1,
+      "i am very happy": 1,
+      "i do not agree": 1,
+      "i do not like it": 1,
+      "i do not mean it": 1,
+      "i enjoyed a lot": 1,
+      "i got hurt": 1,
+      "i promise": 1,
+      "i somehow got to know about it": 1,
+      "it does not make any difference to me": 1,
+      "let him take time": 1,
+      "pour some more water into the glass": 1,
+      "prepare the bed": 1,
+      "serve the food": 1,
+      "shall we go outside": 1,
+      "speak softly": 1,
+      "take care of yourself": 1,
+      "tell me truth": 1,
+      "try to understand": 1,
+      "turn on light turn off light": 1,
+      "wear the shirt": 1,
+      "what did you tell him": 1,
+      "what do you want to become": 1,
+      "what happened": 1,
+      "when will the train leave": 1,
+      "why are you angry": 1,
+      "why are you crying": 1,
+      "why are you disappointed": 1,
+      "you are bad": 1,
+      "you are good": 1,
+      "you are welcome": 1,
+      "you can do it": 1,
+      "you need a medicine, take this one": 1
+    }
+  },
+  "corrected_exp6b_fold_comparison": {
+    "source": "reports/exp6b_corrected_loso_results.json",
+    "aggregation_note": "Fold metrics come only from the saved corrected results aggregates. Evaluation-slot denominators sum five seed runs; held-out clip counts below are unique metadata clips.",
+    "predictions_opened_or_recomputed": false,
+    "folds": {
+      "1": {
+        "outer_signer": "1",
+        "development_signers": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "development_classes_covered": 71,
+        "development_classes_missing": [],
+        "development_class_signer_support_histogram": {
+          "0": 0,
+          "1": 3,
+          "2": 10,
+          "3": 14,
+          "4": 44
+        },
+        "heldout_unique_clips": 57,
+        "heldout_unique_classes": 57,
+        "shared_heldout_unique_classes": 57,
+        "unseen_heldout_unique_classes": 0,
+        "unseen_heldout_classes": [],
+        "shared_heldout_unique_clips": 57,
+        "unseen_heldout_unique_clips": 0,
+        "saved_evaluation_slots_across_seeds": {
+          "heldout": 285,
+          "shared": 285,
+          "unseen": 0
+        },
+        "corrected_exp6b_aggregate": {
+          "run_count": 5,
+          "full_correct": 31,
+          "shared_correct": 31,
+          "unseen_correct": 0,
+          "full_accuracy_pooled": 0.1088,
+          "shared_accuracy_pooled": 0.1088,
+          "full_accuracy_seed_mean": 0.1088,
+          "full_accuracy_seed_sample_sd": 0.0337,
+          "shared_accuracy_seed_mean": 0.1088,
+          "shared_accuracy_seed_sample_sd": 0.0337,
+          "shared_active_macro_f1_seed_mean": 0.0751,
+          "shared_active_macro_f1_seed_sample_sd": 0.028
+        }
+      },
+      "2": {
+        "outer_signer": "2",
+        "development_signers": [
+          "1",
+          "3",
+          "4",
+          "5"
+        ],
+        "development_classes_covered": 69,
+        "development_classes_missing": [
+          "are you hiding something",
+          "what have you planned for your career"
+        ],
+        "development_class_signer_support_histogram": {
+          "0": 2,
+          "1": 3,
+          "2": 11,
+          "3": 10,
+          "4": 45
+        },
+        "heldout_unique_clips": 63,
+        "heldout_unique_classes": 63,
+        "shared_heldout_unique_classes": 61,
+        "unseen_heldout_unique_classes": 2,
+        "unseen_heldout_classes": [
+          "are you hiding something",
+          "what have you planned for your career"
+        ],
+        "shared_heldout_unique_clips": 61,
+        "unseen_heldout_unique_clips": 2,
+        "saved_evaluation_slots_across_seeds": {
+          "heldout": 315,
+          "shared": 305,
+          "unseen": 10
+        },
+        "corrected_exp6b_aggregate": {
+          "run_count": 5,
+          "full_correct": 29,
+          "shared_correct": 29,
+          "unseen_correct": 0,
+          "full_accuracy_pooled": 0.0921,
+          "shared_accuracy_pooled": 0.0951,
+          "full_accuracy_seed_mean": 0.0921,
+          "full_accuracy_seed_sample_sd": 0.0133,
+          "shared_accuracy_seed_mean": 0.0951,
+          "shared_accuracy_seed_sample_sd": 0.0137,
+          "shared_active_macro_f1_seed_mean": 0.0596,
+          "shared_active_macro_f1_seed_sample_sd": 0.0119
+        }
+      },
+      "3": {
+        "outer_signer": "3",
+        "development_signers": [
+          "1",
+          "2",
+          "4",
+          "5"
+        ],
+        "development_classes_covered": 71,
+        "development_classes_missing": [],
+        "development_class_signer_support_histogram": {
+          "0": 0,
+          "1": 6,
+          "2": 5,
+          "3": 18,
+          "4": 42
+        },
+        "heldout_unique_clips": 60,
+        "heldout_unique_classes": 60,
+        "shared_heldout_unique_classes": 60,
+        "unseen_heldout_unique_classes": 0,
+        "unseen_heldout_classes": [],
+        "shared_heldout_unique_clips": 60,
+        "unseen_heldout_unique_clips": 0,
+        "saved_evaluation_slots_across_seeds": {
+          "heldout": 300,
+          "shared": 300,
+          "unseen": 0
+        },
+        "corrected_exp6b_aggregate": {
+          "run_count": 5,
+          "full_correct": 69,
+          "shared_correct": 69,
+          "unseen_correct": 0,
+          "full_accuracy_pooled": 0.23,
+          "shared_accuracy_pooled": 0.23,
+          "full_accuracy_seed_mean": 0.23,
+          "full_accuracy_seed_sample_sd": 0.0967,
+          "shared_accuracy_seed_mean": 0.23,
+          "shared_accuracy_seed_sample_sd": 0.0967,
+          "shared_active_macro_f1_seed_mean": 0.1659,
+          "shared_active_macro_f1_seed_sample_sd": 0.0988
+        }
+      },
+      "4": {
+        "outer_signer": "4",
+        "development_signers": [
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "development_classes_covered": 71,
+        "development_classes_missing": [],
+        "development_class_signer_support_histogram": {
+          "0": 0,
+          "1": 3,
+          "2": 10,
+          "3": 15,
+          "4": 43
+        },
+        "heldout_unique_clips": 58,
+        "heldout_unique_classes": 58,
+        "shared_heldout_unique_classes": 58,
+        "unseen_heldout_unique_classes": 0,
+        "unseen_heldout_classes": [],
+        "shared_heldout_unique_clips": 58,
+        "unseen_heldout_unique_clips": 0,
+        "saved_evaluation_slots_across_seeds": {
+          "heldout": 290,
+          "shared": 290,
+          "unseen": 0
+        },
+        "corrected_exp6b_aggregate": {
+          "run_count": 5,
+          "full_correct": 71,
+          "shared_correct": 71,
+          "unseen_correct": 0,
+          "full_accuracy_pooled": 0.2448,
+          "shared_accuracy_pooled": 0.2448,
+          "full_accuracy_seed_mean": 0.2448,
+          "full_accuracy_seed_sample_sd": 0.0537,
+          "shared_accuracy_seed_mean": 0.2448,
+          "shared_accuracy_seed_sample_sd": 0.0537,
+          "shared_active_macro_f1_seed_mean": 0.1763,
+          "shared_active_macro_f1_seed_sample_sd": 0.0485
+        }
+      },
+      "5": {
+        "outer_signer": "5",
+        "development_signers": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "development_classes_covered": 71,
+        "development_classes_missing": [],
+        "development_class_signer_support_histogram": {
+          "0": 0,
+          "1": 5,
+          "2": 9,
+          "3": 13,
+          "4": 44
+        },
+        "heldout_unique_clips": 60,
+        "heldout_unique_classes": 60,
+        "shared_heldout_unique_classes": 60,
+        "unseen_heldout_unique_classes": 0,
+        "unseen_heldout_classes": [],
+        "shared_heldout_unique_clips": 60,
+        "unseen_heldout_unique_clips": 0,
+        "saved_evaluation_slots_across_seeds": {
+          "heldout": 300,
+          "shared": 300,
+          "unseen": 0
+        },
+        "corrected_exp6b_aggregate": {
+          "run_count": 5,
+          "full_correct": 50,
+          "shared_correct": 50,
+          "unseen_correct": 0,
+          "full_accuracy_pooled": 0.1667,
+          "shared_accuracy_pooled": 0.1667,
+          "full_accuracy_seed_mean": 0.1667,
+          "full_accuracy_seed_sample_sd": 0.0527,
+          "shared_accuracy_seed_mean": 0.1667,
+          "shared_accuracy_seed_sample_sd": 0.0527,
+          "shared_active_macro_f1_seed_mean": 0.1141,
+          "shared_active_macro_f1_seed_sample_sd": 0.0378
+        }
+      }
+    },
+    "overall_25_run_corrected_aggregates": {
+      "full_correct": 250,
+      "full_evaluation_slots": 1490,
+      "shared_correct": 250,
+      "shared_evaluation_slots": 1480
+    }
+  },
+  "scientific_interpretation": {
+    "signer_clip_imbalance": "Usable clip counts are close across five signers; clip-count balance does not mean equal temporal exposure.",
+    "signer_frame_imbalance": "Total frame shares vary more than clip shares because sequence lengths differ.",
+    "class_imbalance": "Class clip totals range from one to five. Most classes have five clips, but 17 classes are represented by only two or three signers and two by one signer.",
+    "cross_signer_sufficiency": "Five development signers support descriptive nested LOSO, but are insufficient to establish robust generalization across the broader signer population.",
+    "causal_claim": false
+  },
+  "recommendations": [
+    "Collect additional independent signers, with each sentence represented across signers rather than adding clips to already well-covered signer-class cells.",
+    "Prioritize the two single-signer classes and the six two-signer classes; preserve signer-disjoint evaluation.",
+    "Collect repeated clips or sessions per signer-class cell to estimate within-signer and session variability; equal clip counts alone do not measure signing-style diversity.",
+    "Track both clip-level balance and total frame exposure. Do not reweight or discard signers based on this descriptive audit alone.",
+    "Next experiment: a pre-registered coverage-controlled nested cross-signer study after data collection, comparing the current dataset with a cohort in which every target class has support from at least four independent signers and repeated clips where feasible."
+  ],
+  "limitations": [
+    "The audit uses metadata only; it does not validate feature-array integrity or re-evaluate model predictions.",
+    "Only five training signers and one existing validation signer are available; five seeds do not create more independent signers.",
+    "The current usable data contain at most one clip in each signer-class cell, so within-signer stylistic variation is not estimable from this inventory.",
+    "QC exclusions are not random: 19 training and five validation records fail existing duration bounds.",
+    "Cross-signer fold performance is descriptive and confounded with signer identity, class coverage, clip duration, and seed variation.",
+    "The validation comparison measures label coverage only. No validation performance was used to tune or select a model.",
+    "Signer 7 and the prohibited partition were not accessed; no conclusions are made about them."
+  ],
+  "verification": {
+    "raw_train_metadata_clips": 317,
+    "usable_train_clips": 298,
+    "usable_train_classes": 71,
+    "signer_class_matrix_rows_sum_to_usable_clips": true,
+    "signer_class_matrix_columns_sum_to_usable_clips": true,
+    "validation_usable_clips": 61,
+    "fold_denominators_match_metadata": true,
+    "saved_corrected_exp6b_run_count": 25
+  }
+}
