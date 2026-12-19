@@ -1,0 +1,2427 @@
+{
+  "investigation": "Experiment 6D - Data Sufficiency and Collection Strategy",
+  "status": "read_only_planning_analysis_from_saved_6c2_summary",
+  "scope": {
+    "input_files_read": [
+      "reports/exp6c2_signer_class_coverage.json"
+    ],
+    "metadata_or_dataset_files_read_in_this_analysis": false,
+    "feature_or_prediction_arrays_loaded": false,
+    "models_or_checkpoints_loaded": false,
+    "training_or_inference_performed": false,
+    "signer_7_or_prohibited_partition_accessed": false,
+    "planning_thresholds_are_empirical_facts": false
+  },
+  "current_data": {
+    "training_summary": {
+      "usable_recordings": 298,
+      "total_frames": 26775,
+      "sentence_classes": 71,
+      "signers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "class_support_histogram": {
+        "1": 2,
+        "2": 6,
+        "3": 9,
+        "4": 13,
+        "5": 41
+      },
+      "class_signer_coverage_histogram": {
+        "1": 2,
+        "2": 6,
+        "3": 9,
+        "4": 13,
+        "5": 41
+      },
+      "classes_with_one_signer": [
+        "are you hiding something",
+        "what have you planned for your career"
+      ],
+      "classes_with_two_or_three_signers": [
+        "He is going into the room",
+        "do not abuse him",
+        "had your food",
+        "he is on the way",
+        "he she is my friend",
+        "how are things",
+        "i am in dilemma what to do",
+        "i am so sorry to hear that",
+        "i like you i love you",
+        "i was stopped by some one",
+        "shall we go outside",
+        "what did you tell him",
+        "what happened",
+        "you are bad",
+        "you do anything, i do not care"
+      ],
+      "classes_with_four_or_five_signers": [
+        "This place is beautiful",
+        "are you free today",
+        "can i help you",
+        "comb your hair",
+        "congratulations",
+        "do me a favour",
+        "do not be stubborn",
+        "do not hurt me",
+        "do not make me angry",
+        "do not take it to the heart",
+        "do not worry",
+        "do you need something",
+        "go and sleep",
+        "he came by train",
+        "how can i trust you",
+        "how dare you",
+        "i am afraid of that",
+        "i am crying",
+        "i am feeling bored",
+        "i am feeling cold",
+        "i am fine. thank you sir",
+        "i am sitting in the class",
+        "i am suffering from fever",
+        "i am tired",
+        "i am very happy",
+        "i do not agree",
+        "i do not like it",
+        "i do not mean it",
+        "i enjoyed a lot",
+        "i got hurt",
+        "i promise",
+        "i somehow got to know about it",
+        "it does not make any difference to me",
+        "let him take time",
+        "pour some more water into the glass",
+        "prepare the bed",
+        "serve the food",
+        "speak softly",
+        "take care of yourself",
+        "tell me truth",
+        "try to understand",
+        "turn on light turn off light",
+        "we are all with you",
+        "wear the shirt",
+        "what do you want to become",
+        "when will the train leave",
+        "which collegeschool are you from",
+        "why are you angry",
+        "why are you crying",
+        "why are you disappointed",
+        "you are good",
+        "you are welcome",
+        "you can do it",
+        "you need a medicine, take this one"
+      ],
+      "classes_balanced_across_all_five": [
+        "This place is beautiful",
+        "can i help you",
+        "comb your hair",
+        "congratulations",
+        "do me a favour",
+        "do not be stubborn",
+        "do not hurt me",
+        "do not make me angry",
+        "do not take it to the heart",
+        "do not worry",
+        "go and sleep",
+        "he came by train",
+        "how can i trust you",
+        "how dare you",
+        "i am afraid of that",
+        "i am crying",
+        "i am feeling bored",
+        "i am feeling cold",
+        "i am fine. thank you sir",
+        "i am suffering from fever",
+        "i am tired",
+        "i do not agree",
+        "i do not mean it",
+        "i enjoyed a lot",
+        "i got hurt",
+        "i promise",
+        "it does not make any difference to me",
+        "let him take time",
+        "pour some more water into the glass",
+        "prepare the bed",
+        "take care of yourself",
+        "try to understand",
+        "turn on light turn off light",
+        "we are all with you",
+        "wear the shirt",
+        "what do you want to become",
+        "when will the train leave",
+        "why are you angry",
+        "why are you crying",
+        "why are you disappointed",
+        "you can do it"
+      ],
+      "maximum_recordings_in_one_signer_class_cell": 1,
+      "missing_signer_class_cells": 57
+    },
+    "signer_contributions": {
+      "1": {
+        "usable_recordings": 57,
+        "distinct_classes": 57,
+        "total_frames": 4399,
+        "clip_share": 0.191275,
+        "frame_share": 0.164295,
+        "sequence_length_frames": {
+          "min": 50,
+          "p25": 75.0,
+          "median": 75.0,
+          "mean": 77.18,
+          "p75": 75.0,
+          "max": 150
+        }
+      },
+      "2": {
+        "usable_recordings": 63,
+        "distinct_classes": 63,
+        "total_frames": 3849,
+        "clip_share": 0.211409,
+        "frame_share": 0.143754,
+        "sequence_length_frames": {
+          "min": 50,
+          "p25": 50.0,
+          "median": 50.0,
+          "mean": 61.1,
+          "p75": 75.0,
+          "max": 125
+        }
+      },
+      "3": {
+        "usable_recordings": 60,
+        "distinct_classes": 60,
+        "total_frames": 6156,
+        "clip_share": 0.201342,
+        "frame_share": 0.229916,
+        "sequence_length_frames": {
+          "min": 54,
+          "p25": 89.0,
+          "median": 100.0,
+          "mean": 102.6,
+          "p75": 117.25,
+          "max": 149
+        }
+      },
+      "4": {
+        "usable_recordings": 58,
+        "distinct_classes": 58,
+        "total_frames": 5733,
+        "clip_share": 0.194631,
+        "frame_share": 0.214118,
+        "sequence_length_frames": {
+          "min": 51,
+          "p25": 78.25,
+          "median": 95.5,
+          "mean": 98.84,
+          "p75": 112.5,
+          "max": 160
+        }
+      },
+      "5": {
+        "usable_recordings": 60,
+        "distinct_classes": 60,
+        "total_frames": 6638,
+        "clip_share": 0.201342,
+        "frame_share": 0.247918,
+        "sequence_length_frames": {
+          "min": 69,
+          "p25": 94.75,
+          "median": 107.0,
+          "mean": 110.63,
+          "p75": 122.0,
+          "max": 158
+        }
+      }
+    },
+    "classes": [
+      {
+        "sentence_class": "He is going into the room",
+        "current_training_recordings": 2,
+        "current_distinct_signers": 2,
+        "current_recordings_by_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 0
+        },
+        "missing_existing_training_signers": [
+          "1",
+          "4",
+          "5"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 1,
+          "at_least_4": 2,
+          "at_least_5": 3
+        },
+        "recommended_priority": {
+          "tier": "P1 - high",
+          "reason": "Only two training signers are represented; one additional independent signer would reach the proposed three-signer floor.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Only two training signers are represented; one additional independent signer would reach the proposed three-signer floor."
+      },
+      {
+        "sentence_class": "This place is beautiful",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "are you free today",
+        "current_training_recordings": 4,
+        "current_distinct_signers": 4,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "2"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 1
+        },
+        "recommended_priority": {
+          "tier": "P3 - coverage completion",
+          "reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target."
+      },
+      {
+        "sentence_class": "are you hiding something",
+        "current_training_recordings": 1,
+        "current_distinct_signers": 1,
+        "current_recordings_by_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "missing_existing_training_signers": [
+          "1",
+          "3",
+          "4",
+          "5"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 2,
+          "at_least_4": 3,
+          "at_least_5": 4
+        },
+        "recommended_priority": {
+          "tier": "P0 - highest",
+          "reason": "Only one training signer is represented; recruit at least two additional independent signers for the proposed three-signer floor.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Only one training signer is represented; recruit at least two additional independent signers for the proposed three-signer floor."
+      },
+      {
+        "sentence_class": "can i help you",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "comb your hair",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "congratulations",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "do me a favour",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "do not abuse him",
+        "current_training_recordings": 3,
+        "current_distinct_signers": 3,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 0
+        },
+        "missing_existing_training_signers": [
+          "4",
+          "5"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 1,
+          "at_least_5": 2
+        },
+        "recommended_priority": {
+          "tier": "P2 - medium",
+          "reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target."
+      },
+      {
+        "sentence_class": "do not be stubborn",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "do not hurt me",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "do not make me angry",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "do not take it to the heart",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "do not worry",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "do you need something",
+        "current_training_recordings": 4,
+        "current_distinct_signers": 4,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "3"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 1
+        },
+        "recommended_priority": {
+          "tier": "P3 - coverage completion",
+          "reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target."
+      },
+      {
+        "sentence_class": "go and sleep",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "had your food",
+        "current_training_recordings": 2,
+        "current_distinct_signers": 2,
+        "current_recordings_by_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 0
+        },
+        "missing_existing_training_signers": [
+          "1",
+          "4",
+          "5"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 1,
+          "at_least_4": 2,
+          "at_least_5": 3
+        },
+        "recommended_priority": {
+          "tier": "P1 - high",
+          "reason": "Only two training signers are represented; one additional independent signer would reach the proposed three-signer floor.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Only two training signers are represented; one additional independent signer would reach the proposed three-signer floor."
+      },
+      {
+        "sentence_class": "he came by train",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "he is on the way",
+        "current_training_recordings": 2,
+        "current_distinct_signers": 2,
+        "current_recordings_by_signer": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 0,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "1",
+          "2",
+          "4"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 1,
+          "at_least_4": 2,
+          "at_least_5": 3
+        },
+        "recommended_priority": {
+          "tier": "P1 - high",
+          "reason": "Only two training signers are represented; one additional independent signer would reach the proposed three-signer floor.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Only two training signers are represented; one additional independent signer would reach the proposed three-signer floor."
+      },
+      {
+        "sentence_class": "he she is my friend",
+        "current_training_recordings": 3,
+        "current_distinct_signers": 3,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 0,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "3",
+          "4"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 1,
+          "at_least_5": 2
+        },
+        "recommended_priority": {
+          "tier": "P2 - medium",
+          "reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target."
+      },
+      {
+        "sentence_class": "how are things",
+        "current_training_recordings": 2,
+        "current_distinct_signers": 2,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "2",
+          "3",
+          "4"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 1,
+          "at_least_4": 2,
+          "at_least_5": 3
+        },
+        "recommended_priority": {
+          "tier": "P1 - high",
+          "reason": "Only two training signers are represented; one additional independent signer would reach the proposed three-signer floor.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Only two training signers are represented; one additional independent signer would reach the proposed three-signer floor."
+      },
+      {
+        "sentence_class": "how can i trust you",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "how dare you",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "i am afraid of that",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "i am crying",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "i am feeling bored",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "i am feeling cold",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "i am fine. thank you sir",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "i am in dilemma what to do",
+        "current_training_recordings": 3,
+        "current_distinct_signers": 3,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 1,
+          "5": 0
+        },
+        "missing_existing_training_signers": [
+          "3",
+          "5"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 1,
+          "at_least_5": 2
+        },
+        "recommended_priority": {
+          "tier": "P2 - medium",
+          "reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target."
+      },
+      {
+        "sentence_class": "i am sitting in the class",
+        "current_training_recordings": 4,
+        "current_distinct_signers": 4,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 0
+        },
+        "missing_existing_training_signers": [
+          "5"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 1
+        },
+        "recommended_priority": {
+          "tier": "P3 - coverage completion",
+          "reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target."
+      },
+      {
+        "sentence_class": "i am so sorry to hear that",
+        "current_training_recordings": 2,
+        "current_distinct_signers": 2,
+        "current_recordings_by_signer": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 0
+        },
+        "missing_existing_training_signers": [
+          "1",
+          "2",
+          "5"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 1,
+          "at_least_4": 2,
+          "at_least_5": 3
+        },
+        "recommended_priority": {
+          "tier": "P1 - high",
+          "reason": "Only two training signers are represented; one additional independent signer would reach the proposed three-signer floor.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Only two training signers are represented; one additional independent signer would reach the proposed three-signer floor."
+      },
+      {
+        "sentence_class": "i am suffering from fever",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "i am tired",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "i am very happy",
+        "current_training_recordings": 4,
+        "current_distinct_signers": 4,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "4"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 1
+        },
+        "recommended_priority": {
+          "tier": "P3 - coverage completion",
+          "reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target."
+      },
+      {
+        "sentence_class": "i do not agree",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "i do not like it",
+        "current_training_recordings": 4,
+        "current_distinct_signers": 4,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "2"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 1
+        },
+        "recommended_priority": {
+          "tier": "P3 - coverage completion",
+          "reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target."
+      },
+      {
+        "sentence_class": "i do not mean it",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "i enjoyed a lot",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "i got hurt",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "i like you i love you",
+        "current_training_recordings": 2,
+        "current_distinct_signers": 2,
+        "current_recordings_by_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 0,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "1",
+          "3",
+          "4"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 1,
+          "at_least_4": 2,
+          "at_least_5": 3
+        },
+        "recommended_priority": {
+          "tier": "P1 - high",
+          "reason": "Only two training signers are represented; one additional independent signer would reach the proposed three-signer floor.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Only two training signers are represented; one additional independent signer would reach the proposed three-signer floor."
+      },
+      {
+        "sentence_class": "i promise",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "i somehow got to know about it",
+        "current_training_recordings": 4,
+        "current_distinct_signers": 4,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "2"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 1
+        },
+        "recommended_priority": {
+          "tier": "P3 - coverage completion",
+          "reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target."
+      },
+      {
+        "sentence_class": "i was stopped by some one",
+        "current_training_recordings": 3,
+        "current_distinct_signers": 3,
+        "current_recordings_by_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "1",
+          "3"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 1,
+          "at_least_5": 2
+        },
+        "recommended_priority": {
+          "tier": "P2 - medium",
+          "reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target."
+      },
+      {
+        "sentence_class": "it does not make any difference to me",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "let him take time",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "pour some more water into the glass",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "prepare the bed",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "serve the food",
+        "current_training_recordings": 4,
+        "current_distinct_signers": 4,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 0
+        },
+        "missing_existing_training_signers": [
+          "5"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 1
+        },
+        "recommended_priority": {
+          "tier": "P3 - coverage completion",
+          "reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target."
+      },
+      {
+        "sentence_class": "shall we go outside",
+        "current_training_recordings": 3,
+        "current_distinct_signers": 3,
+        "current_recordings_by_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "1",
+          "3"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 1,
+          "at_least_5": 2
+        },
+        "recommended_priority": {
+          "tier": "P2 - medium",
+          "reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target."
+      },
+      {
+        "sentence_class": "speak softly",
+        "current_training_recordings": 4,
+        "current_distinct_signers": 4,
+        "current_recordings_by_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "1"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 1
+        },
+        "recommended_priority": {
+          "tier": "P3 - coverage completion",
+          "reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target."
+      },
+      {
+        "sentence_class": "take care of yourself",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "tell me truth",
+        "current_training_recordings": 4,
+        "current_distinct_signers": 4,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "4"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 1
+        },
+        "recommended_priority": {
+          "tier": "P3 - coverage completion",
+          "reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target."
+      },
+      {
+        "sentence_class": "try to understand",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "turn on light turn off light",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "we are all with you",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "wear the shirt",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "what did you tell him",
+        "current_training_recordings": 3,
+        "current_distinct_signers": 3,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 0,
+          "4": 0,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "3",
+          "4"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 1,
+          "at_least_5": 2
+        },
+        "recommended_priority": {
+          "tier": "P2 - medium",
+          "reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target."
+      },
+      {
+        "sentence_class": "what do you want to become",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "what happened",
+        "current_training_recordings": 3,
+        "current_distinct_signers": 3,
+        "current_recordings_by_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "1",
+          "3"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 1,
+          "at_least_5": 2
+        },
+        "recommended_priority": {
+          "tier": "P2 - medium",
+          "reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target."
+      },
+      {
+        "sentence_class": "what have you planned for your career",
+        "current_training_recordings": 1,
+        "current_distinct_signers": 1,
+        "current_recordings_by_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "missing_existing_training_signers": [
+          "1",
+          "3",
+          "4",
+          "5"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 2,
+          "at_least_4": 3,
+          "at_least_5": 4
+        },
+        "recommended_priority": {
+          "tier": "P0 - highest",
+          "reason": "Only one training signer is represented; recruit at least two additional independent signers for the proposed three-signer floor.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Only one training signer is represented; recruit at least two additional independent signers for the proposed three-signer floor."
+      },
+      {
+        "sentence_class": "when will the train leave",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "which collegeschool are you from",
+        "current_training_recordings": 4,
+        "current_distinct_signers": 4,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 0
+        },
+        "missing_existing_training_signers": [
+          "5"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 1
+        },
+        "recommended_priority": {
+          "tier": "P3 - coverage completion",
+          "reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target."
+      },
+      {
+        "sentence_class": "why are you angry",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "why are you crying",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "why are you disappointed",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "you are bad",
+        "current_training_recordings": 3,
+        "current_distinct_signers": 3,
+        "current_recordings_by_signer": {
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "1",
+          "2"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 1,
+          "at_least_5": 2
+        },
+        "recommended_priority": {
+          "tier": "P2 - medium",
+          "reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target."
+      },
+      {
+        "sentence_class": "you are good",
+        "current_training_recordings": 4,
+        "current_distinct_signers": 4,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 0,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "2"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 1
+        },
+        "recommended_priority": {
+          "tier": "P3 - coverage completion",
+          "reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target."
+      },
+      {
+        "sentence_class": "you are welcome",
+        "current_training_recordings": 4,
+        "current_distinct_signers": 4,
+        "current_recordings_by_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "1"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 1
+        },
+        "recommended_priority": {
+          "tier": "P3 - coverage completion",
+          "reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target."
+      },
+      {
+        "sentence_class": "you can do it",
+        "current_training_recordings": 5,
+        "current_distinct_signers": 5,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 0
+        },
+        "recommended_priority": {
+          "tier": "P4 - maintain / repeat",
+          "reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "All five existing training signers are represented; prioritize independent repeat takes and new-signer coverage rather than counting a same-signer repeat as new signer diversity."
+      },
+      {
+        "sentence_class": "you do anything, i do not care",
+        "current_training_recordings": 3,
+        "current_distinct_signers": 3,
+        "current_recordings_by_signer": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 0,
+          "5": 0
+        },
+        "missing_existing_training_signers": [
+          "4",
+          "5"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 1,
+          "at_least_5": 2
+        },
+        "recommended_priority": {
+          "tier": "P2 - medium",
+          "reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Three signers meet the proposed initial floor but not the proposed four-signer coverage target."
+      },
+      {
+        "sentence_class": "you need a medicine, take this one",
+        "current_training_recordings": 4,
+        "current_distinct_signers": 4,
+        "current_recordings_by_signer": {
+          "1": 0,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 1
+        },
+        "missing_existing_training_signers": [
+          "1"
+        ],
+        "additional_signer_diversity_needed": {
+          "at_least_3": 0,
+          "at_least_4": 0,
+          "at_least_5": 1
+        },
+        "recommended_priority": {
+          "tier": "P3 - coverage completion",
+          "reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target.",
+          "status": "PROPOSED"
+        },
+        "priority_reason": "Four signers are represented; one missing existing-signer cell remains for the proposed all-five target."
+      }
+    ],
+    "planning_gap_totals": {
+      "status": "PROPOSED signer-class placement counts, not unique people to recruit",
+      "additional_signer_class_placements_needed": {
+        "at_least_3": 10,
+        "at_least_4": 27,
+        "at_least_5": 57
+      },
+      "priority_tier_counts": {
+        "P0 - highest": 2,
+        "P1 - high": 6,
+        "P2 - medium": 9,
+        "P3 - coverage completion": 13,
+        "P4 - maintain / repeat": 41
+      }
+    },
+    "validation_coverage": {
+      "usable_signer_6_recordings": 61,
+      "covered_classes": 61,
+      "validation_only_classes": [],
+      "training_classes_without_validation_support": [
+        "are you hiding something",
+        "how are things",
+        "i am in dilemma what to do",
+        "i am sitting in the class",
+        "i like you i love you",
+        "i was stopped by some one",
+        "we are all with you",
+        "what have you planned for your career",
+        "which collegeschool are you from",
+        "you do anything, i do not care"
+      ]
+    }
+  },
+  "corrected_exp6b_context": {
+    "source": "Saved Experiment 6C.2 aggregate extracted from corrected Experiment 6B results.",
+    "pooled_25_run_metrics": {
+      "shared_correct": 250,
+      "shared_evaluation_slots": 1480,
+      "shared_accuracy": 0.1689,
+      "full_correct": 250,
+      "full_evaluation_slots": 1490,
+      "full_accuracy": 0.1678
+    },
+    "folds": {
+      "1": {
+        "outer_signer": "1",
+        "development_signers": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "development_classes_covered": 71,
+        "development_classes_missing": [],
+        "development_class_signer_support_histogram": {
+          "0": 0,
+          "1": 3,
+          "2": 10,
+          "3": 14,
+          "4": 44
+        },
+        "heldout_unique_clips": 57,
+        "heldout_unique_classes": 57,
+        "shared_heldout_unique_classes": 57,
+        "unseen_heldout_unique_classes": 0,
+        "unseen_heldout_classes": [],
+        "shared_heldout_unique_clips": 57,
+        "unseen_heldout_unique_clips": 0,
+        "saved_evaluation_slots_across_seeds": {
+          "heldout": 285,
+          "shared": 285,
+          "unseen": 0
+        },
+        "corrected_exp6b_aggregate": {
+          "run_count": 5,
+          "full_correct": 31,
+          "shared_correct": 31,
+          "unseen_correct": 0,
+          "full_accuracy_pooled": 0.1088,
+          "shared_accuracy_pooled": 0.1088,
+          "full_accuracy_seed_mean": 0.1088,
+          "full_accuracy_seed_sample_sd": 0.0337,
+          "shared_accuracy_seed_mean": 0.1088,
+          "shared_accuracy_seed_sample_sd": 0.0337,
+          "shared_active_macro_f1_seed_mean": 0.0751,
+          "shared_active_macro_f1_seed_sample_sd": 0.028
+        }
+      },
+      "2": {
+        "outer_signer": "2",
+        "development_signers": [
+          "1",
+          "3",
+          "4",
+          "5"
+        ],
+        "development_classes_covered": 69,
+        "development_classes_missing": [
+          "are you hiding something",
+          "what have you planned for your career"
+        ],
+        "development_class_signer_support_histogram": {
+          "0": 2,
+          "1": 3,
+          "2": 11,
+          "3": 10,
+          "4": 45
+        },
+        "heldout_unique_clips": 63,
+        "heldout_unique_classes": 63,
+        "shared_heldout_unique_classes": 61,
+        "unseen_heldout_unique_classes": 2,
+        "unseen_heldout_classes": [
+          "are you hiding something",
+          "what have you planned for your career"
+        ],
+        "shared_heldout_unique_clips": 61,
+        "unseen_heldout_unique_clips": 2,
+        "saved_evaluation_slots_across_seeds": {
+          "heldout": 315,
+          "shared": 305,
+          "unseen": 10
+        },
+        "corrected_exp6b_aggregate": {
+          "run_count": 5,
+          "full_correct": 29,
+          "shared_correct": 29,
+          "unseen_correct": 0,
+          "full_accuracy_pooled": 0.0921,
+          "shared_accuracy_pooled": 0.0951,
+          "full_accuracy_seed_mean": 0.0921,
+          "full_accuracy_seed_sample_sd": 0.0133,
+          "shared_accuracy_seed_mean": 0.0951,
+          "shared_accuracy_seed_sample_sd": 0.0137,
+          "shared_active_macro_f1_seed_mean": 0.0596,
+          "shared_active_macro_f1_seed_sample_sd": 0.0119
+        }
+      },
+      "3": {
+        "outer_signer": "3",
+        "development_signers": [
+          "1",
+          "2",
+          "4",
+          "5"
+        ],
+        "development_classes_covered": 71,
+        "development_classes_missing": [],
+        "development_class_signer_support_histogram": {
+          "0": 0,
+          "1": 6,
+          "2": 5,
+          "3": 18,
+          "4": 42
+        },
+        "heldout_unique_clips": 60,
+        "heldout_unique_classes": 60,
+        "shared_heldout_unique_classes": 60,
+        "unseen_heldout_unique_classes": 0,
+        "unseen_heldout_classes": [],
+        "shared_heldout_unique_clips": 60,
+        "unseen_heldout_unique_clips": 0,
+        "saved_evaluation_slots_across_seeds": {
+          "heldout": 300,
+          "shared": 300,
+          "unseen": 0
+        },
+        "corrected_exp6b_aggregate": {
+          "run_count": 5,
+          "full_correct": 69,
+          "shared_correct": 69,
+          "unseen_correct": 0,
+          "full_accuracy_pooled": 0.23,
+          "shared_accuracy_pooled": 0.23,
+          "full_accuracy_seed_mean": 0.23,
+          "full_accuracy_seed_sample_sd": 0.0967,
+          "shared_accuracy_seed_mean": 0.23,
+          "shared_accuracy_seed_sample_sd": 0.0967,
+          "shared_active_macro_f1_seed_mean": 0.1659,
+          "shared_active_macro_f1_seed_sample_sd": 0.0988
+        }
+      },
+      "4": {
+        "outer_signer": "4",
+        "development_signers": [
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "development_classes_covered": 71,
+        "development_classes_missing": [],
+        "development_class_signer_support_histogram": {
+          "0": 0,
+          "1": 3,
+          "2": 10,
+          "3": 15,
+          "4": 43
+        },
+        "heldout_unique_clips": 58,
+        "heldout_unique_classes": 58,
+        "shared_heldout_unique_classes": 58,
+        "unseen_heldout_unique_classes": 0,
+        "unseen_heldout_classes": [],
+        "shared_heldout_unique_clips": 58,
+        "unseen_heldout_unique_clips": 0,
+        "saved_evaluation_slots_across_seeds": {
+          "heldout": 290,
+          "shared": 290,
+          "unseen": 0
+        },
+        "corrected_exp6b_aggregate": {
+          "run_count": 5,
+          "full_correct": 71,
+          "shared_correct": 71,
+          "unseen_correct": 0,
+          "full_accuracy_pooled": 0.2448,
+          "shared_accuracy_pooled": 0.2448,
+          "full_accuracy_seed_mean": 0.2448,
+          "full_accuracy_seed_sample_sd": 0.0537,
+          "shared_accuracy_seed_mean": 0.2448,
+          "shared_accuracy_seed_sample_sd": 0.0537,
+          "shared_active_macro_f1_seed_mean": 0.1763,
+          "shared_active_macro_f1_seed_sample_sd": 0.0485
+        }
+      },
+      "5": {
+        "outer_signer": "5",
+        "development_signers": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "development_classes_covered": 71,
+        "development_classes_missing": [],
+        "development_class_signer_support_histogram": {
+          "0": 0,
+          "1": 5,
+          "2": 9,
+          "3": 13,
+          "4": 44
+        },
+        "heldout_unique_clips": 60,
+        "heldout_unique_classes": 60,
+        "shared_heldout_unique_classes": 60,
+        "unseen_heldout_unique_classes": 0,
+        "unseen_heldout_classes": [],
+        "shared_heldout_unique_clips": 60,
+        "unseen_heldout_unique_clips": 0,
+        "saved_evaluation_slots_across_seeds": {
+          "heldout": 300,
+          "shared": 300,
+          "unseen": 0
+        },
+        "corrected_exp6b_aggregate": {
+          "run_count": 5,
+          "full_correct": 50,
+          "shared_correct": 50,
+          "unseen_correct": 0,
+          "full_accuracy_pooled": 0.1667,
+          "shared_accuracy_pooled": 0.1667,
+          "full_accuracy_seed_mean": 0.1667,
+          "full_accuracy_seed_sample_sd": 0.0527,
+          "shared_accuracy_seed_mean": 0.1667,
+          "shared_accuracy_seed_sample_sd": 0.0527,
+          "shared_active_macro_f1_seed_mean": 0.1141,
+          "shared_active_macro_f1_seed_sample_sd": 0.0378
+        }
+      }
+    },
+    "interpretation": "Descriptive fold variation; not evidence that signer or class coverage caused the performance differences."
+  },
+  "planning_targets": {
+    "status": "PROPOSED project planning targets; not scientifically proven thresholds",
+    "minimum_distinct_training_signers_per_class": 3,
+    "preferred_distinct_training_signers_per_class": 4,
+    "aspirational_coverage_of_all_five_existing_training_signers": 5,
+    "target_recordings_per_signer_class_cell": 2,
+    "new_validation_signers": 2,
+    "new_external_evaluation_signers": 5,
+    "recordings_per_class_per_validation_or_evaluation_signer": 2,
+    "note": "Repeated recordings improve within-signer sampling but do not count as additional distinct signers. These values are planning choices for feasibility and should be reviewed with dataset owners and sign-language experts."
+  },
+  "collection_strategy": [
+    {
+      "status": "PROPOSED",
+      "topic": "Signer recruitment and class scheduling",
+      "recommendation": "Recruit new consenting signers beyond Signers 1-5, and collect multiple target classes from each participant using a balanced, randomized schedule. Where feasible, fill missing cells for existing signers as a separate task."
+    },
+    {
+      "status": "PROPOSED",
+      "topic": "Capture conditions",
+      "recommendation": "Use a documented baseline camera position, framing, resolution, and frame rate that keeps both hands and upper body visible. Introduce planned lighting and background variation across multiple signers rather than confounding each condition with a single signer."
+    },
+    {
+      "status": "PROPOSED",
+      "topic": "Natural signing variation",
+      "recommendation": "Collect independent natural takes with comfortable variation in pace and phrasing, and record take/session context. Avoid prompting artificial exaggeration or treating repeated takes as signer diversity."
+    },
+    {
+      "status": "PROPOSED",
+      "topic": "Quality control",
+      "recommendation": "Retain the existing QC baseline for the next collection wave, document every pass/fail reason, verify signer and sentence labels, review hand/pose coverage, and preserve excluded-record counts. Do not silently relax QC to meet quotas."
+    },
+    {
+      "status": "PROPOSED",
+      "topic": "Consent and privacy",
+      "recommendation": "Obtain explicit informed consent for capture, storage, research use, and retention; use pseudonymous signer IDs; restrict raw-video access; keep identity keys separate; and provide a documented withdrawal and deletion workflow."
+    },
+    {
+      "status": "PROPOSED",
+      "topic": "Metadata and duplicate prevention",
+      "recommendation": "Record canonical class ID and exact label, pseudonymous signer ID, consent attestation, session/take IDs, timestamp, device/camera setup, frame rate, resolution, capture conditions, take order, self-reported pace when feasible, QC metrics/reasons, and file checksum. Check IDs and hashes for exact duplicates and review suspected near-duplicates before assignment."
+    }
+  ],
+  "future_evaluation_design": {
+    "status": "PROPOSED protocol; do not use the prohibited existing partition",
+    "development": "Use only designated development signers for training and nested signer-level cross-validation; fit all learned preprocessing and selection within those folds.",
+    "validation": "Use at least two separate validation signers for predeclared model selection, with class support collected before tuning; freeze the pipeline after this stage.",
+    "external_evaluation": "Reserve at least five newly recruited, completely unseen signers and evaluate multiple recordings per class and signer. Keep them unavailable to collection decisions, model selection, and threshold tuning.",
+    "analysis_unit": "Report per-signer metrics and uncertainty across signers; clips and random seeds are not independent substitutes for signer-level replication.",
+    "class_vocabulary": "Collect every target evaluation class in the development vocabulary. Any class without development support must be declared unseen and reported separately."
+  },
+  "readiness_checklist": [
+    {
+      "status": "PROPOSED_TARGET",
+      "criterion": "Training signer coverage",
+      "threshold": "At least 3 distinct training signers per class; target 4, with all five existing signers as an aspirational coverage goal."
+    },
+    {
+      "status": "PROPOSED_TARGET",
+      "criterion": "Within-signer replication",
+      "threshold": "At least 2 independent usable takes per signer-class cell where feasible; these do not increase the distinct-signer count."
+    },
+    {
+      "status": "PROPOSED_TARGET",
+      "criterion": "Validation coverage",
+      "threshold": "At least 2 validation signers and 2 usable recordings per target class per signer, with no development/evaluation signer overlap."
+    },
+    {
+      "status": "PROPOSED_TARGET",
+      "criterion": "External evaluation",
+      "threshold": "At least 5 entirely unseen evaluation signers, each covering all target classes with repeated recordings where feasible."
+    },
+    {
+      "status": "PROPOSED_TARGET",
+      "criterion": "Recording quality and provenance",
+      "threshold": "Complete consent and metadata for every clip; pass documented QC or retain an explicit exclusion reason; unique clip/session IDs and duplicate checks."
+    },
+    {
+      "status": "PROPOSED_TARGET",
+      "criterion": "Split isolation and reproducibility",
+      "threshold": "Signer-disjoint, versioned split manifests; frozen class vocabulary; recorded code/config/data-manifest hashes; predeclared selection and reporting rules."
+    }
+  ],
+  "recommendations": [
+    {
+      "status": "PROPOSED",
+      "priority": 1,
+      "recommendation": "Resolve the two single-signer and six two-signer classes first, while ensuring new signers record across many classes."
+    },
+    {
+      "status": "PROPOSED",
+      "priority": 2,
+      "recommendation": "Recruit additional independent signers and fill signer-class coverage before adding many repeats to already covered cells."
+    },
+    {
+      "status": "PROPOSED",
+      "priority": 3,
+      "recommendation": "Collect repeated takes and sessions after signer coverage improves, to measure within-signer and capture-condition variation."
+    },
+    {
+      "status": "PROPOSED",
+      "priority": 4,
+      "recommendation": "Start the next model experiment only after coverage, consent, QC, duplicate checks, and signer-disjoint split manifests meet the readiness checklist."
+    }
+  ],
+  "limitations": [
+    "All current-data figures are inherited from the saved 6C.2 JSON; this analysis did not revisit raw metadata.",
+    "Coverage counts do not measure signing-style, demographic, regional, or within-signer diversity.",
+    "The five training signers and one validation signer provide limited independent signer-level evidence.",
+    "The proposed thresholds are operational planning targets, not validated minimums or guarantees of improved accuracy.",
+    "Additional recordings may fail to help if labels, capture quality, signer coverage, or split isolation are poor.",
+    "No model, checkpoint, feature array, prediction array, or prohibited partition was accessed."
+  ],
+  "verification": {
+    "source_class_rows": 71,
+    "source_signer_matrix_reconciled": true,
+    "all_class_recording_and_signer_counts_reconciled": true,
+    "all_planning_targets_and_recommendations_labelled_proposed": true,
+    "no_prohibited_data_or_model_access": true
+  }
+}
