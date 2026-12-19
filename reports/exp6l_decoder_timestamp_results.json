@@ -1,0 +1,1469 @@
+{
+  "experiment": "6L",
+  "title": "Isolated Video Timestamp Decoder Proof of Concept",
+  "research_only": true,
+  "created_at_utc": "2026-12-19T19:55:12.346618+00:00",
+  "runtime": {
+    "python_version": "3.12.10",
+    "python_implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pyav_version": "19.1.0",
+    "ffmpeg_library_versions": {
+      "libavutil": [
+        61,
+        19,
+        100
+      ],
+      "libavcodec": [
+        63,
+        24,
+        100
+      ],
+      "libavformat": [
+        63,
+        16,
+        100
+      ],
+      "libavdevice": [
+        63,
+        5,
+        100
+      ],
+      "libavfilter": [
+        12,
+        8,
+        100
+      ],
+      "libswscale": [
+        10,
+        5,
+        100
+      ],
+      "libswresample": [
+        7,
+        6,
+        100
+      ]
+    }
+  },
+  "generator": {
+    "api": "PyAV container mux/codec encode; no ffmpeg executable required",
+    "container": "matroska",
+    "codec": "ffv1",
+    "dimensions": [
+      64,
+      48
+    ],
+    "pixel_format": "gray",
+    "nominal_encoder_rate": "25",
+    "assigned_time_base": {
+      "numerator": 1,
+      "denominator": 1000
+    },
+    "frame_marker_method": "Each synthetic grayscale frame is filled with its 1-based sequence marker; decoded plane byte zero checks image/frame alignment.",
+    "generation_command": "<temporary-venv>\\Scripts\\python.exe scripts\\exp6l_decoder_timestamp_poc.py --results-json reports\\exp6l_decoder_timestamp_results.json",
+    "dependency_install_command": "<temporary-venv>\\Scripts\\python.exe -m pip install --only-binary=:all: av==19.1.0",
+    "fixture_generation_parameters": {
+      "constant_frame_rate_pts": [
+        0,
+        40,
+        80,
+        120,
+        160,
+        200,
+        240,
+        280,
+        320,
+        360
+      ],
+      "variable_frame_rate_pts": [
+        0,
+        40,
+        120,
+        160,
+        300,
+        340,
+        500,
+        700
+      ],
+      "irregular_gap_pts": [
+        0,
+        40,
+        80,
+        240,
+        280,
+        560
+      ],
+      "duplicate_pts": [
+        0,
+        40,
+        40,
+        80,
+        120
+      ],
+      "missing_pts": [
+        0,
+        40,
+        null,
+        120,
+        160
+      ],
+      "non_monotonic_pts": [
+        0,
+        80,
+        40,
+        120,
+        160
+      ],
+      "pts_units": "ticks",
+      "assigned_time_base_seconds_per_tick": "1/1000"
+    }
+  },
+  "scenarios": [
+    {
+      "name": "constant_frame_rate",
+      "description": "Ten frames with 40 ms PTS spacing.",
+      "file_name": "constant_frame_rate.mkv",
+      "generation": {
+        "container": "matroska",
+        "codec": "ffv1",
+        "dimensions": [
+          64,
+          48
+        ],
+        "pixel_format": "gray",
+        "nominal_encoder_rate": "25",
+        "time_base": {
+          "numerator": 1,
+          "denominator": 1000
+        },
+        "intended_frame_pts": [
+          0,
+          40,
+          80,
+          120,
+          160,
+          200,
+          240,
+          280,
+          320,
+          360
+        ],
+        "source_frame_markers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "generation_status": "created",
+      "file_created": true,
+      "file_size_bytes": 1456,
+      "decode": {
+        "stream": {
+          "codec": "ffv1",
+          "width": 64,
+          "height": 48,
+          "time_base": {
+            "numerator": 1,
+            "denominator": 1000
+          },
+          "start_time": 0,
+          "duration_ticks": null,
+          "duration_time_base": {
+            "numerator": 1,
+            "denominator": 1000
+          },
+          "declared_frame_count": 0,
+          "average_rate": "25",
+          "base_rate": "25",
+          "guessed_rate": "25"
+        },
+        "decoded_frame_count": 10,
+        "frames": [
+          {
+            "output_sequence_index": 0,
+            "frame_index_api": null,
+            "marker_value": 1,
+            "pts": 0,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.0,
+            "timestamp_exact": {
+              "numerator": 0,
+              "denominator": 1
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 1,
+            "frame_index_api": null,
+            "marker_value": 2,
+            "pts": 40,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.04,
+            "timestamp_exact": {
+              "numerator": 1,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 2,
+            "frame_index_api": null,
+            "marker_value": 3,
+            "pts": 80,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.08,
+            "timestamp_exact": {
+              "numerator": 2,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 3,
+            "frame_index_api": null,
+            "marker_value": 4,
+            "pts": 120,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.12,
+            "timestamp_exact": {
+              "numerator": 3,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 4,
+            "frame_index_api": null,
+            "marker_value": 5,
+            "pts": 160,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.16,
+            "timestamp_exact": {
+              "numerator": 4,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 5,
+            "frame_index_api": null,
+            "marker_value": 6,
+            "pts": 200,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.2,
+            "timestamp_exact": {
+              "numerator": 1,
+              "denominator": 5
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 6,
+            "frame_index_api": null,
+            "marker_value": 7,
+            "pts": 240,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.24,
+            "timestamp_exact": {
+              "numerator": 6,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 7,
+            "frame_index_api": null,
+            "marker_value": 8,
+            "pts": 280,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.28,
+            "timestamp_exact": {
+              "numerator": 7,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 8,
+            "frame_index_api": null,
+            "marker_value": 9,
+            "pts": 320,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.32,
+            "timestamp_exact": {
+              "numerator": 8,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 9,
+            "frame_index_api": null,
+            "marker_value": 10,
+            "pts": 360,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.36,
+            "timestamp_exact": {
+              "numerator": 9,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          }
+        ],
+        "decoded_pts": [
+          0,
+          40,
+          80,
+          120,
+          160,
+          200,
+          240,
+          280,
+          320,
+          360
+        ],
+        "decoded_timestamps_seconds": [
+          0.0,
+          0.04,
+          0.08,
+          0.12,
+          0.16,
+          0.2,
+          0.24,
+          0.28,
+          0.32,
+          0.36
+        ],
+        "timestamp_intervals": [
+          {
+            "from_output_index": 0,
+            "to_output_index": 1,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 1,
+            "to_output_index": 2,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 2,
+            "to_output_index": 3,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 3,
+            "to_output_index": 4,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 4,
+            "to_output_index": 5,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 5,
+            "to_output_index": 6,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 6,
+            "to_output_index": 7,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 7,
+            "to_output_index": 8,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 8,
+            "to_output_index": 9,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          }
+        ],
+        "missing_pts_output_indices": [],
+        "duplicate_timestamp_output_indices": [],
+        "non_monotonic_timestamp_output_indices": [],
+        "timestamps_strictly_increasing": true,
+        "frame_order_matches_markers": true,
+        "pts_match_intended_values": true,
+        "decode_error": null
+      }
+    },
+    {
+      "name": "variable_frame_rate",
+      "description": "Unequal PTS intervals encoded with a 1/1000 s time base.",
+      "file_name": "variable_frame_rate.mkv",
+      "generation": {
+        "container": "matroska",
+        "codec": "ffv1",
+        "dimensions": [
+          64,
+          48
+        ],
+        "pixel_format": "gray",
+        "nominal_encoder_rate": "25",
+        "time_base": {
+          "numerator": 1,
+          "denominator": 1000
+        },
+        "intended_frame_pts": [
+          0,
+          40,
+          120,
+          160,
+          300,
+          340,
+          500,
+          700
+        ],
+        "source_frame_markers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "generation_status": "created",
+      "file_created": true,
+      "file_size_bytes": 1282,
+      "decode": {
+        "stream": {
+          "codec": "ffv1",
+          "width": 64,
+          "height": 48,
+          "time_base": {
+            "numerator": 1,
+            "denominator": 1000
+          },
+          "start_time": 0,
+          "duration_ticks": null,
+          "duration_time_base": {
+            "numerator": 1,
+            "denominator": 1000
+          },
+          "declared_frame_count": 0,
+          "average_rate": "25",
+          "base_rate": "25",
+          "guessed_rate": "25"
+        },
+        "decoded_frame_count": 8,
+        "frames": [
+          {
+            "output_sequence_index": 0,
+            "frame_index_api": null,
+            "marker_value": 1,
+            "pts": 0,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.0,
+            "timestamp_exact": {
+              "numerator": 0,
+              "denominator": 1
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 1,
+            "frame_index_api": null,
+            "marker_value": 2,
+            "pts": 40,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.04,
+            "timestamp_exact": {
+              "numerator": 1,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 2,
+            "frame_index_api": null,
+            "marker_value": 3,
+            "pts": 120,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.12,
+            "timestamp_exact": {
+              "numerator": 3,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 3,
+            "frame_index_api": null,
+            "marker_value": 4,
+            "pts": 160,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.16,
+            "timestamp_exact": {
+              "numerator": 4,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 4,
+            "frame_index_api": null,
+            "marker_value": 5,
+            "pts": 300,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.3,
+            "timestamp_exact": {
+              "numerator": 3,
+              "denominator": 10
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 5,
+            "frame_index_api": null,
+            "marker_value": 6,
+            "pts": 340,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.34,
+            "timestamp_exact": {
+              "numerator": 17,
+              "denominator": 50
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 6,
+            "frame_index_api": null,
+            "marker_value": 7,
+            "pts": 500,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.5,
+            "timestamp_exact": {
+              "numerator": 1,
+              "denominator": 2
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 7,
+            "frame_index_api": null,
+            "marker_value": 8,
+            "pts": 700,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.7,
+            "timestamp_exact": {
+              "numerator": 7,
+              "denominator": 10
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          }
+        ],
+        "decoded_pts": [
+          0,
+          40,
+          120,
+          160,
+          300,
+          340,
+          500,
+          700
+        ],
+        "decoded_timestamps_seconds": [
+          0.0,
+          0.04,
+          0.12,
+          0.16,
+          0.3,
+          0.34,
+          0.5,
+          0.7
+        ],
+        "timestamp_intervals": [
+          {
+            "from_output_index": 0,
+            "to_output_index": 1,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 1,
+            "to_output_index": 2,
+            "seconds_exact": {
+              "numerator": 2,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 2,
+            "to_output_index": 3,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 3,
+            "to_output_index": 4,
+            "seconds_exact": {
+              "numerator": 7,
+              "denominator": 50
+            }
+          },
+          {
+            "from_output_index": 4,
+            "to_output_index": 5,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 5,
+            "to_output_index": 6,
+            "seconds_exact": {
+              "numerator": 4,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 6,
+            "to_output_index": 7,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 5
+            }
+          }
+        ],
+        "missing_pts_output_indices": [],
+        "duplicate_timestamp_output_indices": [],
+        "non_monotonic_timestamp_output_indices": [],
+        "timestamps_strictly_increasing": true,
+        "frame_order_matches_markers": true,
+        "pts_match_intended_values": true,
+        "decode_error": null
+      }
+    },
+    {
+      "name": "irregular_gaps",
+      "description": "Continuous decoded frame markers with deliberately large PTS gaps.",
+      "file_name": "irregular_gaps.mkv",
+      "generation": {
+        "container": "matroska",
+        "codec": "ffv1",
+        "dimensions": [
+          64,
+          48
+        ],
+        "pixel_format": "gray",
+        "nominal_encoder_rate": "25",
+        "time_base": {
+          "numerator": 1,
+          "denominator": 1000
+        },
+        "intended_frame_pts": [
+          0,
+          40,
+          80,
+          240,
+          280,
+          560
+        ],
+        "source_frame_markers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "generation_status": "created",
+      "file_created": true,
+      "file_size_bytes": 1108,
+      "decode": {
+        "stream": {
+          "codec": "ffv1",
+          "width": 64,
+          "height": 48,
+          "time_base": {
+            "numerator": 1,
+            "denominator": 1000
+          },
+          "start_time": 0,
+          "duration_ticks": null,
+          "duration_time_base": {
+            "numerator": 1,
+            "denominator": 1000
+          },
+          "declared_frame_count": 0,
+          "average_rate": "25",
+          "base_rate": "25",
+          "guessed_rate": "25"
+        },
+        "decoded_frame_count": 6,
+        "frames": [
+          {
+            "output_sequence_index": 0,
+            "frame_index_api": null,
+            "marker_value": 1,
+            "pts": 0,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.0,
+            "timestamp_exact": {
+              "numerator": 0,
+              "denominator": 1
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 1,
+            "frame_index_api": null,
+            "marker_value": 2,
+            "pts": 40,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.04,
+            "timestamp_exact": {
+              "numerator": 1,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 2,
+            "frame_index_api": null,
+            "marker_value": 3,
+            "pts": 80,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.08,
+            "timestamp_exact": {
+              "numerator": 2,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 3,
+            "frame_index_api": null,
+            "marker_value": 4,
+            "pts": 240,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.24,
+            "timestamp_exact": {
+              "numerator": 6,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 4,
+            "frame_index_api": null,
+            "marker_value": 5,
+            "pts": 280,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.28,
+            "timestamp_exact": {
+              "numerator": 7,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 5,
+            "frame_index_api": null,
+            "marker_value": 6,
+            "pts": 560,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.56,
+            "timestamp_exact": {
+              "numerator": 14,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          }
+        ],
+        "decoded_pts": [
+          0,
+          40,
+          80,
+          240,
+          280,
+          560
+        ],
+        "decoded_timestamps_seconds": [
+          0.0,
+          0.04,
+          0.08,
+          0.24,
+          0.28,
+          0.56
+        ],
+        "timestamp_intervals": [
+          {
+            "from_output_index": 0,
+            "to_output_index": 1,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 1,
+            "to_output_index": 2,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 2,
+            "to_output_index": 3,
+            "seconds_exact": {
+              "numerator": 4,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 3,
+            "to_output_index": 4,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 4,
+            "to_output_index": 5,
+            "seconds_exact": {
+              "numerator": 7,
+              "denominator": 25
+            }
+          }
+        ],
+        "missing_pts_output_indices": [],
+        "duplicate_timestamp_output_indices": [],
+        "non_monotonic_timestamp_output_indices": [],
+        "timestamps_strictly_increasing": true,
+        "frame_order_matches_markers": true,
+        "pts_match_intended_values": true,
+        "decode_error": null
+      }
+    },
+    {
+      "name": "duplicate_pts",
+      "description": "Timestamp edge-case fixture.",
+      "file_name": "duplicate_pts.mkv",
+      "generation": {
+        "container": "matroska",
+        "codec": "ffv1",
+        "dimensions": [
+          64,
+          48
+        ],
+        "pixel_format": "gray",
+        "nominal_encoder_rate": "25",
+        "time_base": {
+          "numerator": 1,
+          "denominator": 1000
+        },
+        "intended_frame_pts": [
+          0,
+          40,
+          40,
+          80,
+          120
+        ],
+        "source_frame_markers": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "generation_status": "created",
+      "file_created": true,
+      "file_size_bytes": 1021,
+      "decode": {
+        "stream": {
+          "codec": "ffv1",
+          "width": 64,
+          "height": 48,
+          "time_base": {
+            "numerator": 1,
+            "denominator": 1000
+          },
+          "start_time": 0,
+          "duration_ticks": null,
+          "duration_time_base": {
+            "numerator": 1,
+            "denominator": 1000
+          },
+          "declared_frame_count": 0,
+          "average_rate": "25",
+          "base_rate": "25",
+          "guessed_rate": "25"
+        },
+        "decoded_frame_count": 5,
+        "frames": [
+          {
+            "output_sequence_index": 0,
+            "frame_index_api": null,
+            "marker_value": 1,
+            "pts": 0,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.0,
+            "timestamp_exact": {
+              "numerator": 0,
+              "denominator": 1
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 1,
+            "frame_index_api": null,
+            "marker_value": 2,
+            "pts": 40,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.04,
+            "timestamp_exact": {
+              "numerator": 1,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 2,
+            "frame_index_api": null,
+            "marker_value": 3,
+            "pts": 40,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.04,
+            "timestamp_exact": {
+              "numerator": 1,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 3,
+            "frame_index_api": null,
+            "marker_value": 4,
+            "pts": 80,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.08,
+            "timestamp_exact": {
+              "numerator": 2,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          },
+          {
+            "output_sequence_index": 4,
+            "frame_index_api": null,
+            "marker_value": 5,
+            "pts": 120,
+            "time_base": {
+              "numerator": 1,
+              "denominator": 1000
+            },
+            "timestamp_seconds": 0.12,
+            "timestamp_exact": {
+              "numerator": 3,
+              "denominator": 25
+            },
+            "duration_ticks": 40,
+            "duration_seconds": 0.04,
+            "is_corrupt": false
+          }
+        ],
+        "decoded_pts": [
+          0,
+          40,
+          40,
+          80,
+          120
+        ],
+        "decoded_timestamps_seconds": [
+          0.0,
+          0.04,
+          0.04,
+          0.08,
+          0.12
+        ],
+        "timestamp_intervals": [
+          {
+            "from_output_index": 0,
+            "to_output_index": 1,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 1,
+            "to_output_index": 2,
+            "seconds_exact": {
+              "numerator": 0,
+              "denominator": 1
+            }
+          },
+          {
+            "from_output_index": 2,
+            "to_output_index": 3,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          },
+          {
+            "from_output_index": 3,
+            "to_output_index": 4,
+            "seconds_exact": {
+              "numerator": 1,
+              "denominator": 25
+            }
+          }
+        ],
+        "missing_pts_output_indices": [],
+        "duplicate_timestamp_output_indices": [
+          2
+        ],
+        "non_monotonic_timestamp_output_indices": [],
+        "timestamps_strictly_increasing": false,
+        "frame_order_matches_markers": true,
+        "pts_match_intended_values": true,
+        "decode_error": null
+      }
+    },
+    {
+      "name": "missing_pts",
+      "description": "Timestamp edge-case fixture.",
+      "file_name": "missing_pts.mkv",
+      "generation": {
+        "container": "matroska",
+        "codec": "ffv1",
+        "dimensions": [
+          64,
+          48
+        ],
+        "pixel_format": "gray",
+        "nominal_encoder_rate": "25",
+        "time_base": {
+          "numerator": 1,
+          "denominator": 1000
+        },
+        "intended_frame_pts": [
+          0,
+          40,
+          null,
+          120,
+          160
+        ],
+        "source_frame_markers": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "generation_status": "rejected_or_failed",
+      "generation_error": {
+        "type": "ArgumentError",
+        "message": "Temporary media path omitted; the decoder or muxer reported an error.",
+        "errno": 22,
+        "stage": "mux_frame_2"
+      },
+      "file_created": true
+    },
+    {
+      "name": "non_monotonic_pts",
+      "description": "Timestamp edge-case fixture.",
+      "file_name": "non_monotonic_pts.mkv",
+      "generation": {
+        "container": "matroska",
+        "codec": "ffv1",
+        "dimensions": [
+          64,
+          48
+        ],
+        "pixel_format": "gray",
+        "nominal_encoder_rate": "25",
+        "time_base": {
+          "numerator": 1,
+          "denominator": 1000
+        },
+        "intended_frame_pts": [
+          0,
+          80,
+          40,
+          120,
+          160
+        ],
+        "source_frame_markers": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "generation_status": "rejected_or_failed",
+      "generation_error": {
+        "type": "ArgumentError",
+        "message": "Temporary media path omitted; the decoder or muxer reported an error.",
+        "errno": 22,
+        "stage": "mux_frame_2"
+      },
+      "file_created": true
+    }
+  ],
+  "truncated_decode_scenario": {
+    "name": "truncated_decode",
+    "description": "A synthetic CFR file truncated to 60% of its encoded byte length; this probes partial decode behavior, not a specific corruption mode.",
+    "original_file_size_bytes": 1456,
+    "truncated_file_size_bytes": 873,
+    "expected_original_frame_count": 10,
+    "decode": {
+      "stream": {
+        "codec": "ffv1",
+        "width": 64,
+        "height": 48,
+        "time_base": {
+          "numerator": 1,
+          "denominator": 1000
+        },
+        "start_time": 0,
+        "duration_ticks": null,
+        "duration_time_base": {
+          "numerator": 1,
+          "denominator": 1000
+        },
+        "declared_frame_count": 0,
+        "average_rate": "25",
+        "base_rate": "25",
+        "guessed_rate": "25"
+      },
+      "decoded_frame_count": 3,
+      "frames": [
+        {
+          "output_sequence_index": 0,
+          "frame_index_api": null,
+          "marker_value": 1,
+          "pts": 0,
+          "time_base": {
+            "numerator": 1,
+            "denominator": 1000
+          },
+          "timestamp_seconds": 0.0,
+          "timestamp_exact": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "duration_ticks": 40,
+          "duration_seconds": 0.04,
+          "is_corrupt": false
+        },
+        {
+          "output_sequence_index": 1,
+          "frame_index_api": null,
+          "marker_value": 2,
+          "pts": 40,
+          "time_base": {
+            "numerator": 1,
+            "denominator": 1000
+          },
+          "timestamp_seconds": 0.04,
+          "timestamp_exact": {
+            "numerator": 1,
+            "denominator": 25
+          },
+          "duration_ticks": 40,
+          "duration_seconds": 0.04,
+          "is_corrupt": false
+        },
+        {
+          "output_sequence_index": 2,
+          "frame_index_api": null,
+          "marker_value": 3,
+          "pts": 80,
+          "time_base": {
+            "numerator": 1,
+            "denominator": 1000
+          },
+          "timestamp_seconds": 0.08,
+          "timestamp_exact": {
+            "numerator": 2,
+            "denominator": 25
+          },
+          "duration_ticks": 40,
+          "duration_seconds": 0.04,
+          "is_corrupt": false
+        }
+      ],
+      "decoded_pts": [
+        0,
+        40,
+        80
+      ],
+      "decoded_timestamps_seconds": [
+        0.0,
+        0.04,
+        0.08
+      ],
+      "timestamp_intervals": [
+        {
+          "from_output_index": 0,
+          "to_output_index": 1,
+          "seconds_exact": {
+            "numerator": 1,
+            "denominator": 25
+          }
+        },
+        {
+          "from_output_index": 1,
+          "to_output_index": 2,
+          "seconds_exact": {
+            "numerator": 1,
+            "denominator": 25
+          }
+        }
+      ],
+      "missing_pts_output_indices": [],
+      "duplicate_timestamp_output_indices": [],
+      "non_monotonic_timestamp_output_indices": [],
+      "timestamps_strictly_increasing": true,
+      "frame_order_matches_markers": true,
+      "pts_match_intended_values": false,
+      "decode_error": null
+    },
+    "fewer_frames_than_original": true
+  },
+  "conclusions": {
+    "usable_pts_on_generated_cfr_vfr_and_irregular_fixtures": true,
+    "frame_to_timestamp_alignment_verified": true,
+    "nonuniform_intervals_recovered": true,
+    "duplicate_pts_preserved_and_detectable": true,
+    "missing_pts_decoder_behavior": {
+      "status": "not_tested",
+      "reason": "The FFV1/Matroska fixture could not be generated with a missing PTS; muxing rejected frame output index 2.",
+      "generation_error": {
+        "type": "ArgumentError",
+        "message": "Temporary media path omitted; the decoder or muxer reported an error.",
+        "errno": 22,
+        "stage": "mux_frame_2"
+      }
+    },
+    "non_monotonic_pts_decoder_behavior": {
+      "status": "not_tested",
+      "reason": "The FFV1/Matroska fixture could not be generated with decreasing PTS; muxing rejected frame output index 2.",
+      "generation_error": {
+        "type": "ArgumentError",
+        "message": "Temporary media path omitted; the decoder or muxer reported an error.",
+        "errno": 22,
+        "stage": "mux_frame_2"
+      }
+    },
+    "truncated_file_behavior": {
+      "decoded_fewer_frames_than_original": true,
+      "decoder_exception": null
+    },
+    "suitable_for_controlled_preprocessing_prototype": true,
+    "production_adoption_recommended": false
+  },
+  "scope_checks": {
+    "synthetic_videos_only": true,
+    "videos_created_in_system_temp_outside_project": true,
+    "temporary_video_files_removed_after_run": true,
+    "active_project_environment_modified": false,
+    "project_dependencies_modified": false,
+    "signbridge_dataset_accessed": false,
+    "training_or_inference_run": false,
+    "checkpoint_loaded": false,
+    "experiment_6f_accessed_or_interfered_with": false
+  },
+  "limitations": [
+    "Synthetic encoded PTS values test this codec/container path, not every video backend or source format.",
+    "Presentation timestamps do not prove camera acquisition timing.",
+    "The container/encoder may reject, normalize, or omit deliberately invalid PTS; generation status is reported separately from decoded output.",
+    "A truncated file may yield partial frames without a decoder exception; count and error status are reported independently.",
+    "No CPU benchmark or production-data validation was performed."
+  ]
+}
