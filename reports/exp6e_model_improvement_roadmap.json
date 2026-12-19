@@ -1,0 +1,900 @@
+{
+  "experiment": "6E",
+  "title": "Model Improvement Research and Architecture Roadmap",
+  "status": "read_only_research_and_planning",
+  "scope": {
+    "task": "71-class sentence-level Indian Sign Language classification",
+    "permitted_evidence": [
+      "Source code",
+      "Existing documentation and experiment reports",
+      "Saved Experiment 6B, 6C, and 6D results",
+      "Training metadata for Signers 1-5 and validation metadata for Signer 6 as summarized by prior investigations"
+    ],
+    "prohibited_actions": [
+      "Accessing Signer 7 or the test partition",
+      "Loading feature or prediction arrays",
+      "Loading models or checkpoints",
+      "Training or inference",
+      "Changing model, preprocessing, augmentation defaults, datasets, or prior experiment files"
+    ],
+    "actions_performed": {
+      "source_inspection": true,
+      "saved_report_and_json_inspection": true,
+      "external_bibliographic_metadata_verification": true,
+      "training": false,
+      "inference": false,
+      "model_or_checkpoint_loading": false,
+      "feature_or_prediction_array_loading": false,
+      "signer_7_or_test_partition_access": false,
+      "existing_project_files_modified": false
+    }
+  },
+  "project_context": {
+    "input_shape": [
+      "T",
+      229
+    ],
+    "input_blocks": [
+      {
+        "name": "left_hand",
+        "indices_inclusive": [
+          0,
+          62
+        ],
+        "dimensions": 63,
+        "description": "21 landmarks by x, y, z"
+      },
+      {
+        "name": "right_hand",
+        "indices_inclusive": [
+          63,
+          125
+        ],
+        "dimensions": 63,
+        "description": "21 landmarks by x, y, z"
+      },
+      {
+        "name": "pose",
+        "indices_inclusive": [
+          126,
+          224
+        ],
+        "dimensions": 99,
+        "description": "33 landmarks by x, y, z"
+      },
+      {
+        "name": "indicators",
+        "indices_inclusive": [
+          225,
+          228
+        ],
+        "dimensions": 4,
+        "description": "m_left, m_right, m_pose, m_norm"
+      }
+    ],
+    "active_baseline": {
+      "encoder": "one-layer bidirectional GRU",
+      "hidden_size_per_direction": 128,
+      "frame_output_dimension": 256,
+      "pooling": "valid-length masked mean",
+      "classifier": "dropout and multilayer projection to 71 class logits"
+    },
+    "training_config_nuance": "TrainingConfig defaults to endpoint pooling and dropout 0.2; Experiment 3A/6B mean-pooling runs set their active experiment configuration explicitly."
+  },
+  "architecture_audit": {
+    "verified_findings": [
+      {
+        "finding": "229D input is assembled as left hand, right hand, pose, then four indicators.",
+        "evidence": "preprocess_isl_csltr.py assemble_topology_vector and indicator assembly",
+        "source": "../scripts/preprocess_isl_csltr.py",
+        "lines": [
+          289,
+          311,
+          544
+        ]
+      },
+      {
+        "finding": "Torso normalization uses shoulder center/distance when valid, then has hip, temporal, and frame-center fallback paths. Fallback paths mark m_norm invalid.",
+        "evidence": "compute_normalization_anchor",
+        "source": "../scripts/preprocess_isl_csltr.py",
+        "lines": [
+          201,
+          238
+        ]
+      },
+      {
+        "finding": "Coordinates are centered/scaled in x/y; pose and hand z are scaled but not centered, with hand z described as wrist-relative. Missing landmark arrays are zero-filled.",
+        "evidence": "normalize_coordinates",
+        "source": "../scripts/preprocess_isl_csltr.py",
+        "lines": [
+          242,
+          280
+        ]
+      },
+      {
+        "finding": "The model projects 229D frames to 128D, then applies a one-layer bidirectional GRU and produces 256D frame outputs.",
+        "evidence": "SignBridgeGRUClassifier initialization",
+        "source": "../backend/app/ml/models/gru_classifier.py",
+        "lines": [
+          81,
+          104
+        ]
+      },
+      {
+        "finding": "Variable-length sequences are packed; mean pooling excludes padded timesteps using lengths but retains genuine valid frames even when hand indicators are absent.",
+        "evidence": "forward packing and mean-pooling branch",
+        "source": "../backend/app/ml/models/gru_classifier.py",
+        "lines": [
+          130,
+          180
+        ]
+      },
+      {
+        "finding": "The collator returns a separate presence mask, but current train/evaluate calls pass only features and lengths to the model.",
+        "evidence": "SequenceBatchCollator and training/evaluation call sites",
+        "source": "../backend/app/ml/collate.py",
+        "lines": [
+          45,
+          85
+        ]
+      },
+      {
+        "finding": "Standard training uses unweighted CrossEntropyLoss and AdamW, and checkpoints on validation macro-F1 with early stopping.",
+        "evidence": "train loop and checkpoint logic",
+        "source": "../backend/app/ml/training/train.py",
+        "lines": [
+          201,
+          305
+        ]
+      },
+      {
+        "finding": "Spatial and temporal augmentation configs default to disabled. Spatial jitter guards modalities by presence/normalization indicators; temporal speed scaling selects whole frames in chronological order.",
+        "evidence": "augmentation config and implementations",
+        "sources": [
+          "../backend/app/ml/augmentation/config.py",
+          "../backend/app/ml/augmentation/spatial.py",
+          "../backend/app/ml/augmentation/temporal.py"
+        ]
+      }
+    ],
+    "reasoned_hypotheses": [
+      "Uniform averaging of contextual hidden states may dilute brief discriminative events or phase-specific evidence; this is not established as a cause of errors.",
+      "Pose feature count or measured scale differences may influence learning; there is no block ablation establishing dominance.",
+      "A larger or more complex encoder may overfit with only 298 training recordings and five training signers; this is a risk prediction, not a measured architecture-specific result.",
+      "The 6B score cannot attribute poor performance to the representation, model, missingness, class coverage, or optimization individually."
+    ],
+    "source_references": [
+      "../backend/app/ml/models/gru_classifier.py",
+      "../backend/app/ml/collate.py",
+      "../backend/app/ml/dataset.py",
+      "../backend/app/ml/training/config.py",
+      "../backend/app/ml/training/train.py",
+      "../backend/app/ml/training/evaluate.py",
+      "../backend/app/ml/augmentation/config.py",
+      "../backend/app/ml/augmentation/spatial.py",
+      "../backend/app/ml/augmentation/temporal.py",
+      "../scripts/preprocess_isl_csltr.py"
+    ]
+  },
+  "historical_results": [
+    {
+      "experiment": "Exp 1",
+      "description": "Mean pooling, dropout 0.2, single Signer 6 validation run",
+      "accuracy": 0.5246,
+      "correct": 32,
+      "total": 61,
+      "global_71_class_macro_f1": 0.3751,
+      "active_class_macro_f1": 0.4366,
+      "source": "../reports/mean_pooling_experiment_results.json"
+    },
+    {
+      "experiment": "Exp 2",
+      "description": "Attention pooling, single Signer 6 validation run",
+      "accuracy": 0.4918,
+      "correct": 30,
+      "total": 61,
+      "global_71_class_macro_f1": 0.3545,
+      "active_class_macro_f1": 0.4126,
+      "source": "../reports/attention_pooling_experiment_results.json",
+      "interpretation_limit": "Single signer; does not establish attention is generally inferior."
+    },
+    {
+      "experiment": "Exp 3A",
+      "description": "Mean pooling, dropout 0.4, single seed in the original comparison",
+      "accuracy": 0.5246,
+      "correct": 32,
+      "total": 61,
+      "global_71_class_macro_f1": 0.3826,
+      "active_class_macro_f1": 0.4454,
+      "source": "../reports/combined_augmentation_results.json"
+    },
+    {
+      "experiment": "Exp 4A",
+      "description": "Spatial coordinate jitter, seed 42",
+      "accuracy": 0.5246,
+      "correct": 32,
+      "total": 61,
+      "global_71_class_macro_f1": 0.385,
+      "active_class_macro_f1": 0.4481,
+      "source": "../reports/spatial_augmentation_results.json"
+    },
+    {
+      "experiment": "Exp 4B",
+      "description": "Temporal speed scaling, seed 42",
+      "accuracy": 0.541,
+      "correct": 33,
+      "total": 61,
+      "global_71_class_macro_f1": 0.392,
+      "active_class_macro_f1": 0.4563,
+      "source": "../reports/temporal_speed_scaling_results.json",
+      "interpretation_limit": "One additional correct validation clip; a single-seed result."
+    },
+    {
+      "experiment": "Exp 4C",
+      "description": "Combined spatial and temporal augmentation, seed 42",
+      "accuracy": 0.5246,
+      "correct": 32,
+      "total": 61,
+      "global_71_class_macro_f1": 0.3826,
+      "active_class_macro_f1": 0.4454,
+      "changed_predictions_vs_exp3a": 0,
+      "source": "../reports/combined_augmentation_results.json"
+    },
+    {
+      "experiment": "Exp 5C baseline",
+      "description": "Five-seed mean of baseline runs on Signer 6",
+      "accuracy_mean": 0.5476,
+      "accuracy_sample_sd": 0.022,
+      "global_71_class_macro_f1_mean": 0.4124,
+      "global_71_class_macro_f1_sample_sd": 0.0215,
+      "active_class_macro_f1_mean": 0.4801,
+      "active_class_macro_f1_sample_sd": 0.025,
+      "source": "../docs/exp5c-matched-multiseed-baseline-report.md"
+    },
+    {
+      "experiment": "Exp 5B temporal",
+      "description": "Five-seed mean of temporal speed scaling runs on Signer 6",
+      "accuracy_mean": 0.5148,
+      "accuracy_sample_sd": 0.0692,
+      "global_71_class_macro_f1_mean": 0.3755,
+      "global_71_class_macro_f1_sample_sd": 0.0612,
+      "active_class_macro_f1_mean": 0.4371,
+      "active_class_macro_f1_sample_sd": 0.0713,
+      "source": "../docs/exp5b-multi-seed-robustness-report.md"
+    }
+  ],
+  "corrected_exp6b_baseline": {
+    "outer_runs": 25,
+    "inner_runs": 100,
+    "training_signers": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "pooled_shared_correct": 250,
+    "pooled_shared_samples": 1480,
+    "pooled_shared_accuracy": 0.1689,
+    "pooled_full_correct": 250,
+    "pooled_full_samples": 1490,
+    "pooled_full_accuracy": 0.1678,
+    "source": "../reports/exp6b_corrected_loso_results.json",
+    "protocol_source": "../docs/exp6b-corrected-cross-signer-report.md",
+    "interpretation_limit": "Stronger cross-signer reference than single-signer validation, but only five held-out training-signer identities; not population-wide evidence."
+  },
+  "data_constraints": {
+    "training_recordings": 298,
+    "training_frames": 26775,
+    "training_classes": 71,
+    "training_signers": 5,
+    "validation_recordings": 61,
+    "validation_signer_count": 1,
+    "class_signer_coverage_histogram": {
+      "one_signer": 2,
+      "two_signers": 6,
+      "three_signers": 9,
+      "four_signers": 13,
+      "five_signers": 41
+    },
+    "classes_with_exactly_two_or_three_signers": 15,
+    "classes_with_at_most_three_signers": 17,
+    "represented_signer_class_cells_max_recordings": 1,
+    "sources": [
+      "../reports/exp6c2_signer_class_coverage.json",
+      "../reports/exp6d_data_sufficiency_and_collection_strategy.json"
+    ],
+    "interpretation_limit": "Coverage facts do not prove that imbalance caused low 6B performance."
+  },
+  "saved_6d_count_discrepancy": {
+    "discrepancy": "The 6D executive text says 17 classes have only two or three signers, while its listed class set and structured 6C.2/6D coverage histogram show 6 + 9 = 15 classes with exactly two or three signers. The number 17 is the count with at most three signers, including two classes with one signer.",
+    "handling": "Disclosed here; prior files were not edited. Structured counts are used.",
+    "sources": [
+      "../docs/exp6d-data-sufficiency-and-collection-strategy.md",
+      "../reports/exp6c2_signer_class_coverage.json",
+      "../reports/exp6d_data_sufficiency_and_collection_strategy.json"
+    ]
+  },
+  "architecture_comparison": [
+    {
+      "architecture": "Bi-LSTM",
+      "main_principle": "Bidirectional LSTM cell state and gates encode ordered frame context.",
+      "strengths": "Controlled recurrent-cell alternative; cell state may preserve longer dependencies.",
+      "limitations": "More gate transforms and likely higher same-width recurrent cost than GRU; benefit is unknown.",
+      "data_requirements": "Same limited signer diversity; more capacity may increase overfit risk.",
+      "cpu_training_feasibility": "Likely feasible at this scale; runtime not benchmarked.",
+      "implementation_complexity": "Low to medium.",
+      "suitability_for_71_class_task": "Plausible but untested.",
+      "main_scientific_risk": "Capacity may be confused with cell-type benefit.",
+      "recommended_priority": "Later, after pooling comparison."
+    },
+    {
+      "architecture": "Temporal convolutional network",
+      "main_principle": "Temporal convolutions, often dilated and residual, capture local-to-long-range sequence patterns.",
+      "strengths": "Parallel over timesteps and controllable receptive field.",
+      "limitations": "Needs explicit receptive-field and variable-length/padding design.",
+      "data_requirements": "More independent signers would improve confidence in generalization comparisons.",
+      "cpu_training_feasibility": "Likely feasible at modest channel widths; not benchmarked.",
+      "implementation_complexity": "Medium.",
+      "suitability_for_71_class_task": "Plausible for sequence classification, untested on SignBridge.",
+      "main_scientific_risk": "Receptive field, width, and padding choices confound interpretation.",
+      "recommended_priority": "Medium after simple controls and coverage review."
+    },
+    {
+      "architecture": "Transformer encoder",
+      "main_principle": "Self-attention relates frame representations with positional information.",
+      "strengths": "Flexible long-range interaction and parallel sequence processing.",
+      "limitations": "Requires position encodings and padding masks; attention cost is quadratic in sequence length.",
+      "data_requirements": "298 clips and five training signers create substantial overfitting risk for a high-capacity design.",
+      "cpu_training_feasibility": "Compact design technically feasible; runtime unbenchmarked.",
+      "implementation_complexity": "Medium to high.",
+      "suitability_for_71_class_task": "Possible but not a first-line choice.",
+      "main_scientific_risk": "Overfitting and uncertain estimates across only five signer folds.",
+      "recommended_priority": "Defer."
+    },
+    {
+      "architecture": "Landmark graph network",
+      "main_principle": "Spatial message passing over a 75-node hand/pose graph, optionally combined with temporal graph processing.",
+      "strengths": "Can encode anatomical adjacency explicitly rather than relying on flattened channel order.",
+      "limitations": "Requires topology, hand-pose links, missingness strategy, and possibly preprocessing changes.",
+      "data_requirements": "Current sample/signer count is weak for comparing graph choices.",
+      "cpu_training_feasibility": "A compact model is likely feasible; not benchmarked.",
+      "implementation_complexity": "High.",
+      "suitability_for_71_class_task": "Plausible if topology is validated.",
+      "main_scientific_risk": "Graph design adds choices and may not address limited coverage.",
+      "recommended_priority": "Defer until coverage and representation audit."
+    },
+    {
+      "architecture": "Attention-pooled Bi-GRU",
+      "main_principle": "A learned scalar score weights valid contextual GRU outputs before classification.",
+      "strengths": "Already implemented; can isolate pooling with minimal code changes.",
+      "limitations": "Historical Signer 6 attention result is below mean pooling; weights may be unstable.",
+      "data_requirements": "Existing data can support a screening nested comparison, not broad population claims.",
+      "cpu_training_feasibility": "Close to existing Bi-GRU; scorer adds little computational cost.",
+      "implementation_complexity": "Low.",
+      "suitability_for_71_class_task": "Best immediate controlled candidate, not an expected winner.",
+      "main_scientific_risk": "Overinterpreting one signer, one attention map, or seed variation.",
+      "recommended_priority": "First."
+    }
+  ],
+  "cross_signer_strategies": [
+    {
+      "approach": "Increase signer diversity and repeated recordings",
+      "problem": "Limited independent signing styles and one recording per represented signer-class cell.",
+      "why_it_may_help": "Adds independent examples of signer-specific variation.",
+      "drawbacks": "Recruitment, consent, annotation, and QC cost; more data do not guarantee improved performance.",
+      "current_data_sufficiency": "Insufficient to establish population-level benefit; new signers are needed for stronger evaluation.",
+      "evaluation": "Reserve entire signers and report repeated signer-level performance and class coverage."
+    },
+    {
+      "approach": "Spatial normalization audit",
+      "problem": "Torso centering handles translation/scale but not all viewpoint, rotation, or depth-origin variation.",
+      "why_it_may_help": "A controlled normalization could reduce nuisance variation.",
+      "drawbacks": "Could remove meaningful signing location or direction cues.",
+      "current_data_sufficiency": "Supports a nested screening ablation but not broad generalization claims.",
+      "evaluation": "Change one normalization rule at a time; fit any learned statistics on training folds only."
+    },
+    {
+      "approach": "Explicit modality/missingness handling",
+      "problem": "Missing blocks are zero-filled; flags are present but do not gate the separate modality inputs.",
+      "why_it_may_help": "Explicit gating could distinguish absent observations from valid coordinates.",
+      "drawbacks": "Missingness may itself carry context; gating could remove useful cues.",
+      "current_data_sufficiency": "Sufficient for a narrow screen, but limited signers and no per-landmark confidence.",
+      "evaluation": "Compare the current embedded indicators with one specified mask-aware version; never infer missingness from zeros."
+    },
+    {
+      "approach": "Temporal augmentation",
+      "problem": "Different signing speeds may change sequence dynamics.",
+      "why_it_may_help": "Could expose the model to plausible duration variation.",
+      "drawbacks": "The 4B seed-42 gain did not persist in five-seed mean; frame resampling may remove brief events.",
+      "current_data_sufficiency": "Evidence is mixed and single-validation-signer; do not change defaults.",
+      "evaluation": "Only matched nested LOSO; preserve order and indicators, and do not synthesize missing landmarks."
+    },
+    {
+      "approach": "Structured feature/landmark dropout",
+      "problem": "Potential reliance on one articulator or detector stream.",
+      "why_it_may_help": "May regularize dependence on a single modality.",
+      "drawbacks": "Dropping an entire semantic articulator can change the sign; updates to masks must be coherent.",
+      "current_data_sufficiency": "Low confidence; only a conservative, physically plausible exploratory variant is justified.",
+      "evaluation": "Update indicators consistently and use corrected nested LOSO plus presence-pattern diagnostics."
+    },
+    {
+      "approach": "Domain generalization / signer disentanglement",
+      "problem": "Signer-specific representation may harm unseen-signer performance.",
+      "why_it_may_help": "Could reduce dependence on identity cues.",
+      "drawbacks": "Only five signer identities and sparse signer-class cells make objectives underdetermined.",
+      "current_data_sufficiency": "Insufficient for a strong claim; defer pending more signers.",
+      "evaluation": "Train on development signers only; test on entirely unseen signer groups."
+    },
+    {
+      "approach": "Regularization",
+      "problem": "Prior runs show a train/validation gap and seed variability.",
+      "why_it_may_help": "May control effective capacity.",
+      "drawbacks": "Historical dropout comparisons are mostly one validation signer and do not prove signer invariance.",
+      "current_data_sufficiency": "Can be screened under nested folds but limited outer signer count remains.",
+      "evaluation": "Tune one parameter only within inner signer splits."
+    },
+    {
+      "approach": "Class-balanced loss/sampling",
+      "problem": "Per-class recording support ranges from one to five.",
+      "why_it_may_help": "May reduce optimization emphasis on higher-count classes.",
+      "drawbacks": "Can amplify singleton label noise or repeatedly expose the same clip.",
+      "current_data_sufficiency": "Supports one predeclared fold-local weighting comparison; class-wise estimates remain noisy.",
+      "evaluation": "Compute weights on each training subset only; compare to unweighted CE using corrected nested LOSO."
+    }
+  ],
+  "literature": [
+    {
+      "title": "Long Short-Term Memory",
+      "authors": [
+        "Sepp Hochreiter",
+        "Jürgen Schmidhuber"
+      ],
+      "venue": "Neural Computation 9(8), pages 1735-1780",
+      "year": 1997,
+      "doi": "10.1162/neco.1997.9.8.1735",
+      "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+      "contribution": "Foundational LSTM memory and gating formulation.",
+      "relevance": "Background for a controlled Bi-LSTM alternative.",
+      "transfer_limitations": "Not sign-language evidence and does not establish performance on this dataset.",
+      "metadata_verification": "OpenAlex DOI metadata checked."
+    },
+    {
+      "title": "Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation",
+      "authors": [
+        "Kyunghyun Cho",
+        "Bart van Merriënboer",
+        "Caglar Gulcehre",
+        "Dzmitry Bahdanau",
+        "Fethi Bougares",
+        "Holger Schwenk",
+        "Yoshua Bengio"
+      ],
+      "venue": "EMNLP 2014",
+      "year": 2014,
+      "doi": "10.3115/v1/D14-1179",
+      "url": "https://aclanthology.org/D14-1179/",
+      "contribution": "Gated recurrent encoder-decoder approach used as a GRU reference.",
+      "relevance": "Recurrent sequence-modeling background.",
+      "transfer_limitations": "Machine translation task, not landmark sign classification.",
+      "metadata_verification": "ACL Anthology record checked."
+    },
+    {
+      "title": "Signer-independent sign language recognition with feature disentanglement",
+      "authors": [
+        "İnci Meliha Baytaş",
+        "İpek Erdoğan"
+      ],
+      "venue": "Turkish Journal of Electrical Engineering and Computer Sciences 32(3), pages 420-435",
+      "year": 2024,
+      "doi": "10.55730/1300-0632.4078",
+      "url": "https://doi.org/10.55730/1300-0632.4078",
+      "contribution": "Describes a CNN-LSTM/adversarial feature-disentanglement approach evaluated on two Turkish isolated-sign datasets.",
+      "relevance": "Signer-independent recognition and RNN-related sign-language evidence.",
+      "transfer_limitations": "Different language, isolated-sign task, and dataset characteristics; reported accuracy is not transferred.",
+      "metadata_verification": "DOI metadata and indexed abstract checked."
+    },
+    {
+      "title": "An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling",
+      "authors": [
+        "Shaojie Bai",
+        "J. Zico Kolter",
+        "Vladlen Koltun"
+      ],
+      "venue": "arXiv preprint 1803.01271",
+      "year": 2018,
+      "doi": "10.48550/arXiv.1803.01271",
+      "url": "https://arxiv.org/abs/1803.01271",
+      "contribution": "Compares generic temporal convolutional and recurrent networks on sequence benchmarks.",
+      "relevance": "Motivates TCN as a controlled sequence-modeling candidate.",
+      "transfer_limitations": "Not an ISL or landmark recognition evaluation.",
+      "metadata_verification": "arXiv record checked."
+    },
+    {
+      "title": "Attention Is All You Need",
+      "authors": [
+        "Ashish Vaswani",
+        "Noam Shazeer",
+        "Niki Parmar",
+        "Jakob Uszkoreit",
+        "Llion Jones",
+        "Aidan N. Gomez",
+        "Lukasz Kaiser",
+        "Illia Polosukhin"
+      ],
+      "venue": "NeurIPS 2017",
+      "year": 2017,
+      "doi": "10.48550/arXiv.1706.03762",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "contribution": "Introduces a Transformer based on self-attention.",
+      "relevance": "Architecture background for the Transformer candidate.",
+      "transfer_limitations": "Translation results do not establish data sufficiency or performance for this classifier.",
+      "metadata_verification": "arXiv record checked."
+    },
+    {
+      "title": "Sign Language Transformers: Joint End-to-End Sign Language Recognition and Translation",
+      "authors": [
+        "Necati Cihan Camgoz",
+        "Oscar Koller",
+        "Simon Hadfield",
+        "Richard Bowden"
+      ],
+      "venue": "CVPR 2020, pages 10023-10033",
+      "year": 2020,
+      "doi": "10.1109/CVPR42600.2020.01004",
+      "url": "https://openaccess.thecvf.com/content_CVPR_2020/html/Camgoz_Sign_Language_Transformers_Joint_End-to-End_Sign_Language_Recognition_and_Translation_CVPR_2020_paper.html",
+      "contribution": "Joint continuous sign recognition and translation using a Transformer/CTC formulation on PHOENIX14T.",
+      "relevance": "Sign-language Transformer example.",
+      "transfer_limitations": "Continuous sequence-to-sequence task and dataset differ from 71-class ISL sentence classification.",
+      "metadata_verification": "Official CVF record and DOI checked."
+    },
+    {
+      "title": "Spatial-Temporal Graph Convolutional Networks for Sign Language Recognition",
+      "authors": [
+        "Cleison Correia de Amorim",
+        "David Macêdo",
+        "Cleber Zanchettin"
+      ],
+      "venue": "ICANN 2019, Lecture Notes in Computer Science, pages 646-657",
+      "year": 2019,
+      "doi": "10.1007/978-3-030-30493-5_59",
+      "url": "https://doi.org/10.1007/978-3-030-30493-5_59",
+      "contribution": "Spatial-temporal graph convolution applied to sign-language recognition.",
+      "relevance": "Direct sign-language graph-model precedent.",
+      "transfer_limitations": "Its graph design and data regime are not validated for this 75-node ISL representation.",
+      "metadata_verification": "DOI and independent publication metadata checked; publisher page did not render in the fetch service."
+    },
+    {
+      "title": "Spatio-Temporal Graph Convolutional Networks for Continuous Sign Language Recognition",
+      "authors": [
+        "Maria Parelli",
+        "Katerina Papadimitriou",
+        "Gerasimos Potamianos",
+        "Georgios Pavlakos",
+        "Petros A. Maragos"
+      ],
+      "venue": "ICASSP 2022, pages 8457-8461",
+      "year": 2022,
+      "doi": "10.1109/icassp43922.2022.9746971",
+      "url": "https://doi.org/10.1109/icassp43922.2022.9746971",
+      "contribution": "Studies spatio-temporal graph convolutional networks for continuous sign-language recognition.",
+      "relevance": "Continuous sign graph-recognition precedent.",
+      "transfer_limitations": "Continuous recognition and its dataset differ from fixed-vocabulary sentence classification.",
+      "metadata_verification": "OpenAlex DOI metadata and indexed abstract checked."
+    },
+    {
+      "title": "Spatial Temporal Graph Convolutional Networks for Skeleton-Based Action Recognition",
+      "authors": [
+        "Sijie Yan",
+        "Yuanjun Xiong",
+        "Dahua Lin"
+      ],
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence 32(1)",
+      "year": 2018,
+      "doi": "10.1609/aaai.v32i1.12328",
+      "url": "https://doi.org/10.1609/aaai.v32i1.12328",
+      "contribution": "Introduces spatial-temporal graph convolution for skeleton-based action recognition.",
+      "relevance": "General graph-construction precedent for ordered skeletal landmarks.",
+      "transfer_limitations": "Not a sign-language result and offers no direct performance evidence for SignBridge.",
+      "metadata_verification": "OpenAlex DOI metadata checked."
+    },
+    {
+      "title": "iSign: A Benchmark for Indian Sign Language Processing",
+      "authors": [
+        "Abhinav Joshi",
+        "Romit Mohanty",
+        "Mounika Kanakanti",
+        "Andesha Mangla",
+        "Sudeep Choudhary",
+        "Monali Barbate",
+        "Ashutosh Modi"
+      ],
+      "venue": "Findings of the Association for Computational Linguistics: ACL 2024, pages 10827-10844",
+      "year": 2024,
+      "doi": "10.18653/v1/2024.findings-acl.643",
+      "url": "https://aclanthology.org/2024.findings-acl.643/",
+      "contribution": "Introduces an ISL processing benchmark spanning multiple pose/video and text-related tasks.",
+      "relevance": "Indian Sign Language research and resource context.",
+      "transfer_limitations": "Task definitions and data differ from this 71-class tensor classifier.",
+      "metadata_verification": "Official ACL Anthology record checked."
+    },
+    {
+      "title": "ISLTranslate: Dataset for Translating Indian Sign Language",
+      "authors": [
+        "Abhinav Joshi",
+        "Susmit Agrawal",
+        "Ashutosh Modi"
+      ],
+      "venue": "arXiv:2307.05440; preprint notes acceptance at ACL 2023 Findings",
+      "year": 2023,
+      "doi": "10.48550/arXiv.2307.05440",
+      "url": "https://arxiv.org/abs/2307.05440",
+      "contribution": "Introduces a continuous ISL-English translation dataset.",
+      "relevance": "ISL resource and future data-expansion context.",
+      "transfer_limitations": "Translation is not the current classification task; no model result is transferred.",
+      "metadata_verification": "arXiv record checked."
+    },
+    {
+      "title": "How2Sign: A Large-Scale Multimodal Dataset for Continuous American Sign Language",
+      "authors": [
+        "Amanda Duarte",
+        "Shruti Palaskar",
+        "Lucas Ventura",
+        "Deepti Ghadiyaram",
+        "Kenneth DeHaan",
+        "Florian Metze",
+        "Jordi Torres",
+        "Xavier Giro-i-Nieto"
+      ],
+      "venue": "CVPR 2021, pages 2735-2744",
+      "year": 2021,
+      "url": "https://openaccess.thecvf.com/content/CVPR2021/html/Duarte_How2Sign_A_Large-Scale_Multimodal_Dataset_for_Continuous_American_Sign_Language_CVPR_2021_paper.html",
+      "contribution": "Introduces a multimodal, multiview continuous ASL resource.",
+      "relevance": "Illustrates the importance of dataset breadth and multimodal capture.",
+      "transfer_limitations": "ASL continuous signing is not interchangeable with ISL sentence classification.",
+      "metadata_verification": "Official CVF record checked."
+    }
+  ],
+  "roadmap": [
+    {
+      "id": "6E.1",
+      "research_question": "Does attention pooling improve held-out-signer classification over masked mean pooling when all else is fixed?",
+      "hypothesis": "Attention may help or may not; existing Signer 6 evidence is insufficient to decide.",
+      "required_code_changes": [
+        "Expose the existing pooling_strategy choice in scripts/exp6b_corrected_loso_evaluation.py if needed.",
+        "Write new 6E-specific output paths; do not overwrite 6B artifacts."
+      ],
+      "required_data": "Permitted Signers 1-5 training data; no new data required for screening.",
+      "qualitative_computational_cost": "Medium-high: up to 100 inner plus 25 outer fits for the attention arm; reuse baseline only after exact configuration/protocol matching.",
+      "evaluation_protocol": "Corrected nested LOSO over five outer signers and the same five seeds; encoders and epoch selection remain inner-only; fresh outer models; no outer-driven selection.",
+      "primary_metric": "Mean of five per-signer shared-class accuracy differences, averaging seeds within signer first.",
+      "secondary_metrics": [
+        "Pooled shared-class accuracy",
+        "Pooled full accuracy",
+        "Per-signer results",
+        "Macro-F1 when class definitions are valid",
+        "Class coverage"
+      ],
+      "risks": [
+        "Only five signer identities",
+        "Seeds are not independent signer replicates",
+        "Historical attention result was lower on a single signer"
+      ],
+      "proposed_acceptance_condition": "Positive paired shared-accuracy difference in at least 4/5 outer signers and at least 0.02 mean absolute gain; the threshold is a project screening proposal, not a proven rule. Confirm on newly recruited unseen signers before a strong claim."
+    },
+    {
+      "id": "6E.2",
+      "research_question": "Does added signer diversity and within-signer repetition improve the evidence base?",
+      "hypothesis": "More independent signer styles and repeated class recordings may reduce uncertainty and provide more representative training examples; improvement is not guaranteed.",
+      "required_code_changes": [
+        "Future collection metadata/QC checks and immutable signer-level split manifests."
+      ],
+      "required_data": "New consented signers and repeated recordings across classes.",
+      "qualitative_computational_cost": "High collection and annotation cost; model cost occurs in later evaluation.",
+      "evaluation_protocol": "Reserve entire signers; repeat independent signer-level evaluation; do not use held-out signers for tuning.",
+      "primary_metric": "Per-signer shared-class accuracy with coverage and recording-quality summaries.",
+      "secondary_metrics": [
+        "Per-class signer support",
+        "Sequence-length and frame contributions",
+        "Quality-control exclusions"
+      ],
+      "risks": [
+        "Recruitment/consent burden",
+        "Class and capture variation can remain uneven",
+        "More data do not guarantee better performance"
+      ],
+      "proposed_acceptance_condition": "Proceed when collection metadata, consent, QC, class coverage, and signer-level separation meet documented project targets."
+    },
+    {
+      "id": "6E.3",
+      "research_question": "Does one controlled spatial normalization or missingness-aware input change improve cross-signer results?",
+      "hypothesis": "Normalization or explicit missingness handling may reduce nuisance variation; either can also remove useful information.",
+      "required_code_changes": [
+        "A future isolated preprocessing or model-input change, one at a time.",
+        "New tensor artifacts only if preprocessing changes; preserve original tensors."
+      ],
+      "required_data": "Current permitted training signers for screening; more signers preferred.",
+      "qualitative_computational_cost": "Medium-high due to nested training and possible tensor regeneration.",
+      "evaluation_protocol": "Corrected nested LOSO; all learned scaling fit inside each training fold; matched seeds and baseline.",
+      "primary_metric": "Paired per-signer shared-class accuracy.",
+      "secondary_metrics": [
+        "Presence-pattern diagnostics",
+        "Per-signer full accuracy",
+        "Coordinate integrity and mask consistency"
+      ],
+      "risks": [
+        "Removing meaningful signing location/direction",
+        "Confounding normalization with feature changes",
+        "No per-landmark confidence channel in current representation"
+      ],
+      "proposed_acceptance_condition": "Retain only a single change with consistent outer-signer benefit and passing feature/mask integrity checks."
+    },
+    {
+      "id": "6E.4",
+      "research_question": "Does a predeclared class-balanced loss help sparse classes without harming overall generalization?",
+      "hypothesis": "Fold-local reweighting may reduce optimization dominance by classes with more clips; singleton classes may instead become over-weighted.",
+      "required_code_changes": [
+        "Add one optional loss-weight policy to the training configuration.",
+        "Compute weights from each inner training split only."
+      ],
+      "required_data": "Existing Signers 1-5, with new data preferred.",
+      "qualitative_computational_cost": "Medium.",
+      "evaluation_protocol": "Matched corrected nested LOSO against unweighted CrossEntropyLoss.",
+      "primary_metric": "Paired per-signer shared-class accuracy.",
+      "secondary_metrics": [
+        "Per-class recall/F1 with support shown",
+        "Pooled full accuracy"
+      ],
+      "risks": [
+        "Singleton label noise amplification",
+        "Noisy class-level estimates",
+        "Weights can leak outer label distribution if not fold-local"
+      ],
+      "proposed_acceptance_condition": "Retain only if aggregate and per-signer metrics improve without gains being confined to singleton classes."
+    },
+    {
+      "id": "6E.5",
+      "research_question": "Does a modest TCN capture useful temporal patterns relative to the current GRU?",
+      "hypothesis": "Dilated temporal convolutions may provide a useful receptive field with parallel time processing.",
+      "required_code_changes": [
+        "Add a separate temporal convolution classifier.",
+        "Document and freeze receptive field, padding, mask handling, and parameter budget."
+      ],
+      "required_data": "Current data only for screening; more signers preferred.",
+      "qualitative_computational_cost": "Medium-high CPU cost; unbenchmarked.",
+      "evaluation_protocol": "Corrected nested LOSO; same features, folds, seeds, loss, and evaluation rules.",
+      "primary_metric": "Paired per-signer shared-class accuracy.",
+      "secondary_metrics": [
+        "Pooled full accuracy",
+        "Per-signer macro-F1 with coverage reported",
+        "Runtime and parameter count"
+      ],
+      "risks": [
+        "Receptive field and width choices",
+        "Padding/mask confounds",
+        "Too few signer identities"
+      ],
+      "proposed_acceptance_condition": "Continue only after a frozen TCN design produces consistent paired gains and does not rely on a single signer."
+    },
+    {
+      "id": "6E.6",
+      "research_question": "Do explicit joint edges improve over flattened features?",
+      "hypothesis": "An anatomical graph may encode spatial relationships that a dense projection must learn implicitly.",
+      "required_code_changes": [
+        "Define and validate a 75-node hand/pose graph and cross-body links.",
+        "Define temporal graph operations and missingness behavior."
+      ],
+      "required_data": "More signers and quality-reviewed landmark topology are preferred.",
+      "qualitative_computational_cost": "High implementation cost; compact CPU model may be feasible.",
+      "evaluation_protocol": "Corrected nested LOSO with a frozen graph and matched feature baseline.",
+      "primary_metric": "Paired per-signer shared-class accuracy.",
+      "secondary_metrics": [
+        "Per-class support-aware metrics",
+        "Runtime and graph parameter count"
+      ],
+      "risks": [
+        "Edge design degrees of freedom",
+        "No direct graph adjacency in the current input",
+        "Insufficient independent signers"
+      ],
+      "proposed_acceptance_condition": "Proceed only after topology and missingness are validated and gains are consistent across held-out signers."
+    },
+    {
+      "id": "6E.7",
+      "research_question": "Can a compact Transformer encode useful long-range frame interactions on this task?",
+      "hypothesis": "Self-attention may model frame relations flexibly, but there is no evidence it will beat the GRU here.",
+      "required_code_changes": [
+        "Add a compact encoder with positional information and true padding masks.",
+        "Document parameter count and freeze the design before evaluation."
+      ],
+      "required_data": "More independent signers and recordings are preferred.",
+      "qualitative_computational_cost": "High relative complexity; compact CPU feasibility is unbenchmarked.",
+      "evaluation_protocol": "Corrected nested LOSO after data and simpler-baseline checks.",
+      "primary_metric": "Paired per-signer shared-class accuracy.",
+      "secondary_metrics": [
+        "Pooled full accuracy",
+        "Per-signer class coverage",
+        "Runtime and model size"
+      ],
+      "risks": [
+        "Overfitting with 298 recordings",
+        "Padding/position errors",
+        "Only five independent outer signers"
+      ],
+      "proposed_acceptance_condition": "Defer until simpler methods and expanded signer coverage justify the added capacity."
+    },
+    {
+      "id": "6E.8",
+      "research_question": "Does a Bi-LSTM provide a useful cell-state alternative to the Bi-GRU?",
+      "hypothesis": "LSTM memory gates may preserve useful dependencies, but similar-width LSTM has more recurrent gate transforms.",
+      "required_code_changes": [
+        "Swap the recurrent cell only in a separate model implementation.",
+        "Match projection, hidden width, pooling, head, regularization, and training protocol."
+      ],
+      "required_data": "Current data can screen; more signers preferred.",
+      "qualitative_computational_cost": "Medium and likely higher than the same-width GRU.",
+      "evaluation_protocol": "Corrected nested LOSO with matched paired runs.",
+      "primary_metric": "Paired per-signer shared-class accuracy.",
+      "secondary_metrics": [
+        "Pooled full accuracy",
+        "Runtime and parameter count"
+      ],
+      "risks": [
+        "Capacity/cell effects can be confounded",
+        "Limited signer diversity"
+      ],
+      "proposed_acceptance_condition": "Retain only if the matched comparison yields stable held-out-signer gains."
+    }
+  ],
+  "recommended_next_experiment": {
+    "id": "6E.1",
+    "name": "Corrected nested LOSO attention-pooling comparison",
+    "question": "Does learned attention pooling improve held-out-signer classification over masked mean pooling while all other choices are fixed?",
+    "reason_for_priority": "Attention is already implemented, so this is a low-scope pooling ablation. Existing single-signer attention evidence is insufficient, while corrected 6B provides a protocol for stronger evaluation.",
+    "future_files_that_may_change": [
+      "scripts/exp6b_corrected_loso_evaluation.py",
+      "New 6E-specific report and JSON paths"
+    ],
+    "baseline": "Saved corrected 6B mean-pooling runs only if exact config, seed, and fold matching is verified; otherwise rerun both arms as paired experiments.",
+    "evaluation_protocol": "Five outer signer folds and five seeds; four inner signer splits; inner-only encoders/checkpoint selection/epoch selection; median inner best epoch; fresh outer model; outer signer evaluated only after training.",
+    "primary_metric": "Mean of five per-signer shared-class accuracy differences, averaging seeds within signer first.",
+    "secondary_metrics": [
+      "Pooled shared accuracy",
+      "Pooled full accuracy",
+      "Per-signer performance",
+      "Support-aware macro-F1",
+      "Class coverage"
+    ],
+    "proposed_continuation_rule": {
+      "condition": "Positive paired shared-accuracy difference for at least four of five outer signers and mean absolute gain of at least 0.02.",
+      "status": "Planning threshold only; not a scientifically proven rule.",
+      "confirmation": "Even if screening passes, confirm on newly recruited unseen signers before making a broad generalization claim."
+    },
+    "if_not_supported": "Retain mean pooling and prioritize signer/class coverage; do not conclude that attention can never help."
+  },
+  "scientific_limitations": [
+    "Historical 6C/4-series validation results use one validation signer.",
+    "Corrected 6B has five outer signer identities, and seed repeats do not add independent signers.",
+    "The 6B aggregate evaluates a system, not an isolated architecture or feature block.",
+    "Class support and signer coverage are sparse; every represented signer-class cell has one usable clip.",
+    "Related literature spans different languages, modalities, vocabularies, dataset sizes, and continuous versus fixed-class tasks.",
+    "No architecture performance estimates are made for untested candidates.",
+    "Additional data collection does not guarantee accuracy gains."
+  ],
+  "verification": {
+    "source_code_architecture_audit": "PASS",
+    "historical_experiment_metrics_compared_with_saved_results": "PASS",
+    "corrected_6b_metrics_compared_with_saved_json": "PASS",
+    "literature_metadata_and_stable_links_checked": "PASS",
+    "proposed_experiments_have_evaluation_protocols": "PASS",
+    "unsupported_performance_predictions_avoided": "PASS",
+    "signer_7_or_test_partition_accessed": "PASS - no files enumerated/opened or data used",
+    "models_checkpoints_arrays_training_or_inference_accessed": "PASS - none loaded or run",
+    "existing_project_files_modified": "PASS - none",
+    "6d_coverage_count_discrepancy_disclosed": "PASS",
+    "markdown_and_json_deliverables": [
+      "docs/exp6e-model-improvement-roadmap.md",
+      "reports/exp6e_model_improvement_roadmap.json"
+    ]
+  }
+}
