@@ -1,0 +1,416 @@
+{
+  "investigation": "Experiment 6C.1 - Landmark Representation Investigation",
+  "status": "read_only_descriptive_audit",
+  "execution": {
+    "training_performed": false,
+    "model_inference_performed": false,
+    "checkpoint_loaded": false,
+    "dataset_splits_read": [
+      "train",
+      "validation"
+    ],
+    "train_signers_per_existing_split_documentation": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "validation_signer_per_existing_split_documentation": "6",
+    "signer_7_or_test_data_accessed": false,
+    "feature_statistics_used_labels_for_prediction_or_scoring": false,
+    "analysis_method": "Read-only NumPy summaries from QC-approved .npz tensors in the explicit train and validation directories; no model, checkpoint, or other split directory was opened."
+  },
+  "representation": {
+    "frame_shape": [
+      "T",
+      229
+    ],
+    "feature_blocks": [
+      {
+        "name": "left_hand",
+        "start_inclusive": 0,
+        "end_exclusive": 63,
+        "dimensions": 63,
+        "layout": "21 landmarks x xyz"
+      },
+      {
+        "name": "right_hand",
+        "start_inclusive": 63,
+        "end_exclusive": 126,
+        "dimensions": 63,
+        "layout": "21 landmarks x xyz"
+      },
+      {
+        "name": "pose",
+        "start_inclusive": 126,
+        "end_exclusive": 225,
+        "dimensions": 99,
+        "layout": "33 landmarks x xyz"
+      },
+      {
+        "name": "indicators",
+        "start_inclusive": 225,
+        "end_exclusive": 229,
+        "dimensions": 4,
+        "order": [
+          "m_left",
+          "m_right",
+          "m_pose",
+          "m_norm"
+        ]
+      }
+    ],
+    "coordinate_semantics": {
+      "x_y": "Image-plane coordinates translated by a torso anchor and divided by a frame scale.",
+      "pose_z": "MediaPipe pose depth divided by the same frame scale; not torso-z translated.",
+      "hand_z": "MediaPipe wrist-relative hand depth divided by the frame scale; wrist origin is preserved."
+    },
+    "model": {
+      "input_dim": 229,
+      "input_projection": "Linear(229,128) -> LayerNorm(128) -> GELU -> Dropout(p=0.0 for one GRU layer)",
+      "gru_layers": 1,
+      "hidden_size_per_direction": 128,
+      "bidirectional": true,
+      "active_pooling": "uniform mean over valid bidirectional GRU output frames",
+      "pooled_dimension": 256,
+      "configured_dropout_probability": 0.4,
+      "active_dropout": {
+        "input_projection": 0.0,
+        "gru_recurrent": 0.0,
+        "classifier_head": 0.4
+      },
+      "padding_handling": "pack_padded_sequence plus valid-length masking in mean pooling",
+      "explicit_modality_mask_input": false,
+      "modality_indicators_in_feature_vector": true
+    }
+  },
+  "measurements": {
+    "measurement_notes": {
+      "clip_filter": "qc_pass plus suitability_for_training for train; qc_pass plus signer_identity_verified for validation; minimum 10 frames.",
+      "frame_presence": "Frame-weighted means and joint hand-pattern shares use all frames in the selected clips.",
+      "clip_presence": "Clip-weighted means average each clip's presence ratio equally.",
+      "coordinate_statistics": "Pooled scalar statistics include only frames where that block's presence indicator and m_norm are both active.",
+      "temporal_displacement": "Mean Euclidean displacement over landmarks for adjacent frame pairs where the block and m_norm are active in both frames; values are normalized-coordinate units, not physical distances."
+    },
+    "train": {
+      "usable_clips": 298,
+      "total_frames": 26775,
+      "sequence_length_frames": {
+        "min": 50,
+        "median": 89.0,
+        "mean": 89.849,
+        "max": 160
+      },
+      "fps_declared_unique_values": [
+        25.0
+      ],
+      "frame_weighted_indicator_means": {
+        "m_left": 0.416919,
+        "m_right": 0.563324,
+        "m_pose": 1.0,
+        "m_norm": 1.0
+      },
+      "frame_weighted_hand_pattern_shares": {
+        "both_hands": 0.250084,
+        "left_only": 0.166835,
+        "right_only": 0.31324,
+        "neither_hand": 0.269841
+      },
+      "clip_weighted_mean_presence": {
+        "left_hand": 0.458237,
+        "right_hand": 0.549313,
+        "both_hands": 0.260365,
+        "neither_hand": 0.252815
+      },
+      "clips_entirely_absent": {
+        "left_hand": 19,
+        "right_hand": 0,
+        "pose": 0,
+        "normalization_valid": 0
+      },
+      "blocks": {
+        "left_hand": {
+          "active_norm_valid_frames": 11163,
+          "absent_frames": 15612,
+          "absent_frames_zero_filled": 15612,
+          "present_coordinate_scalars": 703269,
+          "present_exact_zero_fraction": 0.0,
+          "present_coordinate_min": -2.890742,
+          "present_coordinate_max": 3.29502,
+          "present_coordinate_mean": 0.231613,
+          "present_pooled_scalar_std": 0.638873
+        },
+        "right_hand": {
+          "active_norm_valid_frames": 15083,
+          "absent_frames": 11692,
+          "absent_frames_zero_filled": 11692,
+          "present_coordinate_scalars": 950229,
+          "present_exact_zero_fraction": 0.0,
+          "present_coordinate_min": -2.865141,
+          "present_coordinate_max": 3.209734,
+          "present_coordinate_mean": -0.107288,
+          "present_pooled_scalar_std": 0.518528
+        },
+        "pose": {
+          "active_norm_valid_frames": 26775,
+          "absent_frames": 0,
+          "absent_frames_zero_filled": 0,
+          "present_coordinate_scalars": 2650725,
+          "present_exact_zero_fraction": 0.0,
+          "present_coordinate_min": -7.50547,
+          "present_coordinate_max": 10.145997,
+          "present_coordinate_mean": -0.155515,
+          "present_pooled_scalar_std": 2.150993
+        }
+      },
+      "temporal": {
+        "left_hand": {
+          "valid_adjacent_pairs": 10040,
+          "mean_per_joint_displacement": 0.088697,
+          "median_per_joint_displacement": 0.029355,
+          "mean_within_clip_coordinate_std": 0.249995
+        },
+        "right_hand": {
+          "valid_adjacent_pairs": 13591,
+          "mean_per_joint_displacement": 0.103297,
+          "median_per_joint_displacement": 0.062792,
+          "mean_within_clip_coordinate_std": 0.275316
+        },
+        "pose": {
+          "valid_adjacent_pairs": 26477,
+          "mean_per_joint_displacement": 0.147997,
+          "median_per_joint_displacement": 0.119491,
+          "mean_within_clip_coordinate_std": 0.247904
+        }
+      }
+    },
+    "validation": {
+      "usable_clips": 61,
+      "total_frames": 5993,
+      "sequence_length_frames": {
+        "min": 62,
+        "median": 98.0,
+        "mean": 98.2459,
+        "max": 146
+      },
+      "fps_declared_unique_values": [
+        25.0
+      ],
+      "frame_weighted_indicator_means": {
+        "m_left": 0.379109,
+        "m_right": 0.654263,
+        "m_pose": 1.0,
+        "m_norm": 1.0
+      },
+      "frame_weighted_hand_pattern_shares": {
+        "both_hands": 0.283331,
+        "left_only": 0.095778,
+        "right_only": 0.370933,
+        "neither_hand": 0.249958
+      },
+      "clip_weighted_mean_presence": {
+        "left_hand": 0.373686,
+        "right_hand": 0.648598,
+        "both_hands": 0.277441,
+        "neither_hand": 0.255157
+      },
+      "clips_entirely_absent": {
+        "left_hand": 7,
+        "right_hand": 0,
+        "pose": 0,
+        "normalization_valid": 0
+      },
+      "blocks": {
+        "left_hand": {
+          "active_norm_valid_frames": 2272,
+          "absent_frames": 3721,
+          "absent_frames_zero_filled": 3721,
+          "present_coordinate_scalars": 143136,
+          "present_exact_zero_fraction": 0.0,
+          "present_coordinate_min": -2.331624,
+          "present_coordinate_max": 3.343198,
+          "present_coordinate_mean": 0.521375,
+          "present_pooled_scalar_std": 0.9696
+        },
+        "right_hand": {
+          "active_norm_valid_frames": 3921,
+          "absent_frames": 2072,
+          "absent_frames_zero_filled": 2072,
+          "present_coordinate_scalars": 247023,
+          "present_exact_zero_fraction": 0.0,
+          "present_coordinate_min": -2.377959,
+          "present_coordinate_max": 3.126156,
+          "present_coordinate_mean": -0.10917,
+          "present_pooled_scalar_std": 0.657423
+        },
+        "pose": {
+          "active_norm_valid_frames": 5993,
+          "absent_frames": 0,
+          "absent_frames_zero_filled": 0,
+          "present_coordinate_scalars": 593307,
+          "present_exact_zero_fraction": 0.0,
+          "present_coordinate_min": -7.182825,
+          "present_coordinate_max": 9.411423,
+          "present_coordinate_mean": -0.062198,
+          "present_pooled_scalar_std": 2.316402
+        }
+      },
+      "temporal": {
+        "left_hand": {
+          "valid_adjacent_pairs": 1989,
+          "mean_per_joint_displacement": 0.147116,
+          "median_per_joint_displacement": 0.063884,
+          "mean_within_clip_coordinate_std": 0.417508
+        },
+        "right_hand": {
+          "valid_adjacent_pairs": 3620,
+          "mean_per_joint_displacement": 0.13487,
+          "median_per_joint_displacement": 0.083847,
+          "mean_within_clip_coordinate_std": 0.395155
+        },
+        "pose": {
+          "valid_adjacent_pairs": 5932,
+          "mean_per_joint_displacement": 0.156127,
+          "median_per_joint_displacement": 0.124506,
+          "mean_within_clip_coordinate_std": 0.317751
+        }
+      }
+    },
+    "integrity_checks": {
+      "all_selected_tensors_have_229_features": true,
+      "all_selected_tensors_are_finite": true,
+      "stored_presence_masks_equal_feature_columns_225_to_228": true,
+      "all_selected_sequences_at_least_10_frames": true,
+      "m_pose_and_m_norm_are_constant_one_in_both_selected_splits": true,
+      "all_absent_hand_frames_are_zero_filled": true
+    }
+  },
+  "feature_contribution": {
+    "causal_or_predictive_ablation_performed": false,
+    "reason": "The investigation prohibited training and inference. Descriptive coverage, variance, and temporal movement summaries do not estimate each feature block's predictive contribution.",
+    "descriptive_observation": "The pose block has 99 channels and higher pooled scalar spread than either 63-channel hand block in both selected splits. The hand blocks have substantial missingness. Neither observation establishes that pose dominates prediction or that either hand block is less useful.",
+    "existing_exp6a_summary_baselines": {
+      "basis": "Prior read-only Exp6A report; one combined 229D clip-summary representation, not a feature-block ablation.",
+      "train_leave_one_out_nearest_centroid_accuracy": 0.0878,
+      "train_leave_one_out_one_nearest_neighbor_accuracy": 0.0604,
+      "validation_nearest_centroid_accuracy": 0.2951,
+      "validation_one_nearest_neighbor_accuracy": 0.2787,
+      "standardized_training_summary_pca_components_for_90_95_99_percent_variance": [
+        11,
+        16,
+        29
+      ],
+      "interpretation": "Prior exploratory evidence indicates weak separation by simple combined mean summaries; it cannot identify which modality contributes or causes errors."
+    }
+  },
+  "historical_experiment_evidence": {
+    "persistent_error_input_analysis_signer_6": {
+      "persistent_error_clips": 26,
+      "comparison_correct_clips": 33,
+      "mean_left_presence_persistent_vs_correct": [
+        0.4146,
+        0.3451
+      ],
+      "mean_right_presence_persistent_vs_correct": [
+        0.6351,
+        0.6547
+      ],
+      "mean_both_hands_persistent_vs_correct": [
+        0.3066,
+        0.2567
+      ],
+      "mean_neither_hand_persistent_vs_correct": [
+        0.2569,
+        0.2569
+      ],
+      "pose_and_valid_normalization_indicators": "1.0 for all frames in both groups",
+      "interpretation": "Outcome-selected, single-signer descriptive comparisons; not evidence that these input characteristics cause errors."
+    },
+    "original_exp6b_persistent_errors": {
+      "shared_clips_wrong_in_all_five_seeds": "155/296",
+      "shared_classes_with_zero_correct_evaluations": 17,
+      "selection_limitation": "Original LOSO used held-out shared-class clips for checkpoint selection/early stopping; its scores are optimistic validation-style estimates."
+    },
+    "corrected_exp6b_nested_loso": {
+      "pooled_shared_accuracy": "250/1480",
+      "pooled_shared_accuracy_decimal": 0.1689,
+      "pooled_full_heldout_accuracy": "250/1490",
+      "pooled_full_heldout_accuracy_decimal": 0.1678,
+      "interpretation": "Low corrected cross-signer performance establishes a generalization concern, not a causal diagnosis of the landmark representation."
+    },
+    "prior_pooling_comparison_signer_6_validation": {
+      "mean_pooling_accuracy": 0.5246,
+      "attention_pooling_accuracy": 0.4918,
+      "interpretation": "Historical validation results show attention is not automatically superior in this low-data setting; they do not prove mean pooling is optimal."
+    }
+  },
+  "verified_implementation_findings": [
+    "Candidate B assembly concatenates left hand, right hand, pose, then four indicators in the stated index ranges.",
+    "Missing articulator arrays are initialized to exact zeros; frame-level presence flags are stored both in presence_mask and in feature columns 225-228.",
+    "The normalizer uses shoulder midpoint and shoulder distance when the shoulder pair passes its distance threshold; hip, prior-anchor, and frame-center fallbacks are flagged m_norm=0.",
+    "Pose z and hand z are scaled but not translated; their source coordinate systems have distinct origins.",
+    "Per-landmark visibility/confidence values are not copied into the 229D representation.",
+    "The collator returns a separate presence_masks tensor, but the training loop passes only features and lengths to the model. The four embedded indicators remain model inputs; there is no explicit per-modality masking/gating in the GRU forward path.",
+    "Mean pooling masks padding but averages all real GRU output frames equally, including frames where one or both hands are absent."
+  ],
+  "hypotheses_not_established": [
+    "Higher pose coordinate spread may make pose channels dominate early optimization or distance-based summaries.",
+    "Sparse hand visibility and zero-filled blocks may encourage reliance on whichever hand is more consistently detected.",
+    "Unaligned camera/body orientation, signer-specific scale, or mixed hand/pose depth origins may contribute to signer sensitivity.",
+    "Uniform temporal averaging may dilute brief discriminative movements or signing-phase order."
+  ],
+  "recommendations": [
+    {
+      "priority": 1,
+      "experiment": "6C.2 controlled block ablation",
+      "proposal": "Compare full 229D input with hand-only, pose-only, left-only, right-only, and structured combinations using the same fixed protocol and nested signer folds over Signers 1-5.",
+      "controls": "Fit normalization and any feature selection on each training fold only; use identical seeds, epoch-selection procedure, and compute budget; keep Signer 6 for a predeclared external validation check and keep the prohibited partition sealed."
+    },
+    {
+      "priority": 2,
+      "experiment": "6C.2 missingness and confidence audit",
+      "proposal": "Evaluate explicit modality gating and, if available from extraction, landmark visibility/confidence channels. Report results stratified by hand-presence pattern and normalization fallback.",
+      "controls": "Keep missingness semantics separate from coordinate values; do not infer missingness from zero coordinates."
+    },
+    {
+      "priority": 3,
+      "experiment": "6C.2 normalization alternatives",
+      "proposal": "Compare current torso translation/scale with carefully specified orientation-canonicalized and robust-anchor alternatives; separately characterize hand-z and pose-z rather than assuming a shared origin.",
+      "controls": "Preserve the current 229D representation as a baseline and log anchor source, validity, and per-frame quality."
+    },
+    {
+      "priority": 4,
+      "experiment": "6D temporal representation study",
+      "proposal": "Compare masked mean pooling with low-capacity temporal alternatives or phase-aware summaries, and test whether order/duration/motion features add repeatable value.",
+      "controls": "Use matched nested signer splits and avoid selecting on the held-out signer. Prior attention results caution against assuming learned attention will improve performance."
+    },
+    {
+      "priority": 5,
+      "experiment": "Data coverage improvement",
+      "proposal": "Increase the number of independent signers and repeated clips per class before escalating model capacity.",
+      "controls": "Keep signer-level split isolation and report class-by-signer support."
+    }
+  ],
+  "scientific_limitations": [
+    "Only 298 usable training clips across 71 sentence classes and 61 validation clips were measured; training support averages about 4.2 clips per class and validation has one clip per active class.",
+    "The validation split represents one signer, so train-versus-validation differences are confounded by signer identity, class coverage, recording conditions, and clip composition.",
+    "No training, inference, model ablation, checkpoint inspection, statistical test, or causal analysis was performed in this investigation.",
+    "Historical performance results are reused from existing reports and are not newly reproduced here.",
+    "Coordinate summaries are normalized image-landmark units, not physical distances or anatomical measurements.",
+    "The observed m_pose and m_norm constants apply to QC-approved clips in these two splits; they do not prove those indicators will remain informative or constant under other capture conditions.",
+    "The number and diversity of signers are insufficient to establish general ISL cross-signer suitability."
+  ],
+  "sources": [
+    "scripts/preprocess_isl_csltr.py",
+    "backend/app/ml/dataset.py",
+    "backend/app/ml/collate.py",
+    "backend/app/ml/training/train.py",
+    "backend/app/ml/models/gru_classifier.py",
+    "backend/tests/test_preprocessing.py",
+    "docs/exp6a-data-model-diagnostic-report.md",
+    "docs/persistent-error-input-analysis.md",
+    "docs/exp6b-cross-signer-generalization-report.md",
+    "docs/exp6b-corrected-cross-signer-report.md"
+  ]
+}
