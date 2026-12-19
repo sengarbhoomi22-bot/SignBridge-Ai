@@ -192,31 +192,31 @@ Completed: 100 / 100 inner runs and 25 / 25 outer runs.
 ## Outer results by fold and seed
 | Fold | Seed | Median / final epochs | Full clips | Full accuracy | Shared clips | Shared accuracy | Shared active macro-F1 | Unseen clips | Unseen accuracy |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 42 | 54.0 / 54 | 57 | 0.1579 | 57 | 0.1579 | 0.1181 | 0 | 0.0000 |
-| 1 | 7 | 39.0 / 39 | 57 | 0.1053 | 57 | 0.1053 | 0.0760 | 0 | 0.0000 |
-| 1 | 21 | 39.5 / 40 | 57 | 0.0877 | 57 | 0.0877 | 0.0667 | 0 | 0.0000 |
-| 1 | 123 | 26.5 / 27 | 57 | 0.1228 | 57 | 0.1228 | 0.0746 | 0 | 0.0000 |
-| 1 | 2026 | 9.0 / 9 | 57 | 0.0702 | 57 | 0.0702 | 0.0402 | 0 | 0.0000 |
+| 1 | 42 | 54.0 / 54 | 57 | 0.1579 | 57 | 0.1579 | 0.1181 | 0 | N/A |
+| 1 | 7 | 39.0 / 39 | 57 | 0.1053 | 57 | 0.1053 | 0.0760 | 0 | N/A |
+| 1 | 21 | 39.5 / 40 | 57 | 0.0877 | 57 | 0.0877 | 0.0667 | 0 | N/A |
+| 1 | 123 | 26.5 / 27 | 57 | 0.1228 | 57 | 0.1228 | 0.0746 | 0 | N/A |
+| 1 | 2026 | 9.0 / 9 | 57 | 0.0702 | 57 | 0.0702 | 0.0402 | 0 | N/A |
 | 2 | 42 | 54.5 / 55 | 63 | 0.0794 | 61 | 0.0820 | 0.0539 | 2 | 0.0000 |
 | 2 | 7 | 56.0 / 56 | 63 | 0.1111 | 61 | 0.1148 | 0.0790 | 2 | 0.0000 |
 | 2 | 21 | 47.0 / 47 | 63 | 0.0952 | 61 | 0.0984 | 0.0612 | 2 | 0.0000 |
 | 2 | 123 | 53.0 / 53 | 63 | 0.0952 | 61 | 0.0984 | 0.0560 | 2 | 0.0000 |
 | 2 | 2026 | 45.0 / 45 | 63 | 0.0794 | 61 | 0.0820 | 0.0478 | 2 | 0.0000 |
-| 3 | 42 | 35.0 / 35 | 60 | 0.2167 | 60 | 0.2167 | 0.1676 | 0 | 0.0000 |
-| 3 | 7 | 18.0 / 18 | 60 | 0.1667 | 60 | 0.1667 | 0.0951 | 0 | 0.0000 |
-| 3 | 21 | 39.5 / 40 | 60 | 0.2500 | 60 | 0.2500 | 0.1900 | 0 | 0.0000 |
-| 3 | 123 | 50.5 / 51 | 60 | 0.3833 | 60 | 0.3833 | 0.3159 | 0 | 0.0000 |
-| 3 | 2026 | 16.0 / 16 | 60 | 0.1333 | 60 | 0.1333 | 0.0611 | 0 | 0.0000 |
-| 4 | 42 | 24.0 / 24 | 58 | 0.1897 | 58 | 0.1897 | 0.1101 | 0 | 0.0000 |
-| 4 | 7 | 38.0 / 38 | 58 | 0.2931 | 58 | 0.2931 | 0.2138 | 0 | 0.0000 |
-| 4 | 21 | 29.0 / 29 | 58 | 0.2241 | 58 | 0.2241 | 0.1658 | 0 | 0.0000 |
-| 4 | 123 | 37.5 / 38 | 58 | 0.3103 | 58 | 0.3103 | 0.2328 | 0 | 0.0000 |
-| 4 | 2026 | 34.0 / 34 | 58 | 0.2069 | 58 | 0.2069 | 0.1590 | 0 | 0.0000 |
-| 5 | 42 | 28.5 / 29 | 60 | 0.2167 | 60 | 0.2167 | 0.1575 | 0 | 0.0000 |
-| 5 | 7 | 31.5 / 32 | 60 | 0.1833 | 60 | 0.1833 | 0.1179 | 0 | 0.0000 |
-| 5 | 21 | 29.0 / 29 | 60 | 0.1500 | 60 | 0.1500 | 0.0903 | 0 | 0.0000 |
-| 5 | 123 | 16.0 / 16 | 60 | 0.0833 | 60 | 0.0833 | 0.0639 | 0 | 0.0000 |
-| 5 | 2026 | 39.0 / 39 | 60 | 0.2000 | 60 | 0.2000 | 0.1411 | 0 | 0.0000 |
+| 3 | 42 | 35.0 / 35 | 60 | 0.2167 | 60 | 0.2167 | 0.1676 | 0 | N/A |
+| 3 | 7 | 18.0 / 18 | 60 | 0.1667 | 60 | 0.1667 | 0.0951 | 0 | N/A |
+| 3 | 21 | 39.5 / 40 | 60 | 0.2500 | 60 | 0.2500 | 0.1900 | 0 | N/A |
+| 3 | 123 | 50.5 / 51 | 60 | 0.3833 | 60 | 0.3833 | 0.3159 | 0 | N/A |
+| 3 | 2026 | 16.0 / 16 | 60 | 0.1333 | 60 | 0.1333 | 0.0611 | 0 | N/A |
+| 4 | 42 | 24.0 / 24 | 58 | 0.1897 | 58 | 0.1897 | 0.1101 | 0 | N/A |
+| 4 | 7 | 38.0 / 38 | 58 | 0.2931 | 58 | 0.2931 | 0.2138 | 0 | N/A |
+| 4 | 21 | 29.0 / 29 | 58 | 0.2241 | 58 | 0.2241 | 0.1658 | 0 | N/A |
+| 4 | 123 | 37.5 / 38 | 58 | 0.3103 | 58 | 0.3103 | 0.2328 | 0 | N/A |
+| 4 | 2026 | 34.0 / 34 | 58 | 0.2069 | 58 | 0.2069 | 0.1590 | 0 | N/A |
+| 5 | 42 | 28.5 / 29 | 60 | 0.2167 | 60 | 0.2167 | 0.1575 | 0 | N/A |
+| 5 | 7 | 31.5 / 32 | 60 | 0.1833 | 60 | 0.1833 | 0.1179 | 0 | N/A |
+| 5 | 21 | 29.0 / 29 | 60 | 0.1500 | 60 | 0.1500 | 0.0903 | 0 | N/A |
+| 5 | 123 | 16.0 / 16 | 60 | 0.0833 | 60 | 0.0833 | 0.0639 | 0 | N/A |
+| 5 | 2026 | 39.0 / 39 | 60 | 0.2000 | 60 | 0.2000 | 0.1411 | 0 | N/A |
 
 Full, shared-class, and unseen-class metrics include accuracy, macro precision/recall/F1, active macro precision/recall/F1, and per-class counts in the JSON file. Unseen true classes are not added to a model vocabulary; they are always incorrect and are reported separately from the closed-set shared-class scores.
 
@@ -237,6 +237,99 @@ Full, shared-class, and unseen-class metrics include accuracy, macro precision/r
 | 21 | 0.1620 ± 0.0730 | 0.1148 ± 0.0593 | 0.1614 ± 0.0737 | 296 | 2 |
 | 123 | 0.1996 ± 0.1375 | 0.1486 ± 0.1186 | 0.1990 ± 0.1381 | 296 | 2 |
 | 2026 | 0.1385 ± 0.0639 | 0.0898 ± 0.0558 | 0.1380 ± 0.0645 | 296 | 2 |
+
+## Unseen-class metrics and valid observations
+- N/A means there were no unseen-class samples for that run or aggregate; the metric is undefined. A displayed 0.0000 means samples were evaluated and none were correct. Run-level means and sample SDs exclude undefined runs.
+- Each valid-observation count below applies separately to accuracy, macro precision/recall/F1, and active macro precision/recall/F1. Pooled unseen accuracy uses clips as its denominator.
+- Fold 1: unseen samples = 0; pooled unseen accuracy = N/A (0/0).
+  - accuracy: N/A; valid run observations = 0.
+  - macro precision: N/A; valid run observations = 0.
+  - macro recall: N/A; valid run observations = 0.
+  - macro F1: N/A; valid run observations = 0.
+  - active macro precision: N/A; valid run observations = 0.
+  - active macro recall: N/A; valid run observations = 0.
+  - active macro F1: N/A; valid run observations = 0.
+- Fold 2: unseen samples = 10; pooled unseen accuracy = 0.0000 (0/10).
+  - accuracy: 0.0000 ± 0.0000; valid run observations = 5.
+  - macro precision: 0.0000 ± 0.0000; valid run observations = 5.
+  - macro recall: 0.0000 ± 0.0000; valid run observations = 5.
+  - macro F1: 0.0000 ± 0.0000; valid run observations = 5.
+  - active macro precision: 0.0000 ± 0.0000; valid run observations = 5.
+  - active macro recall: 0.0000 ± 0.0000; valid run observations = 5.
+  - active macro F1: 0.0000 ± 0.0000; valid run observations = 5.
+- Fold 3: unseen samples = 0; pooled unseen accuracy = N/A (0/0).
+  - accuracy: N/A; valid run observations = 0.
+  - macro precision: N/A; valid run observations = 0.
+  - macro recall: N/A; valid run observations = 0.
+  - macro F1: N/A; valid run observations = 0.
+  - active macro precision: N/A; valid run observations = 0.
+  - active macro recall: N/A; valid run observations = 0.
+  - active macro F1: N/A; valid run observations = 0.
+- Fold 4: unseen samples = 0; pooled unseen accuracy = N/A (0/0).
+  - accuracy: N/A; valid run observations = 0.
+  - macro precision: N/A; valid run observations = 0.
+  - macro recall: N/A; valid run observations = 0.
+  - macro F1: N/A; valid run observations = 0.
+  - active macro precision: N/A; valid run observations = 0.
+  - active macro recall: N/A; valid run observations = 0.
+  - active macro F1: N/A; valid run observations = 0.
+- Fold 5: unseen samples = 0; pooled unseen accuracy = N/A (0/0).
+  - accuracy: N/A; valid run observations = 0.
+  - macro precision: N/A; valid run observations = 0.
+  - macro recall: N/A; valid run observations = 0.
+  - macro F1: N/A; valid run observations = 0.
+  - active macro precision: N/A; valid run observations = 0.
+  - active macro recall: N/A; valid run observations = 0.
+  - active macro F1: N/A; valid run observations = 0.
+- Seed 42: unseen samples = 2; pooled unseen accuracy = 0.0000 (0/2).
+  - accuracy: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro precision: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro recall: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro F1: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro precision: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro recall: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro F1: 0.0000 (sample SD N/A); valid run observations = 1.
+- Seed 7: unseen samples = 2; pooled unseen accuracy = 0.0000 (0/2).
+  - accuracy: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro precision: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro recall: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro F1: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro precision: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro recall: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro F1: 0.0000 (sample SD N/A); valid run observations = 1.
+- Seed 21: unseen samples = 2; pooled unseen accuracy = 0.0000 (0/2).
+  - accuracy: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro precision: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro recall: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro F1: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro precision: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro recall: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro F1: 0.0000 (sample SD N/A); valid run observations = 1.
+- Seed 123: unseen samples = 2; pooled unseen accuracy = 0.0000 (0/2).
+  - accuracy: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro precision: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro recall: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro F1: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro precision: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro recall: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro F1: 0.0000 (sample SD N/A); valid run observations = 1.
+- Seed 2026: unseen samples = 2; pooled unseen accuracy = 0.0000 (0/2).
+  - accuracy: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro precision: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro recall: 0.0000 (sample SD N/A); valid run observations = 1.
+  - macro F1: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro precision: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro recall: 0.0000 (sample SD N/A); valid run observations = 1.
+  - active macro F1: 0.0000 (sample SD N/A); valid run observations = 1.
+- All 25 runs: unseen samples = 10; pooled unseen accuracy = 0.0000 (0/10).
+  - accuracy: 0.0000 ± 0.0000; valid run observations = 5.
+  - macro precision: 0.0000 ± 0.0000; valid run observations = 5.
+  - macro recall: 0.0000 ± 0.0000; valid run observations = 5.
+  - macro F1: 0.0000 ± 0.0000; valid run observations = 5.
+  - active macro precision: 0.0000 ± 0.0000; valid run observations = 5.
+  - active macro recall: 0.0000 ± 0.0000; valid run observations = 5.
+  - active macro F1: 0.0000 ± 0.0000; valid run observations = 5.
+- Equal-weight fold-macro unseen accuracy: 0.0000 (sample SD N/A); valid fold observations = 1.
 
 ## Overall and comparison with original Experiment 6B
 - Corrected 25-run shared accuracy pooled across clips: 0.1689 (250/1480).
@@ -261,6 +354,7 @@ Full, shared-class, and unseen-class metrics include accuracy, macro precision/r
 - Inner run manifests: 100; outer run manifests: 25.
 - Unique checkpoint paths: 125; unique training-config paths: 125.
 - Every run has its own atomic result manifest in its checkpoint directory; partially written or inconsistent artifacts are rejected and preserved while a new attempt path is used.
-- The outer metric records were independently recomputed from saved per-clip predictions; per-fold and per-seed aggregates were independently regenerated.
+- Existing shared/full metrics and predictions are preserved. Undefined unseen metrics were normalized to null, and unseen aggregates were regenerated with null observations excluded.
+- Existing per-run checkpoint manifests were preserved; the verifier accepts their legacy zero placeholders only when the corresponding unseen sample count is zero.
 - No inner checkpoint is reused for outer training; final models are initialized fresh and use no outer validation data.
 

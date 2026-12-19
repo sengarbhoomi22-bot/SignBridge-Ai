@@ -52,7 +52,8 @@
     "outer_validation_used": false,
     "final_epoch_rule": "median of four inner best epochs, nearest integer with halves rounded up",
     "inner_closed_set_validation": "exclude validation samples whose labels are absent from that inner training encoder",
-    "final_model": "fresh initialization; trained on all four development signers for the median-derived fixed epoch count"
+    "final_model": "fresh initialization; trained on all four development signers for the median-derived fixed epoch count",
+    "undefined_unseen_metrics": "null when unseen_samples is zero; undefined observations excluded from means and sample standard deviations"
   },
   "execution": {
     "training_processes_at_a_time": 1,
@@ -1345,13 +1346,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -3067,13 +3068,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -4794,13 +4795,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -6462,13 +6463,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -8028,13 +8029,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -19254,13 +19255,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -20917,13 +20918,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -22690,13 +22691,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -24518,13 +24519,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -26165,13 +26166,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -27842,13 +27843,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -29587,13 +29588,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -31275,13 +31276,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -33002,13 +33003,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -34721,13 +34722,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -36422,13 +36423,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -38154,13 +38155,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -39871,13 +39872,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -41523,13 +41524,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -43290,13 +43291,13 @@
             }
           },
           "unseen_metrics": {
-            "accuracy": 0.0,
-            "macro_precision": 0.0,
-            "macro_recall": 0.0,
-            "macro_f1": 0.0,
-            "active_macro_precision": 0.0,
-            "active_macro_recall": 0.0,
-            "active_macro_f1": 0.0,
+            "accuracy": null,
+            "macro_precision": null,
+            "macro_recall": null,
+            "macro_f1": null,
+            "active_macro_precision": null,
+            "active_macro_recall": null,
+            "active_macro_f1": null,
             "per_class": {}
           },
           "predictions": [
@@ -43955,52 +43956,60 @@
           },
           "unseen": {
             "accuracy": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "macro_precision": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "macro_recall": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "macro_f1": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "active_macro_precision": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "active_macro_recall": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "active_macro_f1": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             }
           }
         },
         "full_accuracy_pooled": 0.1088,
         "shared_accuracy_pooled": 0.1088,
-        "unseen_accuracy_pooled": 0.0
+        "unseen_accuracy_pooled": null,
+        "unseen_accuracy_pooled_valid_samples": 0
       },
       "2": {
         "run_count": 5,
@@ -44108,42 +44117,49 @@
           },
           "unseen": {
             "accuracy": {
+              "valid_observations": 5,
               "mean": 0.0,
               "std_sample": 0.0,
               "min": 0.0,
               "max": 0.0
             },
             "macro_precision": {
+              "valid_observations": 5,
               "mean": 0.0,
               "std_sample": 0.0,
               "min": 0.0,
               "max": 0.0
             },
             "macro_recall": {
+              "valid_observations": 5,
               "mean": 0.0,
               "std_sample": 0.0,
               "min": 0.0,
               "max": 0.0
             },
             "macro_f1": {
+              "valid_observations": 5,
               "mean": 0.0,
               "std_sample": 0.0,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_precision": {
+              "valid_observations": 5,
               "mean": 0.0,
               "std_sample": 0.0,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_recall": {
+              "valid_observations": 5,
               "mean": 0.0,
               "std_sample": 0.0,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_f1": {
+              "valid_observations": 5,
               "mean": 0.0,
               "std_sample": 0.0,
               "min": 0.0,
@@ -44153,7 +44169,8 @@
         },
         "full_accuracy_pooled": 0.0921,
         "shared_accuracy_pooled": 0.0951,
-        "unseen_accuracy_pooled": 0.0
+        "unseen_accuracy_pooled": 0.0,
+        "unseen_accuracy_pooled_valid_samples": 10
       },
       "3": {
         "run_count": 5,
@@ -44261,52 +44278,60 @@
           },
           "unseen": {
             "accuracy": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "macro_precision": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "macro_recall": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "macro_f1": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "active_macro_precision": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "active_macro_recall": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "active_macro_f1": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             }
           }
         },
         "full_accuracy_pooled": 0.23,
         "shared_accuracy_pooled": 0.23,
-        "unseen_accuracy_pooled": 0.0
+        "unseen_accuracy_pooled": null,
+        "unseen_accuracy_pooled_valid_samples": 0
       },
       "4": {
         "run_count": 5,
@@ -44414,52 +44439,60 @@
           },
           "unseen": {
             "accuracy": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "macro_precision": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "macro_recall": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "macro_f1": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "active_macro_precision": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "active_macro_recall": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "active_macro_f1": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             }
           }
         },
         "full_accuracy_pooled": 0.2448,
         "shared_accuracy_pooled": 0.2448,
-        "unseen_accuracy_pooled": 0.0
+        "unseen_accuracy_pooled": null,
+        "unseen_accuracy_pooled_valid_samples": 0
       },
       "5": {
         "run_count": 5,
@@ -44567,52 +44600,60 @@
           },
           "unseen": {
             "accuracy": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "macro_precision": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "macro_recall": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "macro_f1": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "active_macro_precision": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "active_macro_recall": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             },
             "active_macro_f1": {
-              "mean": 0.0,
-              "std_sample": 0.0,
-              "min": 0.0,
-              "max": 0.0
+              "valid_observations": 0,
+              "mean": null,
+              "std_sample": null,
+              "min": null,
+              "max": null
             }
           }
         },
         "full_accuracy_pooled": 0.1667,
         "shared_accuracy_pooled": 0.1667,
-        "unseen_accuracy_pooled": 0.0
+        "unseen_accuracy_pooled": null,
+        "unseen_accuracy_pooled_valid_samples": 0
       }
     },
     "per_seed": {
@@ -44722,44 +44763,51 @@
           },
           "unseen": {
             "accuracy": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_precision": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_recall": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_f1": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_precision": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_recall": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_f1": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             }
@@ -44767,7 +44815,8 @@
         },
         "full_accuracy_pooled": 0.1711,
         "shared_accuracy_pooled": 0.1723,
-        "unseen_accuracy_pooled": 0.0
+        "unseen_accuracy_pooled": 0.0,
+        "unseen_accuracy_pooled_valid_samples": 2
       },
       "7": {
         "run_count": 5,
@@ -44875,44 +44924,51 @@
           },
           "unseen": {
             "accuracy": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_precision": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_recall": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_f1": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_precision": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_recall": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_f1": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             }
@@ -44920,7 +44976,8 @@
         },
         "full_accuracy_pooled": 0.1711,
         "shared_accuracy_pooled": 0.1723,
-        "unseen_accuracy_pooled": 0.0
+        "unseen_accuracy_pooled": 0.0,
+        "unseen_accuracy_pooled_valid_samples": 2
       },
       "21": {
         "run_count": 5,
@@ -45028,44 +45085,51 @@
           },
           "unseen": {
             "accuracy": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_precision": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_recall": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_f1": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_precision": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_recall": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_f1": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             }
@@ -45073,7 +45137,8 @@
         },
         "full_accuracy_pooled": 0.1611,
         "shared_accuracy_pooled": 0.1622,
-        "unseen_accuracy_pooled": 0.0
+        "unseen_accuracy_pooled": 0.0,
+        "unseen_accuracy_pooled_valid_samples": 2
       },
       "123": {
         "run_count": 5,
@@ -45181,44 +45246,51 @@
           },
           "unseen": {
             "accuracy": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_precision": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_recall": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_f1": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_precision": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_recall": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_f1": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             }
@@ -45226,7 +45298,8 @@
         },
         "full_accuracy_pooled": 0.198,
         "shared_accuracy_pooled": 0.1993,
-        "unseen_accuracy_pooled": 0.0
+        "unseen_accuracy_pooled": 0.0,
+        "unseen_accuracy_pooled_valid_samples": 2
       },
       "2026": {
         "run_count": 5,
@@ -45334,44 +45407,51 @@
           },
           "unseen": {
             "accuracy": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_precision": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_recall": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "macro_f1": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_precision": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_recall": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             },
             "active_macro_f1": {
+              "valid_observations": 1,
               "mean": 0.0,
-              "std_sample": 0.0,
+              "std_sample": null,
               "min": 0.0,
               "max": 0.0
             }
@@ -45379,7 +45459,8 @@
         },
         "full_accuracy_pooled": 0.1376,
         "shared_accuracy_pooled": 0.1385,
-        "unseen_accuracy_pooled": 0.0
+        "unseen_accuracy_pooled": 0.0,
+        "unseen_accuracy_pooled_valid_samples": 2
       }
     },
     "overall_25_runs": {
@@ -45488,42 +45569,49 @@
         },
         "unseen": {
           "accuracy": {
+            "valid_observations": 5,
             "mean": 0.0,
             "std_sample": 0.0,
             "min": 0.0,
             "max": 0.0
           },
           "macro_precision": {
+            "valid_observations": 5,
             "mean": 0.0,
             "std_sample": 0.0,
             "min": 0.0,
             "max": 0.0
           },
           "macro_recall": {
+            "valid_observations": 5,
             "mean": 0.0,
             "std_sample": 0.0,
             "min": 0.0,
             "max": 0.0
           },
           "macro_f1": {
+            "valid_observations": 5,
             "mean": 0.0,
             "std_sample": 0.0,
             "min": 0.0,
             "max": 0.0
           },
           "active_macro_precision": {
+            "valid_observations": 5,
             "mean": 0.0,
             "std_sample": 0.0,
             "min": 0.0,
             "max": 0.0
           },
           "active_macro_recall": {
+            "valid_observations": 5,
             "mean": 0.0,
             "std_sample": 0.0,
             "min": 0.0,
             "max": 0.0
           },
           "active_macro_f1": {
+            "valid_observations": 5,
             "mean": 0.0,
             "std_sample": 0.0,
             "min": 0.0,
@@ -45533,7 +45621,8 @@
       },
       "full_accuracy_pooled": 0.1678,
       "shared_accuracy_pooled": 0.1689,
-      "unseen_accuracy_pooled": 0.0
+      "unseen_accuracy_pooled": 0.0,
+      "unseen_accuracy_pooled_valid_samples": 10
     },
     "fold_macro_average": {
       "shared_accuracy": {
@@ -45555,8 +45644,9 @@
         "max": 0.2448
       },
       "unseen_accuracy": {
+        "valid_observations": 1,
         "mean": 0.0,
-        "std_sample": 0.0,
+        "std_sample": null,
         "min": 0.0,
         "max": 0.0
       }

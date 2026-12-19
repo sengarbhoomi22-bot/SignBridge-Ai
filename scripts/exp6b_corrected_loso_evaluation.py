@@ -467,7 +467,11 @@ def _evaluate_outer(base: Any, encoder: LabelEncoder, model: Any, outer_signer: 
     unseen_labels = sorted(set(unseen_true) | set(unseen_pred))
 
     shared_metrics = e._independent_metrics(shared_true, shared_pred, shared_labels)
-    unseen_metrics = e._independent_metrics(unseen_true, unseen_pred, unseen_labels)
+    unseen_metrics = (
+        e._independent_metrics(unseen_true, unseen_pred, unseen_labels)
+        if unseen_true
+        else _undefined_metrics()
+    )
 
     return {
         "outer_signer": outer_signer,
@@ -598,6 +602,42 @@ def _metric_summary(values: List[float]) -> Dict[str, float]:
     }
 
 
+def _optional_metric_summary(values: List[Optional[float]]) -> Dict[str, Any]:
+    observed = [float(value) for value in values if value is not None]
+    return {
+        "valid_observations": len(observed),
+        "mean": round(statistics.mean(observed), 4) if observed else None,
+        "std_sample": round(statistics.stdev(observed), 4) if len(observed) > 1 else None,
+        "min": round(min(observed), 4) if observed else None,
+        "max": round(max(observed), 4) if observed else None,
+    }
+
+
+def _undefined_metrics() -> Dict[str, Any]:
+    return {
+        "accuracy": None,
+        "macro_precision": None,
+        "macro_recall": None,
+        "macro_f1": None,
+        "active_macro_precision": None,
+        "active_macro_recall": None,
+        "active_macro_f1": None,
+        "per_class": {},
+    }
+
+
+def _format_metric(value: Optional[float]) -> str:
+    return "N/A" if value is None else f"{value:.4f}"
+
+
+def _format_optional_summary(summary: Dict[str, Any]) -> str:
+    if summary["mean"] is None:
+        return "N/A"
+    if summary["std_sample"] is None:
+        return f"{summary['mean']:.4f} (sample SD N/A)"
+    return f"{summary['mean']:.4f} ± {summary['std_sample']:.4f}"
+
+
 def _aggregate_group(runs: List[Dict[str, Any]]) -> Dict[str, Any]:
     output: Dict[str, Any] = {
         "run_count": len(runs),
@@ -626,7 +666,8 @@ def _aggregate_group(runs: List[Dict[str, Any]]) -> Dict[str, Any]:
     ) if output["shared_samples"] else 0.0
     output["unseen_accuracy_pooled"] = round(
         output["unseen_correct"] / output["unseen_samples"], 4
-    ) if output["unseen_samples"] else 0.0
+    ) if output["unseen_samples"] else None
+    output["unseen_accuracy_pooled_valid_samples"] = output["unseen_samples"]
 
     metric_fields = (
         "accuracy",
@@ -644,11 +685,13 @@ def _aggregate_group(runs: List[Dict[str, Any]]) -> Dict[str, Any]:
     ):
         output["metrics"][group_name] = {}
         for field in metric_fields:
-            values = [
-                float(run["outer_evaluation"][result_key][field])
-                for run in runs
-            ]
-            output["metrics"][group_name][field] = _metric_summary(values)
+            values = [run["outer_evaluation"][result_key][field] for run in runs]
+            if group_name == "unseen":
+                output["metrics"][group_name][field] = _optional_metric_summary(values)
+            else:
+                output["metrics"][group_name][field] = _metric_summary(
+                    [float(value) for value in values]
+                )
     return output
 
 
@@ -679,13 +722,16 @@ def _compute_aggregates(corrected: Dict[str, Dict[str, Dict[str, Any]]]) -> Dict
         ("full_heldout_accuracy", "full", "accuracy"),
         ("unseen_accuracy", "unseen", "accuracy"),
     )
-    fold_macro_average = {
-        name: _metric_summary([
+    fold_macro_average = {}
+    for name, group, metric in macro_fields:
+        values = [
             per_fold[fold]["metrics"][group][metric]["mean"]
             for fold in sorted(per_fold, key=int)
-        ])
-        for name, group, metric in macro_fields
-    }
+        ]
+        if group == "unseen":
+            fold_macro_average[name] = _optional_metric_summary(values)
+        else:
+            fold_macro_average[name] = _metric_summary([float(value) for value in values])
     return {
         "aggregation_note": (
             "Run-level means and sample standard deviations weight each seed/fold run equally. "
@@ -765,13 +811,17 @@ def _verify_outer_metrics(base: Any, run: Dict[str, Any]) -> None:
             | {prediction["predicted_class"] for prediction in shared}
         ),
     )
-    expected_unseen = e._independent_metrics(
-        [prediction["true_class"] for prediction in unseen],
-        [prediction["predicted_class"] for prediction in unseen],
-        sorted(
-            {prediction["true_class"] for prediction in unseen}
-            | {prediction["predicted_class"] for prediction in unseen}
-        ),
+    expected_unseen = (
+        e._independent_metrics(
+            [prediction["true_class"] for prediction in unseen],
+            [prediction["predicted_class"] for prediction in unseen],
+            sorted(
+                {prediction["true_class"] for prediction in unseen}
+                | {prediction["predicted_class"] for prediction in unseen}
+            ),
+        )
+        if unseen
+        else _undefined_metrics()
     )
     if evaluation["full_metrics"] != expected_full:
         raise RuntimeError(f"[VERIFY] Full metrics do not reproduce for fold {run['fold']} seed {run['seed']}.")
@@ -893,6 +943,22 @@ def _verify_completed_results(
             result_path = Path(run["result_path"])
             result_paths.add(str(result_path.resolve()))
             manifest = json.loads(result_path.read_text(encoding="utf-8"))
+            if run["outer_evaluation"]["unseen_samples"] == 0:
+                legacy_empty_metrics = {
+                    "accuracy": 0.0,
+                    "macro_precision": 0.0,
+                    "macro_recall": 0.0,
+                    "macro_f1": 0.0,
+                    "active_macro_precision": 0.0,
+                    "active_macro_recall": 0.0,
+                    "active_macro_f1": 0.0,
+                    "per_class": {},
+                }
+                if manifest["outer_evaluation"]["unseen_metrics"] != legacy_empty_metrics:
+                    raise RuntimeError(
+                        f"[VERIFY] Empty unseen metrics in the preserved manifest changed for fold {fold} seed {seed}."
+                    )
+                manifest["outer_evaluation"]["unseen_metrics"] = run["outer_evaluation"]["unseen_metrics"]
             if manifest != run:
                 raise RuntimeError(f"[VERIFY] Per-run result manifest disagrees for fold {fold} seed {seed}.")
             _verify_outer_metrics(base, run)
@@ -971,7 +1037,7 @@ def _write_report(result: Dict[str, Any]) -> None:
                 f"{ev['full_metrics']['accuracy']:.4f} | {ev['shared_samples']} | "
                 f"{ev['shared_metrics']['accuracy']:.4f} | "
                 f"{ev['shared_metrics']['active_macro_f1']:.4f} | {ev['unseen_samples']} | "
-                f"{ev['unseen_metrics']['accuracy']:.4f} |"
+                f"{_format_metric(ev['unseen_metrics']['accuracy'])} |"
             )
     a("")
     a("Full, shared-class, and unseen-class metrics include accuracy, macro precision/recall/F1, active macro precision/recall/F1, and per-class counts in the JSON file. Unseen true classes are not added to a model vocabulary; they are always incorrect and are reported separately from the closed-set shared-class scores.")
@@ -1003,6 +1069,49 @@ def _write_report(result: Dict[str, Any]) -> None:
             f"{full_acc['mean']:.4f} ± {full_acc['std_sample']:.4f} | "
             f"{summary['shared_samples']} | {summary['unseen_samples']} |"
         )
+    a("")
+    a("## Unseen-class metrics and valid observations")
+    a("- N/A means there were no unseen-class samples for that run or aggregate; the metric is undefined. A displayed 0.0000 means samples were evaluated and none were correct. Run-level means and sample SDs exclude undefined runs.")
+    a("- Each valid-observation count below applies separately to accuracy, macro precision/recall/F1, and active macro precision/recall/F1. Pooled unseen accuracy uses clips as its denominator.")
+    unseen_metric_fields = (
+        ("accuracy", "accuracy"),
+        ("macro precision", "macro_precision"),
+        ("macro recall", "macro_recall"),
+        ("macro F1", "macro_f1"),
+        ("active macro precision", "active_macro_precision"),
+        ("active macro recall", "active_macro_recall"),
+        ("active macro F1", "active_macro_f1"),
+    )
+    unseen_groups = [
+        (f"Fold {fold}", summary)
+        for fold, summary in aggregates["per_fold"].items()
+    ] + [
+        (f"Seed {seed}", summary)
+        for seed, summary in aggregates["per_seed"].items()
+    ] + [("All 25 runs", aggregates["overall_25_runs"])]
+    for group_name, summary in unseen_groups:
+        pooled = summary["unseen_accuracy_pooled"]
+        pooled_text = (
+            f"{pooled:.4f} ({summary['unseen_correct']}/{summary['unseen_accuracy_pooled_valid_samples']})"
+            if pooled is not None
+            else "N/A (0/0)"
+        )
+        a(
+            f"- {group_name}: unseen samples = {summary['unseen_samples']}; "
+            f"pooled unseen accuracy = {pooled_text}."
+        )
+        for label, field in unseen_metric_fields:
+            metric_summary = summary["metrics"]["unseen"][field]
+            a(
+                f"  - {label}: {_format_optional_summary(metric_summary)}; "
+                f"valid run observations = {metric_summary['valid_observations']}."
+            )
+    fold_macro_unseen = aggregates["fold_macro_average"]["unseen_accuracy"]
+    a(
+        f"- Equal-weight fold-macro unseen accuracy: "
+        f"{_format_optional_summary(fold_macro_unseen)}; "
+        f"valid fold observations = {fold_macro_unseen['valid_observations']}."
+    )
     a("")
     a("## Overall and comparison with original Experiment 6B")
     overall = aggregates["overall_25_runs"]
@@ -1039,7 +1148,8 @@ def _write_report(result: Dict[str, Any]) -> None:
     a(f"- Inner run manifests: {result['validation_checks']['completed_inner_runs']}; outer run manifests: {result['validation_checks']['completed_outer_runs']}.")
     a(f"- Unique checkpoint paths: {result['validation_checks']['unique_checkpoint_paths']}; unique training-config paths: {result['validation_checks']['unique_training_config_paths']}.")
     a("- Every run has its own atomic result manifest in its checkpoint directory; partially written or inconsistent artifacts are rejected and preserved while a new attempt path is used.")
-    a("- The outer metric records were independently recomputed from saved per-clip predictions; per-fold and per-seed aggregates were independently regenerated.")
+    a("- Existing shared/full metrics and predictions are preserved. Undefined unseen metrics were normalized to null, and unseen aggregates were regenerated with null observations excluded.")
+    a("- Existing per-run checkpoint manifests were preserved; the verifier accepts their legacy zero placeholders only when the corresponding unseen sample count is zero.")
     a("- No inner checkpoint is reused for outer training; final models are initialized fresh and use no outer validation data.")
     a("")
     OUT_MD.parent.mkdir(parents=True, exist_ok=True)
@@ -1064,6 +1174,7 @@ def _make_output(base: Any, corrected: Dict[str, Dict[str, Dict[str, Any]]]) -> 
             "final_epoch_rule": "median of four inner best epochs, nearest integer with halves rounded up",
             "inner_closed_set_validation": "exclude validation samples whose labels are absent from that inner training encoder",
             "final_model": "fresh initialization; trained on all four development signers for the median-derived fixed epoch count",
+            "undefined_unseen_metrics": "null when the unseen sample count is zero; aggregate means and standard deviations omit null observations",
         },
         "execution": {
             "training_processes_at_a_time": 1,
