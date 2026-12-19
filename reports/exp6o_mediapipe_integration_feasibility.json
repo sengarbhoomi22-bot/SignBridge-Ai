@@ -1,0 +1,170 @@
+{
+  "experiment": "6O",
+  "title": "PyAV and MediaPipe Landmark Extraction Integration Feasibility",
+  "scope": "read-only source and research-artifact feasibility investigation",
+  "verdict": {
+    "isolated_prototype": "feasible_with_guardrails",
+    "production_integration": "not_ready",
+    "summary": "A separate PyAV-to-MediaPipe prototype can preserve the existing 229D representation, but decoder/feature parity, source-format decode completeness, and performance remain unverified."
+  },
+  "current_pipeline": {
+    "decoder": "OpenCV VideoCapture",
+    "fps_selection": "CAP_PROP_FPS or FPS_EXPECTED; chosen-rate provenance is not recorded",
+    "declared_frame_count": {
+      "read": true,
+      "serialized_in_clip_metadata": false,
+      "compared_with_decoded_count": false
+    },
+    "image_flow": [
+      "decoded BGR frame",
+      "optional existing metadata/dimension-gated orientation correction",
+      "OpenCV BGR-to-RGB conversion",
+      "MediaPipe SRGB image"
+    ],
+    "mediapipe": {
+      "api": "MediaPipe Tasks",
+      "running_mode": "VIDEO",
+      "fresh_tasks_per_clip": true,
+      "hand_task": {
+        "max_hands": 2,
+        "detection_confidence": 0.5,
+        "presence_confidence": 0.5,
+        "tracking_confidence": 0.5
+      },
+      "pose_task": {
+        "detection_confidence": 0.5,
+        "presence_confidence": 0.5,
+        "tracking_confidence": 0.5,
+        "segmentation_masks": false
+      },
+      "per_frame_timestamp": "int(frame_index * (1000 / selected_fps))",
+      "same_image_and_timestamp_for_both_tasks": true
+    },
+    "features": {
+      "dimension": 229,
+      "layout": "left hand 63 + right hand 63 + pose 99 + indicators 4",
+      "indicator_order": [
+        "m_left",
+        "m_right",
+        "m_pose",
+        "m_norm"
+      ],
+      "presence_mask_shape": [
+        "T",
+        4
+      ],
+      "missing_landmarks": "zero-filled group with presence indicators"
+    },
+    "error_behavior": {
+      "detector_exceptions": "caught and converted to absent detector result without recording exception details",
+      "failed_video_read": "terminates loop without distinguishing EOF from decode/read error",
+      "feature_row_on_successful_read": "appended even when detections are absent or detector calls raise",
+      "per_frame_error_status": "not serialized"
+    }
+  },
+  "proposed_alignment": {
+    "one_envelope_per_decoded_frame": true,
+    "decoder_output_index": "zero-based yielded-frame ordinal; not a source-file frame index",
+    "source_frame_index": null,
+    "source_pts": "nullable raw PTS from the same decoded frame",
+    "source_time_base": "nullable rational time base from the same decoded frame",
+    "source_timestamp_seconds": "PTS multiplied by a valid rational time base; otherwise null",
+    "mediapipe_clock": "separate compatibility clock using the existing FPS/index rule for initial parity work",
+    "feature_index": "explicit mapping to a 229D row; preferred invariant is one row per yielded frame",
+    "failure_mapping": "never compact/drop a failed frame silently; retain an explicit frame status and quarantine the clip",
+    "clock_policy": "do not substitute source PTS for the MediaPipe clock in the initial parity comparison"
+  },
+  "feature_parity": {
+    "status": "NOT TESTED",
+    "media_processed": false,
+    "mediapipe_inference_run": false,
+    "proposed_comparison": [
+      "Synthetic CFR, VFR, and irregular-interval media with unique frame markers",
+      "OpenCV-versus-PyAV counts, ordering, dimensions, marker identity, and RGB pixel differences",
+      "Identical MediaPipe assets/settings and compatibility-clock values in fresh sessions",
+      "Pose landmarks; hand landmarks matched by handedness; presence indicators; normalized 229D rows",
+      "Separate legacy-clock and source-PTS-clock arm only in a distinct experiment",
+      "Repeated same-hardware measurements of decode, conversion, MediaPipe, normalization, and total runtime"
+    ],
+    "expected_difference_sources": [
+      "decoder backend and pixel conversion",
+      "color range/chroma rounding",
+      "orientation metadata handling",
+      "frame drops, concealment, ordering, or dimensions",
+      "processing timestamp and tracker-state differences"
+    ]
+  },
+  "failure_policy": {
+    "missing_pts": "preserve null; compatibility-clock processing may continue; timing-ineligible",
+    "duplicate_or_decreasing_pts": "preserve raw values; timing-ineligible; do not sort or repair",
+    "invalid_time_base": "preserve raw data when available; do not convert to seconds",
+    "unverified_decode_completion": "review-only; not eligible for default training or temporal analysis",
+    "trusted_count_mismatch_or_decode_error": "quarantine and mark training suitability false",
+    "genuine_missing_landmarks": "retain row and existing zero/presence semantics",
+    "mediapipe_exception": "record task and frame; do not disguise as ordinary no-detection; quarantine by default",
+    "conversion_or_feature_failure": "record frame index and failure status; quarantine; any placeholder row must have zero presence indicators",
+    "alignment_mismatch": "reject or quarantine before serialization"
+  },
+  "backward_compatibility": {
+    "feature_shape": [
+      "T",
+      229
+    ],
+    "presence_mask_shape": [
+      "T",
+      4
+    ],
+    "existing_archive_keys_preserved": [
+      "features",
+      "presence_mask",
+      "metadata"
+    ],
+    "timing_arrays": "optional, additive, versioned, and opt-in",
+    "current_loader": "loads features, optional presence mask, and JSON metadata; ignores extra timing arrays",
+    "current_collator": "continues to provide 229D features, lengths, four presence values, padding mask, and metadata; does not collate timing",
+    "loader_qc_requirements": [
+      "qc_pass",
+      "suitability_for_training where applicable",
+      "signer_identity_verified where applicable"
+    ],
+    "training_or_model_dimension_change": false,
+    "legacy_tensor_rewrite": false
+  },
+  "performance": {
+    "status": "NOT MEASURED",
+    "expected_considerations": [
+      "PyAV frame-to-BGR conversion may add CPU work",
+      "OpenCV and FFmpeg conversion paths can yield different pixels",
+      "preserve one-frame-at-a-time processing to bound memory",
+      "PyAV is not currently listed in backend/requirements-ml.txt",
+      "validate pinned Windows wheels and runtime before dependency adoption"
+    ]
+  },
+  "unverified_items": [
+    "OpenCV/PyAV frame count, order, orientation, and pixel parity",
+    "MediaPipe landmark, handedness, indicator, and normalized feature parity",
+    "source-file frame-index recovery",
+    "decode completeness on representative source containers and codecs",
+    "decoder-level missing-PTS and decreasing-PTS behavior for tested media formats",
+    "MediaPipe behavior with source PTS and timestamp rounding collisions",
+    "CPU performance, memory, and Windows packaging impact",
+    "timing-aware loader and per-frame failure-status implementation"
+  ],
+  "safety_and_verification": {
+    "production_code_modified": false,
+    "project_dependencies_modified": false,
+    "dataset_or_tensor_accessed": false,
+    "held_out_or_test_partition_accessed": false,
+    "checkpoint_or_mediapipe_asset_loaded": false,
+    "training_or_inference_run": false,
+    "video_decoding_run": false,
+    "experiment_6f_files_or_process_accessed": false,
+    "experiment_6f_state_checked": false,
+    "notes": "The investigation used source and existing research artifacts only. Experiment 6F was not inspected or interacted with; its process state was not checked."
+  },
+  "readiness": {
+    "isolated_synthetic_prototype": "ready_to_proceed_as_a_separate_authorized_task",
+    "production_adoption": "blocked_pending_parity_completeness_and_performance_evidence"
+  },
+  "report": "docs/exp6o-mediapipe-integration-feasibility.md"
+}
