@@ -1094,11 +1094,23 @@ def _aggregate_arm(arm_runs: Dict[int, Dict[int, Dict[str, Any]]]) -> Dict[str, 
         }
         for label, counts in sorted(per_class_counts.items())
     }
-    durations = [
-        float(run["training_duration_sec"])
-        + sum(float(row["training_duration_sec"]) for row in run["selected_inner_epochs"])
-        for run in outer_runs
-    ]
+    durations: List[float] = []
+    timing_available = True
+    for run in outer_runs:
+        run_duration_values = [run.get("training_duration_sec")]
+        run_duration_values.extend(row.get("training_duration_sec") for row in run.get("inner_runs", []))
+        if any(
+            not isinstance(value, (int, float))
+            or isinstance(value, bool)
+            or not math.isfinite(float(value))
+            or float(value) < 0
+            for value in run_duration_values
+        ):
+            timing_available = False
+            break
+        durations.append(sum(float(value) for value in run_duration_values))
+    total_training_seconds = sum(durations) if timing_available else None
+    mean_training_seconds = _mean(durations) if timing_available and durations else None
     inference_seconds = sum(
         float(run["outer_evaluation"]["forward_inference_seconds"]) for run in outer_runs
     )
@@ -1130,8 +1142,8 @@ def _aggregate_arm(arm_runs: Dict[int, Dict[int, Dict[str, Any]]]) -> Dict[str, 
         },
         "per_class_full": per_class,
         "timing": {
-            "total_training_seconds_all_fits": sum(durations),
-            "mean_training_seconds_per_outer_run_including_its_inner_fits": _mean(durations),
+            "total_training_seconds_all_fits": total_training_seconds,
+            "mean_training_seconds_per_outer_run_including_its_inner_fits": mean_training_seconds,
             "total_outer_forward_inference_seconds": inference_seconds,
             "mean_outer_forward_inference_seconds_per_run": inference_seconds / len(outer_runs)
             if outer_runs
@@ -1442,6 +1454,28 @@ def _build_report(payload: Dict[str, Any]) -> str:
                 f"{stats['normalized_entropy']['mean']:.4f} | {stats['effective_frames']['mean']:.4f} | "
                 f"{stats['max_weight']['mean']:.4f} | {stats['top5_weight_mass']['mean']:.4f} |"
             )
+    mean_training_seconds = arms["mean"]["timing"]["total_training_seconds_all_fits"]
+    attention_training_seconds = arms["attention"]["timing"]["total_training_seconds_all_fits"]
+    mean_training_text = (
+        f"{mean_training_seconds:.2f}" if isinstance(mean_training_seconds, (int, float)) else "unavailable"
+    )
+    attention_training_text = (
+        f"{attention_training_seconds:.2f}" if isinstance(attention_training_seconds, (int, float)) else "unavailable"
+    )
+    precision_recall_rows = []
+    for arm in ARMS:
+        values = [
+            run["outer_evaluation"]["full_metrics"]
+            for fold_runs in payload["runs"][arm].values()
+            for run in fold_runs.values()
+        ]
+        precision = [float(row["active_macro_precision"]) for row in values]
+        recall = [float(row["active_macro_recall"]) for row in values]
+        precision_recall_rows.append(
+            f"| {arm.title()} | {_mean(precision):.4f} | "
+            f"{statistics.pstdev(precision):.4f} | {_mean(recall):.4f} | "
+            f"{statistics.pstdev(recall):.4f} |"
+        )
     lines.extend(
         [
             "",
@@ -1449,8 +1483,16 @@ def _build_report(payload: Dict[str, Any]) -> str:
             "",
             "| Arm | Total training time across all 125 fits (seconds) | Mean outer inference forward time per run (seconds) |",
             "|---|---:|---:|",
-            f"| Mean | {arms['mean']['timing']['total_training_seconds_all_fits']:.2f} | {arms['mean']['timing']['mean_outer_forward_inference_seconds_per_run']:.6f} |",
-            f"| Attention | {arms['attention']['timing']['total_training_seconds_all_fits']:.2f} | {arms['attention']['timing']['mean_outer_forward_inference_seconds_per_run']:.6f} |",
+            f"| Mean | {mean_training_text} | {arms['mean']['timing']['mean_outer_forward_inference_seconds_per_run']:.6f} |",
+            f"| Attention | {attention_training_text} | {arms['attention']['timing']['mean_outer_forward_inference_seconds_per_run']:.6f} |",
+            "",
+            "## Run-level precision and recall",
+            "",
+            "The values below are summaries of saved full-metric active macro precision and recall for 25 outer runs; they are not pooled or statistical confidence intervals.",
+            "",
+            "| Arm | Active macro precision mean | Population std. dev. | Active macro recall mean | Population std. dev. |",
+            "|---|---:|---:|---:|---:|",
+            *precision_recall_rows,
             "",
             "## Limitations",
             "",
@@ -1857,8 +1899,8 @@ def _verify_final_payload(payload: Dict[str, Any], base: Any) -> None:
         if mean_config != attention_config:
             raise RuntimeError(f"Paired saved training configs differ beyond pooling/output/duration at {key}.")
     _verify_pair_initializations(normalized_runs)
-    expected_shared = payload["arms"]["mean"]["pooled"]["shared_class_sample_count"]
-    if expected_shared != payload["arms"]["attention"]["pooled"]["shared_class_sample_count"]:
+    expected_shared = payload["arms"]["mean"]["pooled"]["shared_class_support"]
+    if expected_shared != payload["arms"]["attention"]["pooled"]["shared_class_support"]:
         raise RuntimeError("Matched arms have different pooled shared-class denominators.")
     for arm in ARMS:
         reconstructed = _aggregate_arm(normalized_runs[arm])
