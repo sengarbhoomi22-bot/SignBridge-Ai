@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MediaPipe 229D Browser Probe</title>
+</head>
+<body>
+  <h1>MediaPipe 229D Browser Probe</h1>
+  <p>Select the exact video file supplied to the Python runner. This page does not upload or store the video.</p>
+  <input id="video-file" type="file" accept="video/*">
+  <button id="run" type="button">Run browser extraction</button>
+  <button id="download" type="button" disabled>Download JSON</button>
+  <pre id="status">Waiting for video.</pre>
+  <video id="video" muted playsinline hidden></video>
+
+  <script type="module">
+    import {
+      FilesetResolver,
+      HandLandmarker,
+      PoseLandmarker,
+    } from "../../frontend/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs";
+
+    const status = document.querySelector("#status");
+    const input = document.querySelector("#video-file");
+    const runButton = document.querySelector("#run");
+    const downloadButton = document.querySelector("#download");
+    const video = document.querySelector("#video");
+    let resultPayload = null;
+
+    const serializeLandmarks = (landmarks) =>
+      (landmarks || []).map((landmark) => ({
+        x: landmark.x,
+        y: landmark.y,
+        z: landmark.z,
+        visibility: landmark.visibility,
+        presence: landmark.presence,
+      }));
+
+    const serializeCategories = (categories) =>
+      (categories || []).map((category) => ({
+        category_name: category.categoryName,
+        score: category.score,
+      }));
+
+    runButton.addEventListener("click", async () => {
+      const file = input.files[0];
+      if (!file) {
+        status.textContent = "Select a video first.";
+        return;
+      }
+
+      runButton.disabled = true;
+      downloadButton.disabled = true;
+      status.textContent = "Loading MediaPipe...";
+      const vision = await FilesetResolver.forVisionTasks("../../frontend/public/mediapipe-wasm");
+      const [handLandmarker, poseLandmarker] = await Promise.all([
+        HandLandmarker.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: "../../frontend/public/models/hand_landmarker.task" },
+          runningMode: "VIDEO",
+          numHands: 2,
+          minHandDetectionConfidence: 0.5,
+          minHandPresenceConfidence: 0.5,
+          minTrackingConfidence: 0.5,
+        }),
+        PoseLandmarker.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: "../../frontend/public/models/pose_landmarker_lite.task" },
+          runningMode: "VIDEO",
+          numPoses: 1,
+          minPoseDetectionConfidence: 0.5,
+          minPosePresenceConfidence: 0.5,
+          minTrackingConfidence: 0.5,
+          outputSegmentationMasks: false,
+        }),
+      ]);
+
+      video.src = URL.createObjectURL(file);
+      await new Promise((resolve, reject) => {
+        video.onloadedmetadata = resolve;
+        video.onerror = () => reject(new Error("Could not load video."));
+      });
+      await video.play();
+
+      const frames = [];
+      let frameIndex = 0;
+      let lastTimestamp = -1;
+      const processFrame = () => {
+        const compatibilityTimestamp = Math.max(
+          lastTimestamp + 1,
+          Math.round(video.currentTime * 1000)
+        );
+        lastTimestamp = compatibilityTimestamp;
+        const handResult = handLandmarker.detectForVideo(video, compatibilityTimestamp);
+        const poseResult = poseLandmarker.detectForVideo(video, compatibilityTimestamp);
+        frames.push({
+          frame_index: frameIndex,
+          timestamp_ms: compatibilityTimestamp,
+          hands: (handResult.landmarks || []).map(serializeLandmarks),
+          handedness: (handResult.handedness || []).map(serializeCategories),
+          pose_landmarks: poseResult.landmarks?.[0] ? serializeLandmarks(poseResult.landmarks[0]) : [],
+          world_hand_landmarks: (handResult.worldLandmarks || []).map(serializeLandmarks),
+          world_pose_landmarks: poseResult.worldLandmarks?.[0]
+            ? serializeLandmarks(poseResult.worldLandmarks[0])
+            : [],
+        });
+        frameIndex += 1;
+        if (!video.ended) {
+          video.requestVideoFrameCallback(processFrame);
+        } else {
+          finish();
+        }
+      };
+
+      const finish = () => {
+        resultPayload = {
+          schema_version: "mediapipe-browser-1",
+          source_file: file.name,
+          video_width: video.videoWidth,
+          video_height: video.videoHeight,
+          duration_seconds: video.duration,
+          runtime: "@mediapipe/tasks-vision@1.5.0",
+          frames,
+        };
+        status.textContent = `Completed ${frames.length} frames. Download JSON for Python comparison.`;
+        downloadButton.disabled = false;
+        runButton.disabled = false;
+        handLandmarker.close();
+        poseLandmarker.close();
+      };
+
+      video.requestVideoFrameCallback(processFrame);
+    });
+
+    downloadButton.addEventListener("click", () => {
+      if (!resultPayload) return;
+      const blob = new Blob([JSON.stringify(resultPayload, null, 2)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "browser_mediapipe_records.json";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+  </script>
+</body>
+</html>
