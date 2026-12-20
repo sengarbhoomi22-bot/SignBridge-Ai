@@ -1,6 +1,26 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Camera, Volume2 } from 'lucide-react';
+import {
+  FilesetResolver,
+  HandLandmarker,
+  PoseLandmarker,
+} from '@mediapipe/tasks-vision';
 import { CONTEXT_SAMPLES } from '../utils/constants';
+
+const POSE_CONNECTIONS = [
+  [0, 1], [1, 2], [2, 3], [3, 7], [0, 4], [4, 5], [5, 6], [6, 8],
+  [9, 10], [11, 12], [11, 13], [13, 15], [15, 17], [15, 19], [15, 21],
+  [12, 14], [14, 16], [16, 18], [16, 20], [16, 22], [11, 23], [12, 24],
+  [23, 24], [23, 25], [25, 27], [27, 29], [27, 31], [24, 26], [26, 28],
+  [28, 30], [28, 32],
+];
+const HAND_CONNECTIONS = [
+  [0, 1], [1, 2], [2, 3], [3, 4],
+  [0, 5], [5, 6], [6, 7], [7, 8],
+  [5, 9], [9, 10], [10, 11], [11, 12],
+  [9, 13], [13, 14], [14, 15], [15, 16],
+  [13, 17], [0, 17], [17, 18], [18, 19], [19, 20],
+];
 
 export default function WalkthroughModal({
   isOpen,
@@ -18,9 +38,19 @@ export default function WalkthroughModal({
   const [speechStatus, setSpeechStatus] = useState(
     'Speech plays only after clicking Confirm & Speak.'
   );
+  const [landmarkStatus, setLandmarkStatus] = useState({
+    hands: 0,
+    pose: false,
+    processing: 'Idle',
+    fps: 0,
+  });
 
   const videoRef = useRef(null);
+  const overlayRef = useRef(null);
   const streamRef = useRef(null);
+  const cameraRequestRef = useRef(0);
+  const landmarkerRef = useRef(null);
+  const animationFrameRef = useRef(null);
   const modalContentRef = useRef(null);
 
   // Sync initialDomain when modal opens
@@ -53,6 +83,7 @@ export default function WalkthroughModal({
 
   // Safe camera cleanup helper
   const stopCameraStream = () => {
+    cameraRequestRef.current += 1;
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((track) => {
         try {
@@ -83,23 +114,293 @@ export default function WalkthroughModal({
     }
 
     try {
+      const requestId = ++cameraRequestRef.current;
       setCameraStatus('Requesting on-demand camera permission...');
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: 'user' },
         audio: false,
       });
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
+      if (cameraRequestRef.current !== requestId) {
+        stream.getTracks().forEach((track) => track.stop());
+        console.info('[camera] Permission completed after camera request was cancelled.');
+        return;
       }
+      const videoTracks = stream.getVideoTracks();
+      const activeVideoTracks = videoTracks.filter((track) => track.readyState === 'live');
+      console.info('[camera] getUserMedia resolved', {
+        videoTracks: videoTracks.length,
+        activeVideoTracks: activeVideoTracks.length,
+      });
+      if (activeVideoTracks.length === 0) {
+        stream.getTracks().forEach((track) => track.stop());
+        throw new Error('No active video track was returned.');
+      }
+      streamRef.current = stream;
       setCameraActive(true);
       setCameraStatus('Camera active for framing check. Not stored.');
     } catch (err) {
-      console.warn('Camera access denied or unavailable:', err);
+      console.warn('[camera] Camera access denied or unavailable:', err);
       setCameraActive(false);
       setCameraStatus('Camera permission denied or camera unavailable.');
     }
   };
+
+  useEffect(() => {
+    if (!cameraActive) {
+      return undefined;
+    }
+
+    const video = videoRef.current;
+    const stream = streamRef.current;
+    if (!video || !stream) {
+      console.warn('[camera] Preview element or MediaStream unavailable after activation.', {
+        videoMounted: Boolean(video),
+        streamAvailable: Boolean(stream),
+      });
+      return undefined;
+    }
+
+    const handleLoadedMetadata = () => {
+      console.info('[camera] Video metadata loaded', {
+        videoWidth: video.videoWidth,
+        videoHeight: video.videoHeight,
+        readyState: video.readyState,
+      });
+    };
+    video.addEventListener('loadedmetadata', handleLoadedMetadata);
+    video.srcObject = stream;
+
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise
+        .then(() => {
+          console.info('[camera] video.play() succeeded', {
+            paused: video.paused,
+            readyState: video.readyState,
+            videoWidth: video.videoWidth,
+            videoHeight: video.videoHeight,
+          });
+        })
+        .catch((err) => {
+          console.warn('[camera] video.play() failed:', err);
+          setCameraStatus('Camera stream connected, but video playback was blocked.');
+        });
+    }
+
+    let cancelled = false;
+    const initializeAndProcess = async () => {
+      setLandmarkStatus((current) => ({ ...current, processing: 'Loading models' }));
+      try {
+        const vision = await FilesetResolver.forVisionTasks('/mediapipe-wasm');
+        if (cancelled) return;
+        const [handLandmarker, poseLandmarker] = await Promise.all([
+          HandLandmarker.createFromOptions(vision, {
+            baseOptions: { modelAssetPath: '/models/hand_landmarker.task' },
+            runningMode: 'VIDEO',
+            numHands: 2,
+            minHandDetectionConfidence: 0.5,
+            minHandPresenceConfidence: 0.5,
+            minTrackingConfidence: 0.5,
+          }),
+          PoseLandmarker.createFromOptions(vision, {
+            baseOptions: { modelAssetPath: '/models/pose_landmarker_lite.task' },
+            runningMode: 'VIDEO',
+            numPoses: 1,
+            minPoseDetectionConfidence: 0.5,
+            minPosePresenceConfidence: 0.5,
+            minTrackingConfidence: 0.5,
+            outputSegmentationMasks: false,
+          }),
+        ]);
+        if (cancelled) {
+          handLandmarker.close();
+          poseLandmarker.close();
+          return;
+        }
+        landmarkerRef.current = { handLandmarker, poseLandmarker };
+        setLandmarkStatus((current) => ({ ...current, processing: 'Processing' }));
+
+        let timestamp = 0;
+        let lastProcessTime = 0;
+        let fpsWindowStart = performance.now();
+        let processedFrames = 0;
+
+        const drawConnections = (ctx, points, connections, color) => {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2;
+          for (const connection of connections || []) {
+            const [startIndex, endIndex] = Array.isArray(connection)
+              ? connection
+              : [connection.start, connection.end];
+            const start = points[startIndex];
+            const end = points[endIndex];
+            if (!start || !end) continue;
+            ctx.beginPath();
+            ctx.moveTo(start.x, start.y);
+            ctx.lineTo(end.x, end.y);
+            ctx.stroke();
+          }
+        };
+
+        const processFrame = (now) => {
+          if (cancelled) return;
+          animationFrameRef.current = requestAnimationFrame(processFrame);
+          if (now - lastProcessTime < 66 || video.readyState < 2) return;
+          lastProcessTime = now;
+          timestamp += 66;
+
+          let handResult;
+          let poseResult;
+          try {
+            handResult = landmarkerRef.current.handLandmarker.detectForVideo(video, timestamp);
+            poseResult = landmarkerRef.current.poseLandmarker.detectForVideo(video, timestamp);
+          } catch (err) {
+            console.warn('[landmarks] MediaPipe frame processing failed:', err);
+            setLandmarkStatus((current) => ({ ...current, processing: 'Frame error' }));
+            return;
+          }
+
+          const canvas = overlayRef.current;
+          if (!canvas) return;
+          const rect = canvas.getBoundingClientRect();
+          const dpr = window.devicePixelRatio || 1;
+          if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+            canvas.width = Math.round(rect.width * dpr);
+            canvas.height = Math.round(rect.height * dpr);
+          }
+          const ctx = canvas.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, rect.width, rect.height);
+
+          const sourceWidth = video.videoWidth || rect.width;
+          const sourceHeight = video.videoHeight || rect.height;
+          const scale = Math.max(rect.width / sourceWidth, rect.height / sourceHeight);
+          const renderedWidth = sourceWidth * scale;
+          const renderedHeight = sourceHeight * scale;
+          const offsetX = (rect.width - renderedWidth) / 2;
+          const offsetY = (rect.height - renderedHeight) / 2;
+          const toCanvas = (landmark) => ({
+            x: offsetX + landmark.x * renderedWidth,
+            y: offsetY + landmark.y * renderedHeight,
+          });
+
+          const hands = handResult?.landmarks || [];
+          const handedness = handResult?.handedness || [];
+          for (const hand of hands) {
+            const points = hand.map(toCanvas);
+            const connections = HandLandmarker.HAND_CONNECTIONS?.length
+              ? HandLandmarker.HAND_CONNECTIONS
+              : HAND_CONNECTIONS;
+            drawConnections(ctx, points, connections, 'rgba(250, 191, 36, 0.9)');
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+            for (const point of points) {
+              ctx.beginPath();
+              ctx.arc(point.x, point.y, 3, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          const poses = poseResult?.landmarks || [];
+          for (const pose of poses) {
+            const points = pose.map(toCanvas);
+            drawConnections(ctx, points, POSE_CONNECTIONS, 'rgba(76, 201, 240, 0.85)');
+            ctx.fillStyle = 'rgba(76, 201, 240, 0.95)';
+            for (const [index, landmark] of pose.entries()) {
+              if ((landmark.visibility ?? 1) < 0.5) continue;
+              const point = points[index];
+              ctx.beginPath();
+              ctx.arc(point.x, point.y, 2.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          processedFrames += 1;
+          if (now - fpsWindowStart >= 1000) {
+            const fps = processedFrames * 1000 / (now - fpsWindowStart);
+            console.info('[landmarks] structured diagnostic', {
+              timestamp,
+              hands: hands.map((landmarks, handIndex) => ({
+                handIndex,
+                landmarkCount: landmarks.length,
+                handedness: (handedness[handIndex] || []).map((category) => ({
+                  categoryName: category.categoryName,
+                  score: category.score,
+                })),
+                landmarks: landmarks.map((landmark, landmarkIndex) => ({
+                  landmarkIndex,
+                  x: landmark.x,
+                  y: landmark.y,
+                  z: landmark.z,
+                  visibility: landmark.visibility,
+                  presence: landmark.presence,
+                  finiteCoordinates:
+                    Number.isFinite(landmark.x)
+                    && Number.isFinite(landmark.y)
+                    && Number.isFinite(landmark.z),
+                })),
+              })),
+              poses: poses.map((landmarks, poseIndex) => ({
+                poseIndex,
+                landmarkCount: landmarks.length,
+                landmarks: landmarks.map((landmark, landmarkIndex) => ({
+                  landmarkIndex,
+                  x: landmark.x,
+                  y: landmark.y,
+                  z: landmark.z,
+                  visibility: landmark.visibility,
+                  presence: landmark.presence,
+                  finiteCoordinates:
+                    Number.isFinite(landmark.x)
+                    && Number.isFinite(landmark.y)
+                    && Number.isFinite(landmark.z),
+                })),
+              })),
+              missingHands: hands.length === 0,
+              missingPose: poses.length === 0,
+            });
+            setLandmarkStatus({
+              hands: hands.length,
+              pose: poses.length > 0,
+              processing: 'Processing',
+              fps: Math.round(fps * 10) / 10,
+            });
+            fpsWindowStart = now;
+            processedFrames = 0;
+          } else {
+            setLandmarkStatus((current) => ({
+              ...current,
+              hands: hands.length,
+              pose: poses.length > 0,
+            }));
+          }
+        };
+
+        animationFrameRef.current = requestAnimationFrame(processFrame);
+      } catch (err) {
+        console.warn('[landmarks] MediaPipe initialization failed:', err);
+        setLandmarkStatus((current) => ({ ...current, processing: 'Unavailable' }));
+      }
+    };
+
+    initializeAndProcess();
+
+    return () => {
+      cancelled = true;
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+      if (landmarkerRef.current) {
+        landmarkerRef.current.handLandmarker.close();
+        landmarkerRef.current.poseLandmarker.close();
+        landmarkerRef.current = null;
+      }
+      video.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      if (video.srcObject === stream) {
+        video.srcObject = null;
+      }
+      setLandmarkStatus({ hands: 0, pose: false, processing: 'Idle', fps: 0 });
+    };
+  }, [cameraActive]);
 
   // Stop camera stream & speech synthesis on modal close or unmount
   const handleModalClose = () => {
@@ -273,20 +574,30 @@ export default function WalkthroughModal({
                   autoPlay
                   playsInline
                   muted
-                  className="w-full h-full object-cover"
+                  className="relative z-0 w-full h-full object-cover scale-x-[-1]"
+                />
+                <canvas
+                  ref={overlayRef}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-[5] h-full w-full scale-x-[-1]"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-4 rounded-xl border border-dashed border-amber flex items-end justify-center pb-2.5"
+                  className="pointer-events-none absolute inset-4 z-10 rounded-xl border border-dashed border-amber flex items-end justify-center pb-2.5"
                 >
                   <span className="rounded-full bg-midnight/85 px-3 py-1 font-mono text-[10px] text-amber">
                     Keep hands &amp; upper posture inside framing guide
                   </span>
                 </div>
-                <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-coral px-3 py-1 font-mono text-[10px] font-semibold text-ivory">
+                <span className="absolute z-10 top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-coral px-3 py-1 font-mono text-[10px] font-semibold text-ivory">
                   <span className="h-2 w-2 rounded-full bg-amber animate-ping" />
                   LIVE PREVIEW · NOT STORED
                 </span>
+                <div className="absolute z-20 bottom-3 left-3 rounded-xl bg-midnight/85 px-3 py-2 font-mono text-[10px] text-ivory">
+                  <div>Hands: {landmarkStatus.hands > 0 ? 'detected' : 'none'} ({landmarkStatus.hands})</div>
+                  <div>Pose: {landmarkStatus.pose ? 'detected' : 'none'}</div>
+                  <div>Status: {landmarkStatus.processing}{landmarkStatus.processing === 'Processing' ? ` · ${landmarkStatus.fps} FPS` : ''}</div>
+                </div>
               </div>
             )}
           </div>
