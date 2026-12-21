@@ -11,7 +11,7 @@
   <button id="run" type="button">Run browser extraction</button>
   <button id="download" type="button" disabled>Download JSON</button>
   <pre id="status">Waiting for video.</pre>
-  <video id="video" muted playsinline hidden></video>
+  <video id="video" muted playsinline style="width:1px;height:1px;opacity:0"></video>
 
   <script type="module">
     import {
@@ -83,7 +83,13 @@
       const frames = [];
       let frameIndex = 0;
       let lastTimestamp = -1;
+      let lastVideoTime = -1;
       const processFrame = () => {
+        if (video.currentTime <= lastVideoTime && !video.ended) {
+          requestAnimationFrame(processFrame);
+          return;
+        }
+        lastVideoTime = video.currentTime;
         const compatibilityTimestamp = Math.max(
           lastTimestamp + 1,
           Math.round(video.currentTime * 1000)
@@ -103,8 +109,8 @@
             : [],
         });
         frameIndex += 1;
-        if (!video.ended) {
-          video.requestVideoFrameCallback(processFrame);
+        if (!video.ended && video.currentTime < video.duration) {
+          requestAnimationFrame(processFrame);
         } else {
           finish();
         }
@@ -120,6 +126,7 @@
           runtime: "@mediapipe/tasks-vision@1.5.0",
           frames,
         };
+        window.__mediapipeParityResult = resultPayload;
         status.textContent = `Completed ${frames.length} frames. Download JSON for Python comparison.`;
         downloadButton.disabled = false;
         runButton.disabled = false;
@@ -127,7 +134,7 @@
         poseLandmarker.close();
       };
 
-      video.requestVideoFrameCallback(processFrame);
+      requestAnimationFrame(processFrame);
     });
 
     downloadButton.addEventListener("click", () => {

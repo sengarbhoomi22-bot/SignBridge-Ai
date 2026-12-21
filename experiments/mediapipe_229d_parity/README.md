@@ -11,7 +11,13 @@ It supports:
 
 ## Human-video gate
 
-No approved human-recorded video is currently supplied for this experiment. Human parity is therefore **BLOCKED**. Do not substitute synthetic images, fabricated landmarks, Signer 7, test data, or quarantined recordings.
+The approved human video is stored locally at:
+
+```text
+experiments/mediapipe_229d_parity/test_data/mediapipe_parity_test.mp4
+```
+
+The video is intentionally not committed. Do not substitute synthetic images, fabricated landmarks, Signer 7, test data, or quarantined recordings.
 
 ## Browser extraction
 
@@ -42,8 +48,8 @@ Run:
 
 ```powershell
 python experiments\mediapipe_229d_parity\run_parity.py ^
-  --video C:\approved\human_video.mp4 ^
-  --browser-json C:\approved\browser_mediapipe_records.json ^
+  --video experiments\mediapipe_229d_parity\test_data\mediapipe_parity_test.mp4 ^
+  --browser-json experiments\mediapipe_229d_parity\browser_mediapipe_records.json ^
   --output experiments\mediapipe_229d_parity\parity_results.json
 ```
 

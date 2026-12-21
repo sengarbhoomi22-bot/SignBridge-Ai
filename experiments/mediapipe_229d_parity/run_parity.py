@@ -9,7 +9,6 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
-import math
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -174,7 +173,7 @@ def extract_python(video_path: Path) -> List[Dict[str, Any]]:
                     if pose_result.pose_landmarks else []
                 ),
                 "world_hand_landmarks": [
-                    _serialize_landmarks(row) for row in hand_result.world_landmarks
+                    _serialize_landmarks(row) for row in hand_result.hand_world_landmarks
                 ],
                 "world_pose_landmarks": (
                     _serialize_landmarks(pose_result.pose_world_landmarks[0])
@@ -198,10 +197,14 @@ def read_browser_json(path: Path) -> Dict[str, Any]:
     return payload
 
 
-def metric_summary(values: np.ndarray) -> Dict[str, float]:
+def metric_summary(values: np.ndarray) -> Dict[str, Optional[float]]:
     values = np.asarray(values, dtype=np.float64)
     if values.size == 0:
-        return {"mean_absolute_error": math.nan, "rmse": math.nan, "max_absolute_error": math.nan}
+        return {
+            "mean_absolute_error": None,
+            "rmse": None,
+            "max_absolute_error": None,
+        }
     return {
         "mean_absolute_error": float(np.mean(values)),
         "rmse": float(np.sqrt(np.mean(np.square(values)))),
@@ -273,22 +276,64 @@ def compare_sequences(
     browser_by_index = {row["frame_index"]: row for row in browser_records}
     py_indices = sorted(py_by_index)
     browser_indices = sorted(browser_by_index)
-    alignment_mismatch = py_indices != browser_indices
-    common_indices = sorted(set(py_indices) & set(browser_indices))
-    py_features = feature_sequence([py_by_index[i] for i in common_indices], preprocessor)
-    browser_features = feature_sequence([browser_by_index[i] for i in common_indices], preprocessor)
+    exact_index_match = py_indices == browser_indices
+    timestamp_mapping = []
+    paired_records = []
+    if all("timestamp_ms" in row for row in python_records + browser_records):
+        python_timestamp_rows = sorted(
+            (float(row["timestamp_ms"]), row["frame_index"], row)
+            for row in python_records
+        )
+        for browser_row in sorted(browser_records, key=lambda row: row["frame_index"]):
+            browser_timestamp = float(browser_row["timestamp_ms"])
+            nearest = min(
+                python_timestamp_rows,
+                key=lambda row: abs(row[0] - browser_timestamp),
+            )
+            python_timestamp, python_index, python_row = nearest
+            timestamp_mapping.append({
+                "browser_frame_index": browser_row["frame_index"],
+                "browser_timestamp_ms": browser_timestamp,
+                "python_frame_index": python_index,
+                "python_timestamp_ms": python_timestamp,
+                "absolute_timestamp_delta_ms": abs(browser_timestamp - python_timestamp),
+            })
+            paired_records.append((python_row, browser_row))
+    else:
+        common_indices = sorted(set(py_indices) & set(browser_indices))
+        paired_records = [
+            (py_by_index[index], browser_by_index[index])
+            for index in common_indices
+        ]
+        timestamp_mapping = [
+            {
+                "browser_frame_index": index,
+                "python_frame_index": index,
+                "browser_timestamp_ms": None,
+                "python_timestamp_ms": None,
+                "absolute_timestamp_delta_ms": None,
+            }
+            for index in common_indices
+        ]
+
+    alignment_mismatch = not exact_index_match or len(paired_records) != len(python_records)
+    py_features = feature_sequence([pair[0] for pair in paired_records], preprocessor)
+    browser_features = feature_sequence([pair[1] for pair in paired_records], preprocessor)
 
     raw_diffs = []
     feature_diffs = []
     frame_results = []
-    for index, py_frame, browser_frame in zip(common_indices, py_features, browser_features):
+    for pair, py_frame, browser_frame in zip(paired_records, py_features, browser_features):
+        python_record, browser_record = pair
+        python_index = python_record["frame_index"]
+        browser_index = browser_record["frame_index"]
         py_feature = py_frame["feature"]
         browser_feature = browser_frame["feature"]
         feature_diff = np.abs(py_feature.astype(np.float64) - browser_feature.astype(np.float64))
         feature_diffs.append(feature_diff)
         raw_diffs.append(feature_diff[:225])
-        py_hands = raw_hand_slots(py_by_index[index])
-        browser_hands = raw_hand_slots(browser_by_index[index])
+        py_hands = raw_hand_slots(python_record)
+        browser_hands = raw_hand_slots(browser_record)
         hand_comparison = {}
         for label in ("Left", "Right"):
             hand_comparison[label] = coordinate_comparison(
@@ -296,15 +341,16 @@ def compare_sequences(
                 browser_hands.get(label, np.empty((0, 3))),
             )
         pose_comparison = coordinate_comparison(
-            raw_pose(py_by_index[index]),
-            raw_pose(browser_by_index[index]),
+            raw_pose(python_record),
+            raw_pose(browser_record),
         )
         frame_results.append({
-            "frame_index": index,
-            "python_hand_count": len(py_by_index[index].get("hands", [])),
-            "browser_hand_count": len(browser_by_index[index].get("hands", [])),
-            "python_pose_count": 1 if py_by_index[index].get("pose_landmarks") else 0,
-            "browser_pose_count": 1 if browser_by_index[index].get("pose_landmarks") else 0,
+            "browser_frame_index": browser_index,
+            "python_frame_index": python_index,
+            "python_hand_count": len(python_record.get("hands", [])),
+            "browser_hand_count": len(browser_record.get("hands", [])),
+            "python_pose_count": 1 if python_record.get("pose_landmarks") else 0,
+            "browser_pose_count": 1 if browser_record.get("pose_landmarks") else 0,
             "feature_difference": {
                 "mean_absolute_error": float(np.mean(feature_diff)),
                 "rmse": float(np.sqrt(np.mean(np.square(feature_diff)))),
@@ -326,38 +372,44 @@ def compare_sequences(
     return {
         "verdict": "PARITY NOT VALIDATED",
         "alignment_mismatch": alignment_mismatch,
+        "timestamp_mapping": timestamp_mapping,
+        "max_timestamp_delta_ms": (
+            max(row["absolute_timestamp_delta_ms"] for row in timestamp_mapping)
+            if timestamp_mapping and timestamp_mapping[0]["absolute_timestamp_delta_ms"] is not None
+            else None
+        ),
         "python_frame_indices": py_indices,
         "browser_frame_indices": browser_indices,
-        "common_frame_count": len(common_indices),
+        "common_frame_count": len(paired_records),
         "tolerance_status": "NOT ESTABLISHED",
         "feature_metrics": metric_summary(feature_matrix.ravel()) if feature_matrix.size else metric_summary(np.array([])),
         "coordinate_metrics": metric_summary(raw_matrix.ravel()) if raw_matrix.size else metric_summary(np.array([])),
         "raw_coordinate_metrics": {
             "left_hand": coordinate_comparison(
                 np.concatenate([
-                    raw_hand_slots(py_by_index[i]).get("Left", np.empty((0, 3)))
-                    for i in common_indices
-                ]) if common_indices else np.empty((0, 3)),
+                    raw_hand_slots(pair[0]).get("Left", np.empty((0, 3)))
+                    for pair in paired_records
+                ]) if paired_records else np.empty((0, 3)),
                 np.concatenate([
-                    raw_hand_slots(browser_by_index[i]).get("Left", np.empty((0, 3)))
-                    for i in common_indices
-                ]) if common_indices else np.empty((0, 3)),
+                    raw_hand_slots(pair[1]).get("Left", np.empty((0, 3)))
+                    for pair in paired_records
+                ]) if paired_records else np.empty((0, 3)),
             ),
             "right_hand": coordinate_comparison(
                 np.concatenate([
-                    raw_hand_slots(py_by_index[i]).get("Right", np.empty((0, 3)))
-                    for i in common_indices
-                ]) if common_indices else np.empty((0, 3)),
+                    raw_hand_slots(pair[0]).get("Right", np.empty((0, 3)))
+                    for pair in paired_records
+                ]) if paired_records else np.empty((0, 3)),
                 np.concatenate([
-                    raw_hand_slots(browser_by_index[i]).get("Right", np.empty((0, 3)))
-                    for i in common_indices
-                ]) if common_indices else np.empty((0, 3)),
+                    raw_hand_slots(pair[1]).get("Right", np.empty((0, 3)))
+                    for pair in paired_records
+                ]) if paired_records else np.empty((0, 3)),
             ),
             "pose": coordinate_comparison(
-                np.concatenate([raw_pose(py_by_index[i]) for i in common_indices])
-                if common_indices else np.empty((0, 3)),
-                np.concatenate([raw_pose(browser_by_index[i]) for i in common_indices])
-                if common_indices else np.empty((0, 3)),
+                np.concatenate([raw_pose(pair[0]) for pair in paired_records])
+                if paired_records else np.empty((0, 3)),
+                np.concatenate([raw_pose(pair[1]) for pair in paired_records])
+                if paired_records else np.empty((0, 3)),
             ),
         },
         "per_feature_metrics": [
