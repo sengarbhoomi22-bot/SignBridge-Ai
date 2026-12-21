@@ -131,6 +131,24 @@ The report is:
 experiments/mediapipe_229d_parity/visibility-presence-analysis.md
 ```
 
+## Runtime and configuration parity audit
+
+Generate the runtime/configuration audit with:
+
+```powershell
+python experiments\mediapipe_229d_parity\runtime_configuration_audit.py ^
+  --browser-user-agent "<actual browser user agent>" ^
+  --browser-platform Win32 ^
+  --browser-hardware-concurrency 14 ^
+  --output experiments\mediapipe_229d_parity\runtime_configuration_parity.json
+```
+
+The report is:
+
+```text
+experiments/mediapipe_229d_parity/runtime-configuration-parity.md
+```
+
 ## Tests
 
 Use an environment containing `numpy`, `cv2`, and `mediapipe`:

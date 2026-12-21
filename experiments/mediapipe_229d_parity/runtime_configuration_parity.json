@@ -1,0 +1,177 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "python_runtime": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "mediapipe": "0.10.21",
+    "opencv": "4.11.0",
+    "numpy": "1.26.4",
+    "api": "Python MediaPipe Tasks"
+  },
+  "browser_runtime": {
+    "package": "@mediapipe/tasks-vision",
+    "package_version": "1.5.0",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.151.1 Chrome/150.0.7871.250 Electron/43.8.13 Safari/537.36",
+    "platform": "Win32",
+    "hardware_concurrency": 14,
+    "runtime": "Electron/Chromium browser environment",
+    "wasm": "local vision_wasm_internal files",
+    "delegate_observed": "CPU/XNNPACK"
+  },
+  "model_comparison": {
+    "python": {
+      "path": "data\\raw\\isl-csltr\\models\\pose_landmarker_lite.task",
+      "size_bytes": 5777746,
+      "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a"
+    },
+    "browser": {
+      "path": "frontend\\public\\models\\pose_landmarker_lite.task",
+      "size_bytes": 5777746,
+      "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a"
+    },
+    "hash_equal": true,
+    "size_equal": true,
+    "browser_sha256_option_passed": false,
+    "browser_model_path_load_confirmed": true
+  },
+  "configuration_comparison": {
+    "python": {
+      "api": "mediapipe.tasks.python.vision.PoseLandmarker",
+      "model_asset_path": "data\\raw\\isl-csltr\\models\\pose_landmarker_lite.task",
+      "running_mode": "VIDEO",
+      "num_poses": 1,
+      "min_pose_detection_confidence": 0.5,
+      "min_pose_presence_confidence": 0.5,
+      "min_tracking_confidence": 0.5,
+      "output_segmentation_masks": false,
+      "delegate": "unset in BaseOptions; exact default delegate unknown",
+      "model_asset_sha256": "verified separately",
+      "image_input_type": "mp.Image(SRGB) from cv2 RGB ndarray",
+      "timestamp_conversion": "int(timestamp_ms)",
+      "channel_conversion": "cv2.COLOR_BGR2RGB",
+      "png_decode": "cv2.imdecode(..., cv2.IMREAD_COLOR)"
+    },
+    "browser": {
+      "api": "FilesetResolver.forVisionTasks + PoseLandmarker.createFromOptions",
+      "model_asset_path": "../../frontend/public/models/pose_landmarker_lite.task",
+      "running_mode": "VIDEO",
+      "num_poses": 1,
+      "min_pose_detection_confidence": 0.5,
+      "min_pose_presence_confidence": 0.5,
+      "min_tracking_confidence": 0.5,
+      "output_segmentation_masks": false,
+      "delegate": "CPU (confirmed by browser XNNPACK console output)",
+      "model_asset_sha256": "not passed to browser BaseOptions",
+      "image_input_type": "HTMLImageElement from PNG data URL",
+      "timestamp_conversion": "Math.round(frame.timestamp_ms)"
+    },
+    "confirmed_equivalent": [
+      "running_mode=VIDEO",
+      "num_poses=1",
+      "min_pose_detection_confidence=0.5",
+      "min_pose_presence_confidence=0.5",
+      "min_tracking_confidence=0.5",
+      "output_segmentation_masks=false",
+      "model_asset_hash"
+    ],
+    "confirmed_different": [
+      "runtime API: Python Tasks vs browser Tasks",
+      "input type: mp.Image(SRGB) vs HTMLImageElement",
+      "timestamp conversion: int vs Math.round",
+      "image decoder: OpenCV cv2.imdecode vs browser Image decode",
+      "delegate configuration: Python unset, browser CPU/XNNPACK observed"
+    ],
+    "unknown": [
+      "Python default delegate",
+      "Browser internal image resize",
+      "Python internal image resize",
+      "Decoded pixel equality",
+      "Exact runtime graph/implementation parity"
+    ]
+  },
+  "input_comparison": {
+    "image_dimensions": [
+      1280,
+      720
+    ],
+    "source_png_identity": "exact shared PNG bytes and SHA-256",
+    "python_channel_conversion": "BGR -> RGB",
+    "browser_channel_conversion": "no explicit conversion; MediaPipe Tasks handles HTMLImageElement",
+    "orientation": "no explicit rotation in controlled probe",
+    "mirroring": "no explicit mirroring",
+    "resize": "unknown internal MediaPipe resize",
+    "decoded_pixel_equality": "UNKNOWN"
+  },
+  "output_comparison": {
+    "python_field": "pose_landmarks",
+    "browser_field": "landmarks",
+    "python_output_type": "NormalizedLandmark list",
+    "browser_output_type": "NormalizedLandmark list",
+    "landmark_count": 33,
+    "ordering": "same MediaPipe pose convention; semantic runtime parity unknown",
+    "visibility_presence": "both expose visibility/presence in controlled records",
+    "wrapper_coordinate_modification": "none; serialization copies values"
+  },
+  "root_cause_assessment": {
+    "most_plausible": [
+      "Python 0.10.21 and browser Tasks 1.5.0 use different runtime implementations.",
+      "Browser/Python PNG decoders may produce different decoded pixels.",
+      "Browser and Python timestamp conversion differs."
+    ],
+    "confirmed_different": [
+      "Runtime API/version",
+      "Input container/type",
+      "Timestamp conversion",
+      "Image decoder",
+      "Delegate configuration visibility"
+    ],
+    "unknown": [
+      "Whether decoded pixels are bit-identical",
+      "Whether internal resize/crop is identical",
+      "Whether Python default delegate equals browser CPU/XNNPACK",
+      "Whether runtime graph implementation is numerically equivalent"
+    ]
+  },
+  "wasm_metadata": {
+    "mask_tracker_wasm_internal.js": {
+      "path": "frontend\\public\\mediapipe-wasm\\mask_tracker_wasm_internal.js",
+      "size_bytes": 328672,
+      "sha256": "4a89158a72e0288783f1ed65b020b85ac268987fa56b43292ab837a362705246"
+    },
+    "mask_tracker_wasm_internal.wasm": {
+      "path": "frontend\\public\\mediapipe-wasm\\mask_tracker_wasm_internal.wasm",
+      "size_bytes": 18425584,
+      "sha256": "835f47606e45648a031585fee1fb3997add63fbb9a28d00809dede64838f7e26"
+    },
+    "mask_tracker_wasm_module_internal.js": {
+      "path": "frontend\\public\\mediapipe-wasm\\mask_tracker_wasm_module_internal.js",
+      "size_bytes": 328711,
+      "sha256": "6e1208561426fd4871c970c07043f4f1263e5702b51cfa510d0cef8c0c3adb13"
+    },
+    "mask_tracker_wasm_module_internal.wasm": {
+      "path": "frontend\\public\\mediapipe-wasm\\mask_tracker_wasm_module_internal.wasm",
+      "size_bytes": 18425594,
+      "sha256": "f7de5771648fd27ab1c8ddfe296605f3a69604797fee86929697e1c067b56b42"
+    },
+    "vision_wasm_internal.js": {
+      "path": "frontend\\public\\mediapipe-wasm\\vision_wasm_internal.js",
+      "size_bytes": 345233,
+      "sha256": "67b4ad679449712b3711f2979a580f893980e05e6ccec74c89149094387ed8b4"
+    },
+    "vision_wasm_internal.wasm": {
+      "path": "frontend\\public\\mediapipe-wasm\\vision_wasm_internal.wasm",
+      "size_bytes": 13793926,
+      "sha256": "19a52123f13011bc106556d5c40f5deda922e01220ebb9acca9b2c7292bd0122"
+    },
+    "vision_wasm_module_internal.js": {
+      "path": "frontend\\public\\mediapipe-wasm\\vision_wasm_module_internal.js",
+      "size_bytes": 345266,
+      "sha256": "359a23ccd39f2f4184bc5938d5788c859eff7f0760c36dc29b5facc3522210c8"
+    },
+    "vision_wasm_module_internal.wasm": {
+      "path": "frontend\\public\\mediapipe-wasm\\vision_wasm_module_internal.wasm",
+      "size_bytes": 13793942,
+      "sha256": "9551169cf8ba633aef26ce709ec4fc9084540b119706440f66ce8f967418cf1a"
+    }
+  }
+}
