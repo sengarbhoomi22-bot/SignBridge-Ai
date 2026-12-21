@@ -149,6 +149,46 @@ The report is:
 experiments/mediapipe_229d_parity/runtime-configuration-parity.md
 ```
 
+## Exact input pixel parity
+
+Generate the browser RGB pixel records and run the exact pixel comparison:
+
+```powershell
+python experiments\mediapipe_229d_parity\input_pixel_parity.py ^
+  --bundle experiments\mediapipe_229d_parity\controlled_alignment_frame_bundle.json ^
+  --browser-json experiments\mediapipe_229d_parity\input_pixel_parity_browser_records.json ^
+  --output experiments\mediapipe_229d_parity\input_pixel_parity.json
+```
+
+The browser probe is:
+
+```text
+experiments/mediapipe_229d_parity/input_pixel_parity_probe.html
+```
+
+The report is:
+
+```text
+experiments/mediapipe_229d_parity/input-pixel-parity.md
+```
+
+## Runtime inference comparison
+
+Run the Python default versus explicit CPU versus browser CPU comparison:
+
+```powershell
+python experiments\mediapipe_229d_parity\runtime_inference_comparison.py ^
+  --bundle experiments\mediapipe_229d_parity\controlled_alignment_frame_bundle.json ^
+  --browser-json experiments\mediapipe_229d_parity\runtime_inference_browser_records.json ^
+  --output experiments\mediapipe_229d_parity\runtime_inference_results.json
+```
+
+The report is:
+
+```text
+experiments/mediapipe_229d_parity/runtime-inference-comparison.md
+```
+
 ## Tests
 
 Use an environment containing `numpy`, `cv2`, and `mediapipe`:

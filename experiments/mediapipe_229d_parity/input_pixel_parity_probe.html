@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Input Pixel Parity Probe</title>
+</head>
+<body>
+  <h1>Input Pixel Parity Probe</h1>
+  <p>Select the controlled frame bundle. The probe decodes each shared PNG through HTML Image/canvas and exports canonical RGB bytes.</p>
+  <input id="bundle-file" type="file" accept="application/json">
+  <button id="run" type="button">Run pixel parity extraction</button>
+  <button id="download" type="button" disabled>Download JSON</button>
+  <pre id="status">Waiting for frame bundle.</pre>
+
+  <script type="module">
+    const status = document.querySelector("#status");
+    const input = document.querySelector("#bundle-file");
+    const runButton = document.querySelector("#run");
+    const downloadButton = document.querySelector("#download");
+    let resultPayload = null;
+
+    const sha256 = async (bytes) => {
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(digest))
+        .map((value) => value.toString(16).padStart(2, "0"))
+        .join("");
+    };
+
+    const toBase64 = (bytes) => {
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
+      }
+      return btoa(binary);
+    };
+
+    const loadImage = (base64) =>
+      new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error("Could not decode shared PNG frame."));
+        image.src = `data:image/png;base64,${base64}`;
+      });
+
+    runButton.addEventListener("click", async () => {
+      const file = input.files[0];
+      if (!file) {
+        status.textContent = "Select a frame bundle first.";
+        return;
+      }
+      runButton.disabled = true;
+      downloadButton.disabled = true;
+      status.textContent = "Loading frame bundle...";
+      const bundle = JSON.parse(await file.text());
+      if (bundle.schema_version !== "controlled-alignment-frame-bundle-1") {
+        throw new Error("Unsupported controlled-alignment frame bundle.");
+      }
+
+      const frames = [];
+      for (const frame of bundle.frames) {
+        status.textContent = `Processing source frame ${frame.source_frame_index} (${frames.length + 1}/${bundle.frames.length})...`;
+        const image = await loadImage(frame.png_base64);
+        const canvas = document.createElement("canvas");
+        canvas.width = frame.width;
+        canvas.height = frame.height;
+        const context = canvas.getContext("2d", {
+          alpha: true,
+          colorSpace: "srgb",
+          willReadFrequently: true,
+        });
+        context.imageSmoothingEnabled = false;
+        context.drawImage(image, 0, 0, frame.width, frame.height);
+        const rgba = context.getImageData(0, 0, frame.width, frame.height).data;
+        const rgb = new Uint8Array(frame.width * frame.height * 3);
+        for (let pixel = 0, offset = 0; pixel < frame.width * frame.height; pixel += 1, offset += 3) {
+          const rgbaOffset = pixel * 4;
+          rgb[offset] = rgba[rgbaOffset];
+          rgb[offset + 1] = rgba[rgbaOffset + 1];
+          rgb[offset + 2] = rgba[rgbaOffset + 2];
+        }
+        let pixelMin = 255;
+        let pixelMax = 0;
+        for (const value of rgb) {
+          pixelMin = Math.min(pixelMin, value);
+          pixelMax = Math.max(pixelMax, value);
+        }
+        frames.push({
+          source_frame_index: frame.source_frame_index,
+          timestamp_ms: frame.timestamp_ms,
+          browser_timestamp_ms: Math.round(frame.timestamp_ms),
+          width: frame.width,
+          height: frame.height,
+          channel_count: 3,
+          dtype: "uint8",
+          pixel_min: pixelMin,
+          pixel_max: pixelMax,
+          rgb_sha256: await sha256(rgb),
+          rgb_base64: toBase64(rgb),
+          canvas_color_space: context.getContextAttributes().colorSpace,
+          processing_status: "processed",
+        });
+      }
+
+      resultPayload = {
+        schema_version: "input-pixel-parity-browser-1",
+        source_file: bundle.source_file,
+        source_width: bundle.source_width,
+        source_height: bundle.source_height,
+        sampling_stride: bundle.sampling_stride,
+        runtime: "@mediapipe/tasks-vision@1.5.0",
+        frames,
+      };
+      window.__inputPixelParityResult = resultPayload;
+      status.textContent = `Completed ${frames.length} shared RGB frame decodes.`;
+      downloadButton.disabled = false;
+      runButton.disabled = false;
+    });
+
+    downloadButton.addEventListener("click", () => {
+      if (!resultPayload) return;
+      const blob = new Blob([JSON.stringify(resultPayload, null, 2)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "input_pixel_parity_browser_records.json";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+  </script>
+</body>
+</html>

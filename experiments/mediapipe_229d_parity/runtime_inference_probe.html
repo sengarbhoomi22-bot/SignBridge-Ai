@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Runtime Inference Comparison Probe</title>
+</head>
+<body>
+  <h1>Runtime Inference Comparison Probe</h1>
+  <p>Select the controlled frame bundle. This probe uses browser CPU/XNNPACK and the exact shared PNG frames.</p>
+  <input id="bundle-file" type="file" accept="application/json">
+  <button id="run" type="button">Run browser CPU pose inference</button>
+  <button id="download" type="button" disabled>Download JSON</button>
+  <pre id="status">Waiting for frame bundle.</pre>
+
+  <script type="module">
+    import {
+      FilesetResolver,
+      PoseLandmarker,
+    } from "../../frontend/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs";
+
+    const status = document.querySelector("#status");
+    const input = document.querySelector("#bundle-file");
+    const runButton = document.querySelector("#run");
+    const downloadButton = document.querySelector("#download");
+    let resultPayload = null;
+
+    const serializeLandmarks = (landmarks) =>
+      (landmarks || []).map((landmark) => ({
+        x: landmark.x,
+        y: landmark.y,
+        z: landmark.z,
+        visibility: landmark.visibility,
+        presence: landmark.presence,
+      }));
+
+    const sha256 = async (bytes) => {
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(digest))
+        .map((value) => value.toString(16).padStart(2, "0"))
+        .join("");
+    };
+
+    const loadImage = (base64) =>
+      new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error("Could not decode shared PNG frame."));
+        image.src = `data:image/png;base64,${base64}`;
+      });
+
+    runButton.addEventListener("click", async () => {
+      const file = input.files[0];
+      if (!file) {
+        status.textContent = "Select a frame bundle first.";
+        return;
+      }
+      runButton.disabled = true;
+      downloadButton.disabled = true;
+      status.textContent = "Loading MediaPipe...";
+
+      const bundle = JSON.parse(await file.text());
+      if (bundle.schema_version !== "controlled-alignment-frame-bundle-1") {
+        throw new Error("Unsupported controlled-alignment frame bundle.");
+      }
+
+      const modelResponse = await fetch("../../frontend/public/models/pose_landmarker_lite.task");
+      const modelBytes = await modelResponse.arrayBuffer();
+      const modelSha256 = await sha256(modelBytes);
+
+      const vision = await FilesetResolver.forVisionTasks("../../frontend/public/mediapipe-wasm");
+      const poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
+        baseOptions: {
+          modelAssetPath: "../../frontend/public/models/pose_landmarker_lite.task",
+          delegate: "CPU",
+        },
+        runningMode: "VIDEO",
+        numPoses: 1,
+        minPoseDetectionConfidence: 0.5,
+        minPosePresenceConfidence: 0.5,
+        minTrackingConfidence: 0.5,
+        outputSegmentationMasks: false,
+      });
+
+      const frames = [];
+      for (const frame of bundle.frames) {
+        status.textContent = `Processing source frame ${frame.source_frame_index} (${frames.length + 1}/${bundle.frames.length})...`;
+        const image = await loadImage(frame.png_base64);
+        const timestamp = Math.round(frame.timestamp_ms);
+        const poseResult = poseLandmarker.detectForVideo(image, timestamp);
+        frames.push({
+          source_frame_index: frame.source_frame_index,
+          timestamp_ms: frame.timestamp_ms,
+          browser_timestamp_ms: timestamp,
+          width: frame.width,
+          height: frame.height,
+          png_sha256: frame.png_sha256,
+          processing_status: "processed",
+          pose_landmarks: poseResult.landmarks?.[0]
+            ? serializeLandmarks(poseResult.landmarks[0])
+            : [],
+          world_pose_landmarks: poseResult.worldLandmarks?.[0]
+            ? serializeLandmarks(poseResult.worldLandmarks[0])
+            : [],
+        });
+      }
+
+      resultPayload = {
+        schema_version: "runtime-inference-browser-1",
+        source_file: bundle.source_file,
+        sampling_stride: bundle.sampling_stride,
+        runtime: {
+          package: "@mediapipe/tasks-vision",
+          package_version: "1.5.0",
+          user_agent: navigator.userAgent,
+          platform: navigator.platform,
+          hardware_concurrency: navigator.hardwareConcurrency,
+          delegate: "CPU",
+        },
+        configuration: {
+          running_mode: "VIDEO",
+          num_poses: 1,
+          min_pose_detection_confidence: 0.5,
+          min_pose_presence_confidence: 0.5,
+          min_tracking_confidence: 0.5,
+          output_segmentation_masks: false,
+          delegate: "CPU",
+        },
+        model: {
+          path: "../../frontend/public/models/pose_landmarker_lite.task",
+          sha256: modelSha256,
+          size_bytes: modelBytes.byteLength,
+        },
+        frames,
+      };
+      window.__runtimeInferenceResult = resultPayload;
+      status.textContent = `Completed ${frames.length} shared source frames.`;
+      downloadButton.disabled = false;
+      runButton.disabled = false;
+      poseLandmarker.close();
+    });
+
+    downloadButton.addEventListener("click", () => {
+      if (!resultPayload) return;
+      const blob = new Blob([JSON.stringify(resultPayload, null, 2)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "runtime_inference_browser_records.json";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+  </script>
+</body>
+</html>

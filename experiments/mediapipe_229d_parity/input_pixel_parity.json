@@ -1,0 +1,3535 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "source_frame_count": 29,
+  "exact_pixel_parity_frame_count": 29,
+  "frame_count_with_differences": 0,
+  "maximum_absolute_channel_difference": 0,
+  "mean_absolute_channel_difference": 0.0,
+  "total_differing_pixel_count": 0,
+  "total_differing_channel_count": 0,
+  "timestamp_audit": {
+    "python_conversion": "int(timestamp_ms)",
+    "browser_conversion": "Math.round(timestamp_ms)",
+    "frames_with_conversion_difference": 0,
+    "max_timestamp_difference_ms": 0,
+    "rows": [
+      {
+        "source_timestamp_ms": 0.0,
+        "python_integer_timestamp_ms": 0,
+        "browser_round_timestamp_ms": 0,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 0.0
+      },
+      {
+        "source_timestamp_ms": 1000.0093786635404,
+        "python_integer_timestamp_ms": 1000,
+        "browser_round_timestamp_ms": 1000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 1000.0
+      },
+      {
+        "source_timestamp_ms": 2000.0187573270807,
+        "python_integer_timestamp_ms": 2000,
+        "browser_round_timestamp_ms": 2000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 2000.0
+      },
+      {
+        "source_timestamp_ms": 3000.028135990621,
+        "python_integer_timestamp_ms": 3000,
+        "browser_round_timestamp_ms": 3000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 3000.0
+      },
+      {
+        "source_timestamp_ms": 4000.0375146541614,
+        "python_integer_timestamp_ms": 4000,
+        "browser_round_timestamp_ms": 4000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 4000.0
+      },
+      {
+        "source_timestamp_ms": 5000.046893317702,
+        "python_integer_timestamp_ms": 5000,
+        "browser_round_timestamp_ms": 5000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 5000.0
+      },
+      {
+        "source_timestamp_ms": 6000.056271981242,
+        "python_integer_timestamp_ms": 6000,
+        "browser_round_timestamp_ms": 6000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 6000.0
+      },
+      {
+        "source_timestamp_ms": 7000.065650644782,
+        "python_integer_timestamp_ms": 7000,
+        "browser_round_timestamp_ms": 7000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 7000.0
+      },
+      {
+        "source_timestamp_ms": 8000.075029308323,
+        "python_integer_timestamp_ms": 8000,
+        "browser_round_timestamp_ms": 8000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 8000.0
+      },
+      {
+        "source_timestamp_ms": 9000.084407971863,
+        "python_integer_timestamp_ms": 9000,
+        "browser_round_timestamp_ms": 9000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 9000.0
+      },
+      {
+        "source_timestamp_ms": 10000.093786635403,
+        "python_integer_timestamp_ms": 10000,
+        "browser_round_timestamp_ms": 10000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 10000.0
+      },
+      {
+        "source_timestamp_ms": 11000.103165298944,
+        "python_integer_timestamp_ms": 11000,
+        "browser_round_timestamp_ms": 11000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 11000.0
+      },
+      {
+        "source_timestamp_ms": 12000.112543962485,
+        "python_integer_timestamp_ms": 12000,
+        "browser_round_timestamp_ms": 12000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 12000.0
+      },
+      {
+        "source_timestamp_ms": 13000.121922626025,
+        "python_integer_timestamp_ms": 13000,
+        "browser_round_timestamp_ms": 13000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 13000.0
+      },
+      {
+        "source_timestamp_ms": 14000.131301289564,
+        "python_integer_timestamp_ms": 14000,
+        "browser_round_timestamp_ms": 14000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 14000.0
+      },
+      {
+        "source_timestamp_ms": 15000.140679953105,
+        "python_integer_timestamp_ms": 15000,
+        "browser_round_timestamp_ms": 15000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 15000.0
+      },
+      {
+        "source_timestamp_ms": 16000.150058616646,
+        "python_integer_timestamp_ms": 16000,
+        "browser_round_timestamp_ms": 16000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 16000.0
+      },
+      {
+        "source_timestamp_ms": 17000.159437280185,
+        "python_integer_timestamp_ms": 17000,
+        "browser_round_timestamp_ms": 17000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 17000.0
+      },
+      {
+        "source_timestamp_ms": 18000.168815943725,
+        "python_integer_timestamp_ms": 18000,
+        "browser_round_timestamp_ms": 18000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 18000.0
+      },
+      {
+        "source_timestamp_ms": 19000.178194607266,
+        "python_integer_timestamp_ms": 19000,
+        "browser_round_timestamp_ms": 19000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 19000.0
+      },
+      {
+        "source_timestamp_ms": 20000.187573270807,
+        "python_integer_timestamp_ms": 20000,
+        "browser_round_timestamp_ms": 20000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 20000.0
+      },
+      {
+        "source_timestamp_ms": 21000.196951934347,
+        "python_integer_timestamp_ms": 21000,
+        "browser_round_timestamp_ms": 21000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 21000.0
+      },
+      {
+        "source_timestamp_ms": 22000.206330597888,
+        "python_integer_timestamp_ms": 22000,
+        "browser_round_timestamp_ms": 22000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 22000.0
+      },
+      {
+        "source_timestamp_ms": 23000.21570926143,
+        "python_integer_timestamp_ms": 23000,
+        "browser_round_timestamp_ms": 23000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 23000.0
+      },
+      {
+        "source_timestamp_ms": 24000.22508792497,
+        "python_integer_timestamp_ms": 24000,
+        "browser_round_timestamp_ms": 24000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 24000.0
+      },
+      {
+        "source_timestamp_ms": 25000.23446658851,
+        "python_integer_timestamp_ms": 25000,
+        "browser_round_timestamp_ms": 25000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 25000.0
+      },
+      {
+        "source_timestamp_ms": 26000.24384525205,
+        "python_integer_timestamp_ms": 26000,
+        "browser_round_timestamp_ms": 26000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 26000.0
+      },
+      {
+        "source_timestamp_ms": 27000.253223915588,
+        "python_integer_timestamp_ms": 27000,
+        "browser_round_timestamp_ms": 27000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 27000.0
+      },
+      {
+        "source_timestamp_ms": 28000.26260257913,
+        "python_integer_timestamp_ms": 28000,
+        "browser_round_timestamp_ms": 28000,
+        "timestamp_difference_ms": 0,
+        "timestamp_conversion_match": true,
+        "browser_recorded_timestamp_ms": 28000.0
+      }
+    ]
+  },
+  "frames": [
+    {
+      "source_frame_index": 0,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 3,
+        "pixel_max": 255,
+        "rgb_sha256": "c90f9d06febb5a3cf680045e14bf8781894e2fa585e632efc5e8180011164ba9"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 3,
+        "pixel_max": 255,
+        "rgb_sha256": "c90f9d06febb5a3cf680045e14bf8781894e2fa585e632efc5e8180011164ba9",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 0,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 4.954205729166667,
+              "max_absolute_error": 74.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 11.444933449074075,
+              "max_absolute_error": 173.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 15.899092881944444,
+              "max_absolute_error": 207.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 16.149116030092593,
+              "max_absolute_error": 207.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 16.149116030092593,
+              "max_absolute_error": 207.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 0.0,
+          "python_integer_timestamp_ms": 0,
+          "browser_round_timestamp_ms": 0,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 0.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 30,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 3,
+        "pixel_max": 255,
+        "rgb_sha256": "788757068fa28286ebc7700704ec71f7fe78c529cc6ae2e0bfdb672ac5478eed"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 3,
+        "pixel_max": 255,
+        "rgb_sha256": "788757068fa28286ebc7700704ec71f7fe78c529cc6ae2e0bfdb672ac5478eed",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 30,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 4.952669994212963,
+              "max_absolute_error": 60.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 11.434537037037037,
+              "max_absolute_error": 169.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 15.875450665509259,
+              "max_absolute_error": 204.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 16.13132884837963,
+              "max_absolute_error": 204.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 16.13132884837963,
+              "max_absolute_error": 204.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 1000.0093786635404,
+          "python_integer_timestamp_ms": 1000,
+          "browser_round_timestamp_ms": 1000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 1000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 60,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "ac63c70b37180b9292b71809e15b7ee0433c2a535b265f321b96d9950e08edc4"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "ac63c70b37180b9292b71809e15b7ee0433c2a535b265f321b96d9950e08edc4",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 60,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 4.951443142361111,
+              "max_absolute_error": 64.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 11.388255208333334,
+              "max_absolute_error": 163.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 15.82842086226852,
+              "max_absolute_error": 199.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 16.084059606481482,
+              "max_absolute_error": 199.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 16.084059606481482,
+              "max_absolute_error": 199.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 2000.0187573270807,
+          "python_integer_timestamp_ms": 2000,
+          "browser_round_timestamp_ms": 2000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 2000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 90,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 1,
+        "pixel_max": 255,
+        "rgb_sha256": "4cd67056dc8a4cc22a606e51d3f6e2ef9cd89246e0f40ad84a6a68fa636a0142"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 1,
+        "pixel_max": 255,
+        "rgb_sha256": "4cd67056dc8a4cc22a606e51d3f6e2ef9cd89246e0f40ad84a6a68fa636a0142",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 90,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 4.926336805555556,
+              "max_absolute_error": 53.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 11.191456886574073,
+              "max_absolute_error": 181.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 15.587523148148149,
+              "max_absolute_error": 206.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 15.852658420138889,
+              "max_absolute_error": 206.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 15.852658420138889,
+              "max_absolute_error": 206.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 3000.028135990621,
+          "python_integer_timestamp_ms": 3000,
+          "browser_round_timestamp_ms": 3000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 3000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 120,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "dbbfc292259eb049459ebbecc9bdb7c5798db680c51a3145713198e55b99a6ff"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "dbbfc292259eb049459ebbecc9bdb7c5798db680c51a3145713198e55b99a6ff",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 120,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 5.5215031828703705,
+              "max_absolute_error": 59.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 12.636820746527778,
+              "max_absolute_error": 188.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 17.654698350694446,
+              "max_absolute_error": 209.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 17.906511140046295,
+              "max_absolute_error": 209.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 17.906511140046295,
+              "max_absolute_error": 209.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 4000.0375146541614,
+          "python_integer_timestamp_ms": 4000,
+          "browser_round_timestamp_ms": 4000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 4000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 150,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "caa22eab8b7a3ec91cad28560b21d28729b2bf0c2850a26473299511e1677930"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "caa22eab8b7a3ec91cad28560b21d28729b2bf0c2850a26473299511e1677930",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 150,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 7.094742476851851,
+              "max_absolute_error": 55.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 16.262997685185184,
+              "max_absolute_error": 197.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 22.894035011574076,
+              "max_absolute_error": 214.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 23.125887586805554,
+              "max_absolute_error": 214.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 23.125887586805554,
+              "max_absolute_error": 214.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 5000.046893317702,
+          "python_integer_timestamp_ms": 5000,
+          "browser_round_timestamp_ms": 5000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 5000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 180,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 1,
+        "pixel_max": 255,
+        "rgb_sha256": "6f9ecdfb7f31a81b38bd23323ea1fccfa0719033bdc6dd7a3ba788c2f9e283b6"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 1,
+        "pixel_max": 255,
+        "rgb_sha256": "6f9ecdfb7f31a81b38bd23323ea1fccfa0719033bdc6dd7a3ba788c2f9e283b6",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 180,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 6.706335358796296,
+              "max_absolute_error": 52.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 14.130866608796296,
+              "max_absolute_error": 203.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 19.77757233796296,
+              "max_absolute_error": 227.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 20.30738715277778,
+              "max_absolute_error": 227.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 20.30738715277778,
+              "max_absolute_error": 227.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 6000.056271981242,
+          "python_integer_timestamp_ms": 6000,
+          "browser_round_timestamp_ms": 6000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 6000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 210,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "c4baeccd556c289fcede3c97339d6462998115ef2c3e782a8a04c31c5e094b15"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "c4baeccd556c289fcede3c97339d6462998115ef2c3e782a8a04c31c5e094b15",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 210,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 6.388882378472222,
+              "max_absolute_error": 55.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 10.726493055555556,
+              "max_absolute_error": 193.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 15.981040943287036,
+              "max_absolute_error": 205.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 16.54820818865741,
+              "max_absolute_error": 205.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 16.54820818865741,
+              "max_absolute_error": 205.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 7000.065650644782,
+          "python_integer_timestamp_ms": 7000,
+          "browser_round_timestamp_ms": 7000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 7000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 240,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "9efe51955aeaca84e1e8fd0441b82f2f2fa462cf3affb224824e7f5bf9f8029a"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "9efe51955aeaca84e1e8fd0441b82f2f2fa462cf3affb224824e7f5bf9f8029a",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 240,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 5.805782696759259,
+              "max_absolute_error": 49.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 8.108721788194444,
+              "max_absolute_error": 190.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 12.62388527199074,
+              "max_absolute_error": 217.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 13.269194878472222,
+              "max_absolute_error": 217.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 13.269194878472222,
+              "max_absolute_error": 217.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 8000.075029308323,
+          "python_integer_timestamp_ms": 8000,
+          "browser_round_timestamp_ms": 8000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 8000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 270,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 2,
+        "pixel_max": 255,
+        "rgb_sha256": "cfa302d688f8aba1b539c3d8615578ba7941f99ffced2cfaa85b234ca7294d55"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 2,
+        "pixel_max": 255,
+        "rgb_sha256": "cfa302d688f8aba1b539c3d8615578ba7941f99ffced2cfaa85b234ca7294d55",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 270,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 6.4148126446759255,
+              "max_absolute_error": 58.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 13.507567274305556,
+              "max_absolute_error": 190.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 18.8304296875,
+              "max_absolute_error": 207.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 19.376404803240742,
+              "max_absolute_error": 207.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 19.376404803240742,
+              "max_absolute_error": 207.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 9000.084407971863,
+          "python_integer_timestamp_ms": 9000,
+          "browser_round_timestamp_ms": 9000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 9000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 300,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "70ba4cbc4efd3c3e3010d591245e9c5473acf0bfe42fafaa6dce4ea8d4468431"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "70ba4cbc4efd3c3e3010d591245e9c5473acf0bfe42fafaa6dce4ea8d4468431",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 300,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 7.006375144675926,
+              "max_absolute_error": 56.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 14.802769820601851,
+              "max_absolute_error": 206.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 20.846410590277777,
+              "max_absolute_error": 211.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 21.32777777777778,
+              "max_absolute_error": 211.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 21.32777777777778,
+              "max_absolute_error": 211.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 10000.093786635403,
+          "python_integer_timestamp_ms": 10000,
+          "browser_round_timestamp_ms": 10000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 10000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 330,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 2,
+        "pixel_max": 255,
+        "rgb_sha256": "9e06ce9f8b242636da718973766690e800b10ea16190db217ff39d31d310021a"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 2,
+        "pixel_max": 255,
+        "rgb_sha256": "9e06ce9f8b242636da718973766690e800b10ea16190db217ff39d31d310021a",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 330,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 6.492868923611111,
+              "max_absolute_error": 59.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 10.549704861111111,
+              "max_absolute_error": 187.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 15.887000868055555,
+              "max_absolute_error": 204.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 16.46478732638889,
+              "max_absolute_error": 204.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 16.46478732638889,
+              "max_absolute_error": 204.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 11000.103165298944,
+          "python_integer_timestamp_ms": 11000,
+          "browser_round_timestamp_ms": 11000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 11000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 360,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "c0accd6ee48a307889d32b9f1cea1f7b763507bba02dfecb54954d6882b61916"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "c0accd6ee48a307889d32b9f1cea1f7b763507bba02dfecb54954d6882b61916",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 360,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 6.489145688657407,
+              "max_absolute_error": 56.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 8.352156394675927,
+              "max_absolute_error": 188.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 13.588987268518519,
+              "max_absolute_error": 210.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 14.215144675925925,
+              "max_absolute_error": 210.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 14.215144675925925,
+              "max_absolute_error": 210.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 12000.112543962485,
+          "python_integer_timestamp_ms": 12000,
+          "browser_round_timestamp_ms": 12000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 12000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 390,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "2d6488c181cbf01075509342d606e739c66500c9a07b0235ae626cabf01bc5fc"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "2d6488c181cbf01075509342d606e739c66500c9a07b0235ae626cabf01bc5fc",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 390,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 7.15718822337963,
+              "max_absolute_error": 59.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 14.507336516203704,
+              "max_absolute_error": 176.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 20.668189380787037,
+              "max_absolute_error": 217.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 21.166357060185184,
+              "max_absolute_error": 217.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 21.166357060185184,
+              "max_absolute_error": 217.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 13000.121922626025,
+          "python_integer_timestamp_ms": 13000,
+          "browser_round_timestamp_ms": 13000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 13000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 420,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "57727b0c923f5d571164431a89bd4249e42e17f4569fd2799c7eaa4ffa5d0892"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "57727b0c923f5d571164431a89bd4249e42e17f4569fd2799c7eaa4ffa5d0892",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 420,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 6.0462427662037035,
+              "max_absolute_error": 54.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 13.72066478587963,
+              "max_absolute_error": 157.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 18.631176938657408,
+              "max_absolute_error": 192.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 19.19904224537037,
+              "max_absolute_error": 192.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 19.19904224537037,
+              "max_absolute_error": 192.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 14000.131301289564,
+          "python_integer_timestamp_ms": 14000,
+          "browser_round_timestamp_ms": 14000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 14000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 450,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "188748a8519385fc899eb8efd35b2adb37691de7b2a5f61edc6bdc64436cda8d"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "188748a8519385fc899eb8efd35b2adb37691de7b2a5f61edc6bdc64436cda8d",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 450,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 7.343502604166667,
+              "max_absolute_error": 59.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 15.483545283564816,
+              "max_absolute_error": 205.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 21.83995732060185,
+              "max_absolute_error": 214.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 22.333502604166668,
+              "max_absolute_error": 214.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 22.333502604166668,
+              "max_absolute_error": 214.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 15000.140679953105,
+          "python_integer_timestamp_ms": 15000,
+          "browser_round_timestamp_ms": 15000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 15000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 480,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "1a552c343b89728003c785adb43ac49ff0c1a267fd2e507ac7aee03dcf944633"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "1a552c343b89728003c785adb43ac49ff0c1a267fd2e507ac7aee03dcf944633",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 480,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 7.883837528935185,
+              "max_absolute_error": 56.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 16.534853153935185,
+              "max_absolute_error": 205.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 23.459153645833332,
+              "max_absolute_error": 211.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 23.93892216435185,
+              "max_absolute_error": 211.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 23.93892216435185,
+              "max_absolute_error": 211.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 16000.150058616646,
+          "python_integer_timestamp_ms": 16000,
+          "browser_round_timestamp_ms": 16000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 16000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 510,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "6beef7a602d11e8e1bc0060b7cacb7f4093238687db22dce59620b11d60b6f9d"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "6beef7a602d11e8e1bc0060b7cacb7f4093238687db22dce59620b11d60b6f9d",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 510,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 6.507884114583334,
+              "max_absolute_error": 53.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 13.655204716435184,
+              "max_absolute_error": 198.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 19.097526041666665,
+              "max_absolute_error": 213.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 19.630307436342594,
+              "max_absolute_error": 213.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 19.630307436342594,
+              "max_absolute_error": 213.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 17000.159437280185,
+          "python_integer_timestamp_ms": 17000,
+          "browser_round_timestamp_ms": 17000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 17000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 540,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "c25917690757c9b4320870166ca18660389000c9d24d6931095e413d6e624ffa"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "c25917690757c9b4320870166ca18660389000c9d24d6931095e413d6e624ffa",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 540,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 7.4803515625,
+              "max_absolute_error": 59.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 14.660947627314815,
+              "max_absolute_error": 212.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 21.16830150462963,
+              "max_absolute_error": 224.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 21.65480034722222,
+              "max_absolute_error": 224.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 21.65480034722222,
+              "max_absolute_error": 224.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 18000.168815943725,
+          "python_integer_timestamp_ms": 18000,
+          "browser_round_timestamp_ms": 18000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 18000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 570,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "1cd2a6a2bcdad6ddedc83c48a58612388d169929a96262b1f9e8002255055956"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "1cd2a6a2bcdad6ddedc83c48a58612388d169929a96262b1f9e8002255055956",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 570,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 7.211002604166667,
+              "max_absolute_error": 56.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 13.663293547453703,
+              "max_absolute_error": 199.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 19.83017578125,
+              "max_absolute_error": 211.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 20.352235966435185,
+              "max_absolute_error": 211.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 20.352235966435185,
+              "max_absolute_error": 211.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 19000.178194607266,
+          "python_integer_timestamp_ms": 19000,
+          "browser_round_timestamp_ms": 19000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 19000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 600,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "cbea6c90d645b33dac891dd0a83d23f217bd8920e63ebfc44fc5ab1aed0a57df"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "cbea6c90d645b33dac891dd0a83d23f217bd8920e63ebfc44fc5ab1aed0a57df",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 600,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 7.085505642361111,
+              "max_absolute_error": 72.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 14.040363859953704,
+              "max_absolute_error": 205.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 20.051417824074075,
+              "max_absolute_error": 220.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 20.588643663194443,
+              "max_absolute_error": 220.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 20.588643663194443,
+              "max_absolute_error": 220.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 20000.187573270807,
+          "python_integer_timestamp_ms": 20000,
+          "browser_round_timestamp_ms": 20000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 20000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 630,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "52755a954cbac6f1cc97564e864f6f1d55cd00c10f62c7c997db467acb575578"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "52755a954cbac6f1cc97564e864f6f1d55cd00c10f62c7c997db467acb575578",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 630,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 7.220376880787037,
+              "max_absolute_error": 70.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 13.64478587962963,
+              "max_absolute_error": 202.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 19.807622251157408,
+              "max_absolute_error": 212.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 20.336392505787035,
+              "max_absolute_error": 212.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 20.336392505787035,
+              "max_absolute_error": 212.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 21000.196951934347,
+          "python_integer_timestamp_ms": 21000,
+          "browser_round_timestamp_ms": 21000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 21000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 660,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "10ebdfed9e46e318027697f2b3a6b1e58ecf425deeca007d7b65cff09388f0b7"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "10ebdfed9e46e318027697f2b3a6b1e58ecf425deeca007d7b65cff09388f0b7",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 660,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 6.770840567129629,
+              "max_absolute_error": 40.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 11.897141927083334,
+              "max_absolute_error": 124.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 17.515167100694445,
+              "max_absolute_error": 144.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 18.091574797453703,
+              "max_absolute_error": 144.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 18.091574797453703,
+              "max_absolute_error": 144.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 22000.206330597888,
+          "python_integer_timestamp_ms": 22000,
+          "browser_round_timestamp_ms": 22000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 22000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 690,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "3ea8e2f65ece53f2c3b1230af81cf54e7ae7a6eaf713859f432bbdc3418b3773"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "3ea8e2f65ece53f2c3b1230af81cf54e7ae7a6eaf713859f432bbdc3418b3773",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 690,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 6.386357783564815,
+              "max_absolute_error": 62.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 8.461069878472221,
+              "max_absolute_error": 211.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 13.565380497685185,
+              "max_absolute_error": 227.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 14.20640407986111,
+              "max_absolute_error": 227.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 14.20640407986111,
+              "max_absolute_error": 227.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 23000.21570926143,
+          "python_integer_timestamp_ms": 23000,
+          "browser_round_timestamp_ms": 23000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 23000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 720,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "68a5c397418d1c7d4f061fd11e4a1ef3c60946b3fc4a1c8ad7b8e697a4d6dc5e"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "68a5c397418d1c7d4f061fd11e4a1ef3c60946b3fc4a1c8ad7b8e697a4d6dc5e",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 720,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 6.248119936342593,
+              "max_absolute_error": 59.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 12.262429108796296,
+              "max_absolute_error": 207.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 17.25600043402778,
+              "max_absolute_error": 234.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 17.88327473958333,
+              "max_absolute_error": 234.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 17.88327473958333,
+              "max_absolute_error": 234.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 24000.22508792497,
+          "python_integer_timestamp_ms": 24000,
+          "browser_round_timestamp_ms": 24000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 24000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 750,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "579a2ec3e90f3fa6ba24f9c47169c6b6a480094c6b8bbf31e6bb859447cdcc07"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "579a2ec3e90f3fa6ba24f9c47169c6b6a480094c6b8bbf31e6bb859447cdcc07",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 750,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 6.355236545138889,
+              "max_absolute_error": 64.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 12.610797887731481,
+              "max_absolute_error": 200.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 17.733352141203703,
+              "max_absolute_error": 212.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 18.349693287037038,
+              "max_absolute_error": 212.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 18.349693287037038,
+              "max_absolute_error": 212.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 25000.23446658851,
+          "python_integer_timestamp_ms": 25000,
+          "browser_round_timestamp_ms": 25000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 25000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 780,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "fa82ff4b07976e48c7da40af9ea14a5ca63a55f03d81f1205fd6ba34938bef23"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "fa82ff4b07976e48c7da40af9ea14a5ca63a55f03d81f1205fd6ba34938bef23",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 780,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 6.531006221064815,
+              "max_absolute_error": 76.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 13.39636863425926,
+              "max_absolute_error": 167.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 18.777259114583334,
+              "max_absolute_error": 209.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 19.352316984953703,
+              "max_absolute_error": 209.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 19.352316984953703,
+              "max_absolute_error": 209.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 26000.24384525205,
+          "python_integer_timestamp_ms": 26000,
+          "browser_round_timestamp_ms": 26000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 26000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 810,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "2121f22b94fd3cbab0437f1fca1643ff32d6d007b80bdc33992e781234f89f2e"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "2121f22b94fd3cbab0437f1fca1643ff32d6d007b80bdc33992e781234f89f2e",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 810,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 5.26296947337963,
+              "max_absolute_error": 55.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 11.321623263888888,
+              "max_absolute_error": 199.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 15.325512876157408,
+              "max_absolute_error": 231.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 15.955052806712963,
+              "max_absolute_error": 231.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 15.955052806712963,
+              "max_absolute_error": 231.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 27000.253223915588,
+          "python_integer_timestamp_ms": 27000,
+          "browser_round_timestamp_ms": 27000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 27000.0
+        }
+      }
+    },
+    {
+      "source_frame_index": 840,
+      "python": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "dd1075b58582643108b75744ae2233b4e76033e34fc4c64ac97f36867145b6b8"
+      },
+      "browser": {
+        "width": 1280,
+        "height": 720,
+        "channel_count": 3,
+        "dtype": "uint8",
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "rgb_sha256": "dd1075b58582643108b75744ae2233b4e76033e34fc4c64ac97f36867145b6b8",
+        "canvas_color_space": "srgb"
+      },
+      "comparison": {
+        "source_frame_index": 840,
+        "pixel_array_equal": true,
+        "shape_mismatch": false,
+        "python_shape": [
+          720,
+          1280,
+          3
+        ],
+        "browser_shape": [
+          720,
+          1280,
+          3
+        ],
+        "max_absolute_channel_difference": 0,
+        "mean_absolute_channel_difference": 0.0,
+        "differing_pixel_count": 0,
+        "differing_channel_count": 0,
+        "channel_metrics": {
+          "R": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "G": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          },
+          "B": {
+            "mae": 0.0,
+            "rmse": 0.0,
+            "max_absolute_error": 0.0
+          }
+        },
+        "channel_order": {
+          "direct_rgb_equal": true,
+          "best_permutation": {
+            "label": "RGB",
+            "mae": 0.0,
+            "max_absolute_error": 0.0,
+            "exact": true
+          },
+          "permutations": [
+            {
+              "label": "RGB",
+              "mae": 0.0,
+              "max_absolute_error": 0.0,
+              "exact": true
+            },
+            {
+              "label": "RBG",
+              "mae": 5.271721643518519,
+              "max_absolute_error": 60.0,
+              "exact": false
+            },
+            {
+              "label": "GRB",
+              "mae": 11.381802662037037,
+              "max_absolute_error": 180.0,
+              "exact": false
+            },
+            {
+              "label": "BGR",
+              "mae": 15.39925636574074,
+              "max_absolute_error": 206.0,
+              "exact": false
+            },
+            {
+              "label": "GBR",
+              "mae": 16.02639033564815,
+              "max_absolute_error": 206.0,
+              "exact": false
+            },
+            {
+              "label": "BRG",
+              "mae": 16.02639033564815,
+              "max_absolute_error": 206.0,
+              "exact": false
+            }
+          ]
+        },
+        "timestamp_audit": {
+          "source_timestamp_ms": 28000.26260257913,
+          "python_integer_timestamp_ms": 28000,
+          "browser_round_timestamp_ms": 28000,
+          "timestamp_difference_ms": 0,
+          "timestamp_conversion_match": true,
+          "browser_recorded_timestamp_ms": 28000.0
+        }
+      }
+    }
+  ],
+  "classification": {
+    "exact_pixel_parity": true,
+    "minor_decoder_rounding": false,
+    "material_pixel_differences": false,
+    "unknown": false
+  }
+}

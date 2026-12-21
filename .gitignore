@@ -133,3 +133,5 @@ Thumbs.db
 *.sublime-project
 *.sublime-workspace
 
+
+experiments/mediapipe_229d_parity/input_pixel_parity_browser_records.json
