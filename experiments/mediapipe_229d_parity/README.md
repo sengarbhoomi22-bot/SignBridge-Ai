@@ -61,6 +61,76 @@ The runner:
 - Reports per-frame and per-feature numerical differences.
 - Does not invent an acceptable error threshold.
 
+## Controlled same-frame comparison
+
+The controlled experiment uses the same lossless PNG source frames in both runtimes:
+
+```powershell
+python experiments\mediapipe_229d_parity\controlled_alignment_runner.py ^
+  --video experiments\mediapipe_229d_parity\test_data\mediapipe_parity_test.mp4 ^
+  --bundle experiments\mediapipe_229d_parity\controlled_alignment_frame_bundle.json ^
+  --stride 30
+```
+
+Open:
+
+```text
+http://127.0.0.1:8765/experiments/mediapipe_229d_parity/controlled_alignment_probe.html
+```
+
+Select the generated frame bundle, run browser extraction, and save
+`controlled_alignment_browser_records.json`.
+
+Then compare:
+
+```powershell
+python experiments\mediapipe_229d_parity\controlled_alignment_runner.py ^
+  --bundle experiments\mediapipe_229d_parity\controlled_alignment_frame_bundle.json ^
+  --browser-json experiments\mediapipe_229d_parity\controlled_alignment_browser_records.json ^
+  --output experiments\mediapipe_229d_parity\controlled_alignment_results.json
+```
+
+The controlled probe:
+
+- Processes the exact source frame index and timestamp recorded in the bundle.
+- Supplies the same PNG bytes to browser MediaPipe.
+- Records dimensions, PNG SHA-256, processing status, and source identity.
+- Does not use browser video playback cadence or nearest-timestamp matching.
+
+## Pose discrepancy investigation
+
+Generate the separate pose discrepancy report data with:
+
+```powershell
+python experiments\mediapipe_229d_parity\pose_discrepancy_investigation.py ^
+  --bundle experiments\mediapipe_229d_parity\controlled_alignment_frame_bundle.json ^
+  --browser-json experiments\mediapipe_229d_parity\controlled_alignment_browser_records.json ^
+  --output experiments\mediapipe_229d_parity\pose_discrepancy_investigation.json
+```
+
+The report is:
+
+```text
+experiments/mediapipe_229d_parity/pose-discrepancy-investigation.md
+```
+
+## Visibility/presence analysis
+
+Generate the separate visibility/presence investigation with:
+
+```powershell
+python experiments\mediapipe_229d_parity\visibility_presence_analysis.py ^
+  --bundle experiments\mediapipe_229d_parity\controlled_alignment_frame_bundle.json ^
+  --browser-json experiments\mediapipe_229d_parity\controlled_alignment_browser_records.json ^
+  --output experiments\mediapipe_229d_parity\visibility_presence_analysis.json
+```
+
+The report is:
+
+```text
+experiments/mediapipe_229d_parity/visibility-presence-analysis.md
+```
+
 ## Tests
 
 Use an environment containing `numpy`, `cv2`, and `mediapipe`:
